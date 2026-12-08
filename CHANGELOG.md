@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Frontend-Kleinkram (Audit 2026-11-07: K13, Q-F2, Q-F3, Q-F5)
+
+- **K13** Der Statusfilter der Antragsliste bietet jetzt auch „E-Mail bestätigt“ an. Die Optionen kommen aus der Badge-Konfiguration (`STATUS_CONFIG`) statt aus einer eigenen Liste — gleiche Labels, kein Status fehlt mehr.
+- **Q-F2** „Cockpit“, „Abrechnung“ und „Plattform-Buchungen“ in der Admin-Navigation sind eine Komponente `OwnerNavLinks` mit einer Owner-Probe (`GET /api/admin/owner-cockpit/me`) statt drei Komponenten mit drei gleichen Requests. Sichtbarkeit unverändert (nur Owner). Test.
+- **Q-F3** Der Kunden-Onboarding-Client (`src/lib/customer-onboarding-api.ts` → `src/lib/api/customer-onboarding.ts`, über `@/lib/api` importiert) läuft über `adminRequest` wie die anderen Module: abgelaufene Sitzung leitet zur Anmeldung weiter, Fake-Auth-Header in Test-Builds, Fehler kommen mit der deutschen Server-Meldung statt „List failed: 500“. AVV-PDF-Download mit derselben Fehlerbehandlung wie die anderen PDF-Downloads. Test.
+- **Q-F5** Die Cockpit-Seite lädt über `listCockpitEEGs` (`adminRequest`, `no-store`) statt eigenem Fetch mit eigener Base-URL; 403 wird am Fehlercode `forbidden` erkannt. Der Core-Token wird an zwei Stellen (Stammdaten-Resync, `coreAuthHeader`) über `loadCoreToken()` gelesen statt über den hart kodierten localStorage-Schlüssel.
+- Q-F6 (toter Code) war bereits mit #192 erledigt. `SettingsEditorProvider` bleibt als dünne Hülle: sie hält den Context privat, sodass Editoren nur über `useSettingsEditor` anbinden.
+
 ### Backend: lange Orchestrierungsfunktionen in Schritte zerlegt (Audit 2026-12-08, B9, B1-Rest, verhaltensneutral)
 
 - **B9** `ImportService.Import` (319 → 55 Zeilen), `submitApplication` (301 → 61), `AdminUpdateApplication` (275 → 74), `ChangeStatus` (195 → 115) und `main()` (662 → 161) rufen benannte Schritte auf (Vorprüfungen, Payload-Bau, Fehlerbuchung, Transaktion, Mailversand, Verdrahtung). Routen in `cmd/server/routes.go`. Gleiche Aufrufreihenfolge, gleiche Fehlerpfade und Meldungen, SQL, Status-Übergänge und Mails unverändert; die Routenliste ist vorher und nachher identisch (141 Registrierungen, gleiche Reihenfolge).
