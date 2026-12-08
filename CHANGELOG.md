@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Helm: Werte und Routen, die nicht wirkten (Audit 2026-12-08, I1–I4)
+
+- **I1** `trustedProxyCIDRs` stand in `values.yaml` und `values-env.yaml.example` unter `billingDaily:`; das Backend-Template liest `backend.trustedProxyCIDRs` → `TRUSTED_PROXY_CIDRS` war leer, das Backend ignorierte `X-Forwarded-For` und das per-IP-Rate-Limit sah nur die Ingress-IP. Jetzt unter `backend:`.
+- **I2** Billing-CronJobs (daily, quarterly) bekamen kein `SMTP_*`, `CUSTOMER_ONBOARDING_OWNER_EMAIL`, `ADMIN_BASE_URL` → der Quartals-Cron-Mailer fiel auf NoOp zurück („Lauf bereit“, Cron-Alert). Gemeinsamer Block `member-onboarding.smtpEnv` in `_helpers.tpl` für Backend und Crons. Der Daily-Cron baut noch keinen Mailer (Audit K4, eigener PR) — die Env ist dafür die Voraussetzung. Mails gehen nur, wenn `backend.customerOnboarding.ownerEmail` gesetzt ist.
+- **I3** Ingress leitet jetzt auch `/api/external` (externe API) und `/api/webhooks` (Mollie) ans Backend; bisher landeten sie am Frontend. `/api/docs` (Swagger, listet alle Admin-Endpunkte) bleibt bewusst unveröffentlicht. Tote Route `/api/registration` entfernt. Chart-Guard bricht ab, wenn noch `billingDaily.trustedProxyCIDRs` gesetzt ist.
+- **realIP**: mit wirksamen `trustedProxyCIDRs` las das Backend den **linken** `X-Forwarded-For`-Eintrag (vom Client setzbar → Rate-Limit-Umgehung, gefälschte Zustimmungs-IP). Jetzt von rechts der erste Eintrag, der kein Trusted-Proxy ist; `X-Real-IP` nur als Rückfall. `clientIP` im Kunden-Onboarding (AGB/AVV-Zustimmungs-IP, las den ersten XFF-Eintrag ganz ohne Vertrauensprüfung) nutzt jetzt `realIP`. Test `TestRealIP`.
+- **I4** `values-env.yaml.example` rendert wieder (`mollieWebhookUrl` leer, bis Billing live geht). Neuer CI-Job `helm`: `helm lint` + `helm template` mit Example-Werten und Dummy-Secrets (`helm/member-onboarding/ci/ci-values.yaml`) + `kubeconform -strict` (v0.8.0, Prüfsumme gepinnt).
+
 ### Backend-Kleinkram (Audit 2026-12-08: B5 teilweise, B7, B8, I7)
 
 - **B5** Ein `shared.Application.DisplayName()` statt vier Kopien (Mails, Erinnerungs-Liste, Excel-Sortierung und Exportfeld „Name“), die sich schon im Trimmen unterschieden. Firmentypen (Unternehmen, Verein, Gemeinde) → Firmenname, sonst Vor- und Nachname, jeder Teil getrimmt. Ein leerer/unbekannter Mitgliedstyp zeigt jetzt den Personennamen (vorher in Mails den Firmennamen; mit gültigen Daten nicht erreichbar). Test.
