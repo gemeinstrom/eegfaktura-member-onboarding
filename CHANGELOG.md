@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Datenkorrektur: B2B-Toggle-Einträge mit Datum 0001-01-01 (Migration 000098)
+
+- Der Status-Log-Eintrag für „B2B-Vorbereitung aktiviert/deaktiviert“ wurde ohne Zeitpunkt gespeichert und stand in der Antrags-Historie mit 01.01.0001 an falscher Stelle (Prod: 4 Einträge; neue Einträge sind korrekt, sobald das Backend-Aufräumen B5/B6/B10 live ist — muss vor dieser Migration ausgerollt werden). Der echte Zeitpunkt ist nicht bekannt; die Migration setzt ihn auf 1 Sekunde nach dem Eintrag, mit dem der Antrag in den damaligen Status kam (ersatzweise 1 Sekunde vor dem ersten Import bzw. nach dem letzten Eintrag), und ergänzt den Grund um „(Zeitpunkt nachträglich geschätzt)“. Andere Einträge bleiben unberührt; die Down-Migration stellt den alten Zustand her.
+
 ### Backend: Status-Log-Konstruktor, Zählpunkt-Normalisierung, SQL in Repositories (Audit 2026-12-08 B5, B6, B10, verhaltensneutral)
 
 - **B5 (Rest Zählpunkt)** Ein `normalizeMeteringPointInput` statt drei Inline-Kopien (öffentliches Formular, Mitglieds-Update, Admin-Bearbeitung). Entfernt wie bisher nur Leerzeichen, nicht Tabs/Zeilenumbrüche — `NormalizeMeterNumber` (Core-Abgleich, entfernt jeden Whitespace) hätte solche Eingaben neu akzeptiert. `meterAddress`/`formatMeteringPointAddress` bleiben (unterschiedliche Ausgabe). Test.
