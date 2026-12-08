@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Frontend: Kleinkram aus dem Audit 2026-12-08 (F1–F4, F7)
+
+- **F1** ESLint ignoriert `.claude/**` (liegengebliebene Agent-Worktrees machten das lokale Lint rot).
+- **F2** Tote Versions-Refs im Stammdaten-Editor entfernt (nur geschrieben, nie gelesen; dirty kommt aus dem Snapshot-Vergleich).
+- **F3** Feld-Konfiguration: Seiteneffekte (Version, dirty, Auto-Save) aus dem State-Updater herausgezogen (Updater müssen rein sein, StrictMode ruft sie doppelt); `useDebouncedAutoSave` liefert sein Ergebnis per `useMemo` (stabil zwischen Status-Wechseln statt pro Render neu).
+- **F4** 22 `session as unknown as {…}`-Casts entfernt — `src/types/next-auth.d.ts` typisiert `accessToken`, `roles`, `tenant` bereits.
+- **F7** Verwerfen-Dialog nennt beim Tab „Erinnerung“ jetzt den Tab-Namen statt des Schlüssels; `TAB_LABELS` ist `Record<DirtyTab, string>`, `DIRTY_TABS` daraus abgeleitet.
+
 ### Abhängigkeiten: Sammel-Update 2026-12-08
 
 - cross-spawn 7.1.2 transitiv (eslint, nur Entwicklung) — GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (high); Command-/Argument-Injection unter Windows.
