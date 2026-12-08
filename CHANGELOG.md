@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### CI-Gates (Audit 2026-12-08: I5, I6, I9, I11)
+
+- **I5** `govulncheck` (v1.10.0) im Backend-Job und `npm audit --omit=dev --audit-level=high` im Frontend-Job als harte Gates (beide Stand 0). gosec ohne `-no-fail` (Stand 0 Findings). Semgrep-Image gepinnt (`semgrep/semgrep:1.187.0@sha256:…`, vorher ungepinntes `returntocorp/semgrep`). Semgrep (21 Warnings) und Trivy-Dockerfiles bleiben bis zur Sichtung nur meldend; Kopfkommentar von `security-scan.yml` korrigiert. `docs/security.md`: Vorgehen, wenn ein Gate ohne verfügbaren Fix rot ist.
+- **I6** Mirror-Workflow hängt an Pushes der gespiegelten Pfade statt an „CI Build & Test“ (dessen `paths-ignore` genau diese Pfade ausschloss → Mirror lief bei Code- statt Doku-Pushes; der manuelle `gh workflow run` entfällt). Läuft nur auf `main`.
+- **I9** Docker-Build-Cache je Image (`scope=backend`/`frontend`, vorher überschrieben sich die Jobs gegenseitig); `.dockerignore` schließt `private/` (u. a. 12-MB-Video), `site/`, `helm/`, `k8s/`, Test-Reports, `scripts/`, `.env` und `*.pem` aus. Beide Images lokal gebaut.
+- **I11** Postgres 16 überall: CI-E2E (vorher 17) und `docker-compose.yml` (vorher 15) wie Helm. README: Hinweis für bestehende lokale 15er-Volumes.
+
 ### Backend: Zählpunkt-Richtung als Enum, ein Mail-Helfer (Audit 2026-12-08, B3, B4)
 
 - **B3** Beitrittsbestätigungs-PDF bekommt die Richtung als `shared.MeterDirection` statt des Anzeige-Texts. `CNSM`/`GNRT` (Netzbetreiber-Seite) und „Verbrauch:“/„Erzeugung:“ vor der Detail-Zeile hängen am Enum, nicht mehr an `"Verbrauch"`/`"Einspeisung"`. Ein `shared.DirectionLabel()` für „Verbrauch“/„Einspeisung“ (PDF und Eingangs-Mails) statt zweier Kopien, dazu `shared.DirectionDetailLabel()` für „Verbrauch“/„Erzeugung“ vor der Detail-Zeile (PDF und Mitglieder-Mail; die Mail bekommt es als Feld statt `{{if eq .Direction "Verbrauch"}}` im Template). Sichtbarer Text unverändert. Bewusst eigene Wortwahl behalten und kommentiert: Erinnerungs-Mail „Bezug“, Excel-Export „Verbraucher“/„Erzeuger“. Tests rendern beide Richtungen.

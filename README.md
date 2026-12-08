@@ -85,6 +85,13 @@ All commands must be run from the repository root.
 docker compose up -d
 ```
 
+> Seit 2026-12-08 nutzt `docker-compose.yml` `postgres:16-alpine` (wie Helm und
+> CI). Ein bestehendes Volume aus Postgres 15 startet damit nicht
+> („database files are incompatible with server“). Wegwerfdaten:
+> `docker compose down -v` und neu starten. Sonst vorher
+> `docker compose exec postgres pg_dump -U postgres member_onboarding > dump.sql`,
+> dann `down -v`, `up -d`, Dump einspielen.
+
 **2. Run database migrations**
 
 ```bash
