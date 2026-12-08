@@ -10,6 +10,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Frontend: Stammdaten-Editor mit einem Formular-Stand (Audit 2026-12-08, F9)
+
+- **F9** `AdminEEGSettingsEditor` hielt die 21 editierbaren Felder in 21 `useState` und schrieb die Feldliste ~8× aus (Laden, Snapshot, Dirty-Vergleich, Payload, Discard, `onSaved`). Jetzt ein Objekt `EEGSettingsFormState` mit den reinen Funktionen `fromSettings` und `toPayload` (`src/lib/api/eeg-settings-form.ts`); dirty = Vergleich mit dem geladenen Stand, Verwerfen = zurück auf diesen Stand. Die Sektionen liegen in `src/components/eeg-settings/` (Registrierung, Stammdaten, SEPA, Dokumente bei Aktivierung, Genossenschaftsanteile, Zählpunkt-Prefixes, E-Mail-Bestätigung, Aktivierungs-Kriterium); der Editor schrumpft von 1635 auf 367 Zeilen. Verhalten unverändert: Auto-Save, Validierungs-Hinweise, Dirty-Meldung und Ansicht „Einfach/Alle Optionen“. Tests: `eeg-settings-form.test.ts` hält die Schlüsselliste des PUT fest (Full-Replace), `admin-eeg-settings-editor.test.tsx` prüft Laden ohne Speichern, Auto-Save mit vollem Payload, CORE-Audit-Kopplung, Verwerfen und Standard-Ansicht — er läuft auch gegen den alten Editor grün. Im Cache des Parents steht ein leerer Zählpunkt-Prefix nach dem Speichern jetzt als `null` statt `""`, wie nach einem Neuladen.
+- `forwardRef` entfällt (React 19: `ref` ist ein normaler Prop, `useImperativeHandle` und der Aufruf in der Settings-Seite bleiben). Damit sieht der React-Compiler-Lint die Komponente weiter — eine Datei, deren einzige Komponente in `forwardRef` steckt, lässt er aus. Die 6 eingefrorenen Funde (`refs`, `set-state-in-effect`, `preserve-manual-memoization`, je 2) stehen unverändert in `eslint-suppressions.json`.
+
 ### Helm: Werte und Routen, die nicht wirkten (Audit 2026-12-08, I1–I4)
 
 - **I1** `trustedProxyCIDRs` stand in `values.yaml` und `values-env.yaml.example` unter `billingDaily:`; das Backend-Template liest `backend.trustedProxyCIDRs` → `TRUSTED_PROXY_CIDRS` war leer, das Backend ignorierte `X-Forwarded-For` und das per-IP-Rate-Limit sah nur die Ingress-IP. Jetzt unter `backend:`.
