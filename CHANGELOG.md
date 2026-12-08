@@ -10,6 +10,15 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend: Folgepunkte aus den Reviews (Audit 2026-12-08, B6-Rest)
+
+- **Neuantrag nutzt `ContactFieldsUpdate`:** `CreateApplicationRequest` bettet dieselbe Struktur ein wie Mitglieder- und Admin-Update (Netzbetreiber-Info, Ansprechperson, Rechnungs-E-Mail), der Service übernimmt sie mit `applyContactFieldsUpdate`. JSON-Schlüssel, Validierung und Fehler-Feldnamen unverändert (Test). Folge: Diese Felder werden beim Einreichen jetzt getrimmt, leere Werte als NULL statt `""` gespeichert — wie schon beim Bearbeiten. Betrifft nur das öffentliche Formular; die externe API kennt diese Felder nicht.
+- **Admin-`iban`:** stand im Admin-DTO, wurde aber nie übernommen (still verworfen). Die IBAN ist im Admin-Bereich bewusst nicht änderbar (das SEPA-Mandat wurde mit der gespeicherten IBAN erteilt; Bankwechsel laufen über Abgleich + „SEPA-Mandat erneut senden“). Eine gesendete `iban` ergibt jetzt `400` mit Feld `iban`, statt `200` ohne Wirkung. Das Admin-Formular schickt sie nicht.
+- **Kontoinhaber-Verlauf:** der Zusatz „SEPA-Mandat wurde mit dem bisherigen Namen ausgestellt“ setzt jetzt neben `mandate_date` eine SEPA-Einzugsart voraus — bei `kein_sepa` gibt es kein Mandat, auch wenn ein altes Mandatsdatum stehen geblieben ist.
+- **„Bestätigungs-Mail erneut versendet“** protokolliert im Verlauf die ID des Admins statt des festen Werts `"admin"` (wie die anderen Admin-Aktionen). Bestehende Einträge bleiben.
+- **Cockpit-Liste:** `ListEEGs` läuft mit dem Request-Kontext; bricht der Client ab, endet die Abfrage mit. Test.
+- **B6-Rest:** die letzten drei `status_log`-Literale (Statuswechsel, manuelle Aktivierung, Aktivierungs-Check-Batch) und der Kontoinhaber-Eintrag nutzen `shared.NewStatusLogEntry`. Inhalt der Einträge unverändert.
+
 ### Billing-Korrektheit (Audit 2026-12-08: K1, K3, K4, K5)
 
 - **K1** Neue Funktion `application.ApplyActivationBillingTx` (Edition-Snapshot `edition_at_activation` + `trial_started_at` der EEG bei der ersten Aktivierung) — jetzt in allen drei Aktivierungspfaden: generischer Statuswechsel, manuelle Aktivierung ohne Import (PROJ-53) **und** Aktivierungs-Check-Batch (`importing.markActivated`), der sie bisher übersprang. Bestandsdaten werden nicht nachgezogen.
