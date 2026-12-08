@@ -33,6 +33,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - **F4** 22 `session as unknown as {…}`-Casts entfernt — `src/types/next-auth.d.ts` typisiert `accessToken`, `roles`, `tenant` bereits.
 - **F7** Verwerfen-Dialog nennt beim Tab „Erinnerung“ jetzt den Tab-Namen statt des Schlüssels; `TAB_LABELS` ist `Record<DirtyTab, string>`, `DIRTY_TABS` daraus abgeleitet.
 
+### Frontend: Aufräumen ohne Verhaltensänderung (Audit 2026-12-08, F5, F6, F14, F15, F17)
+
+- **F5** Auto-Save-Indikator (EEG-Einstellungen, Feld-Konfiguration) als eine Komponente `src/components/auto-save-indicator.tsx` mit optionalem `loaded`; Ausgabe unverändert.
+- **F6** Export-Katalog-Test liest `internal/dataexport/excel/fields.go` und vergleicht die Map-Keys von `AvailableFields` und `AvailableMeteringPointFields` in beide Richtungen mit `EXCEL_FIELD_CATALOG`; Zählpunkt- und `memberOnly`-Keys kommen ebenfalls aus `fields.go` statt aus Handlisten.
+- **F14** jsdom-Polyfills (Pointer-Capture, `scrollIntoView`, `ResizeObserver`, Range-Messung, `elementFromPoint`) zentral in `src/test/setup.ts` (auf `Element.prototype`) statt in fünf Testdateien.
+- **F15** Toter Code ohne Aufrufer entfernt: `ui/sidebar.tsx`, `hooks/use-mobile.tsx`, `listCockpitEEGs`, `getBillingInvoice`, `syncEntrypoints`, `listLegalVersions`, `BRAND_MODE_CUSTOM`, `SETTINGS_VIEW_MODE_STANDARD/ADVANCED`, die nur von der Sidebar genutzten `--sidebar-*`-Farben; zugehörige ESLint-Suppressions bereinigt. K13 und K15 bewusst nicht umgesetzt (würden sichtbare Filter-Optionen bzw. Labels ändern).
+- **F17** Wirkungslose `dark:`-Varianten außerhalb von `ui/` entfernt (Feld-Badges, `dark:prose-invert`); es gibt kein `.dark`-Theme.
+
 ### Abhängigkeiten: Sammel-Update 2026-12-08
 
 - cross-spawn 7.1.2 transitiv (eslint, nur Entwicklung) — GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (high); Command-/Argument-Injection unter Windows.
