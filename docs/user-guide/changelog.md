@@ -6,6 +6,13 @@
 
 ## 2026-11-26
 
+**Elektronisches SEPA-Mandat: Verifizierung als eigener Satz**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Der Satz zur elektronischen Zustimmung nennt jetzt zuerst Datum und Uhrzeit der Zustimmung: „Der Kunde hat der EEG Musterstadt am 22.11.2026 um 13:40 Uhr auf elektronischem Weg seine Zustimmung zum SEPA-Lastschriftmandat erteilt.“ Hat das Mitglied seine E-Mail-Adresse über den Bestätigungslink bestätigt, folgt „Seine E-Mail-Adresse wurde verifiziert.“ Bisher stand „nach Verifizierung seiner E-Mail-Adresse am …“ — zeitlich ungenau, denn die Bestätigung kommt erst nach dem Absenden.
+
 **Handbuch: Bilder aktualisiert und ergänzt**
 
 Alle Bilder im Handbuch zeigen jetzt den aktuellen Stand der Oberfläche. Neu bebildert sind unter anderem die Dialoge zum Anfordern von Informationen, Ablehnen, Zurücksetzen und Umzuordnen, die Erinnerung zur Datenfreigabe, das Hochladen nach eegFaktura, die Zählpunkt-Adresse und der B2B-Schalter im Dialog **Bearbeiten**, Mehrfachteilnahme und Zusatzinformation sowie die Tabs **Mehrfachteilnahme** und **Rechnungen** in den Einstellungen.
