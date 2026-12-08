@@ -10,6 +10,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend: lange Orchestrierungsfunktionen in Schritte zerlegt (Audit 2026-12-08, B9, B1-Rest, verhaltensneutral)
+
+- **B9** `ImportService.Import` (319 → 55 Zeilen), `submitApplication` (301 → 61), `AdminUpdateApplication` (275 → 74), `ChangeStatus` (195 → 115) und `main()` (662 → 161) rufen benannte Schritte auf (Vorprüfungen, Payload-Bau, Fehlerbuchung, Transaktion, Mailversand, Verdrahtung). Routen in `cmd/server/routes.go`. Gleiche Aufrufreihenfolge, gleiche Fehlerpfade und Meldungen, SQL, Status-Übergänge und Mails unverändert; die Routenliste ist vorher und nachher identisch (141 Registrierungen, gleiche Reihenfolge).
+- **B1-Rest** Die Aktivierungs-Mail des Aktivierungs-Check-Batches (Auto-Modus async, Vorstands-Modus sync mit Rückrollen auf `ready_for_activation` bei Mailfehler) liegt jetzt in `AdminApplicationService.DispatchActivationMail` statt im HTTP-Handler. Die Entscheidungen (Modus, Wieder-Aktivierung, Rückrollen, Marker) sind per Test abgedeckt. Drei nur dafür exportierte Service-Wrapper entfallen.
+
 ### Frontend: Settings-Editoren melden Dirty-Stand und Verwerfen über einen Hook (Audit 2026-12-08, F8)
 
 - **F8** Die fünf Editoren der Einstellungsseite (Stammdaten & SEPA, Einleitungstext, Formular-Felder, Mehrfachteilnahme, Erinnerung) hingen je über eine `onDirtyChange`-Prop und ein imperatives Handle (`ref` + `discardChanges`) an der Seite; die Seite hielt fünf Refs und eine if-Kette zum Verwerfen. Jetzt meldet jeder Editor beides über `useSettingsEditor(tab, dirty, verwerfen)` (`src/hooks/use-settings-editor.tsx`), die Seite liest Dirty-Stand und Verwerfen über `useSettingsEditorRegistry` (Context). Kein `forwardRef` mehr in diesen Editoren. Die Speicherwege bleiben je Editor, wie sie sind (Auto-Save 500 ms, Button, Button + Auto-Save nach 30 s); Texte, Debounce-Zeiten und Dirty-Erkennung unverändert.
