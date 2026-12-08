@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Redundante Indizes entfernt (Audit 2026-12-08: I8)
+
+- Migration 000099 löscht fünf Indizes, die ein anderer Index vollständig abdeckt: `idx_application_registration_slug` (000002 wollte ihn ohne Schema-Präfix löschen, er blieb und lag seit der Umbenennung doppelt auf `rc_number`), `idx_application_rc_number`, `idx_status_log_application_id`, `idx_metering_point_application_id`, `idx_document_consent_application_id` (je Präfix eines zusammengesetzten Index). Grundlage: `pg_stat_user_indexes` in Prod vom 2026-12-08. Indizes ohne Zugriffe, die seltene Pfade bedienen (Suche, Billing, Abgleich, externe API), bleiben. Down stellt alle fünf wieder her; Up/Down/Up gegen frisches Postgres 16 geprüft.
+
 ### Backend: Folgepunkte aus den Reviews (Audit 2026-12-08, B6-Rest)
 
 - **Neuantrag nutzt `ContactFieldsUpdate`:** `CreateApplicationRequest` bettet dieselbe Struktur ein wie Mitglieder- und Admin-Update (Netzbetreiber-Info, Ansprechperson, Rechnungs-E-Mail), der Service übernimmt sie mit `applyContactFieldsUpdate`. JSON-Schlüssel, Validierung und Fehler-Feldnamen unverändert (Test). Folge: Diese Felder werden beim Einreichen jetzt getrimmt, leere Werte als NULL statt `""` gespeichert — wie schon beim Bearbeiten. Betrifft nur das öffentliche Formular; die externe API kennt diese Felder nicht.
