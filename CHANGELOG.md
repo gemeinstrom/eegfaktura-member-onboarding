@@ -12,6 +12,7 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ### Abhängigkeiten: Sammel-Update 2026-12-08
 
+- cross-spawn 7.1.2 transitiv (eslint, nur Entwicklung) — GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f (high); Command-/Argument-Injection unter Windows.
 - dompurify 3.5.1 (GHSA-hrxw-jjj6-2g2j, high; betrifft nur `SAFE_FOR_TEMPLATES`, das wir nicht nutzen), minimatch 11.0.11 transitiv (GHSA-3924-r96c-gp9w, low, nur Entwicklung).
 - tiptap 3.35.1, react-hook-form 7.92.0, @testing-library/jest-dom 8.0.0 (Major: verlangt vitest ≥ 5, vorhanden 5.1), postcss 8.5.34, github/codeql-action/upload-sarif 4.39.5.
 - Fasst die Dependabot-PRs #177–#183 zusammen; TypeScript 7 (#152) bleibt offen.
