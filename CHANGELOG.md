@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Abhängigkeiten: Sammel-Update 2026-12-08
+
+- dompurify 3.5.1 (GHSA-hrxw-jjj6-2g2j, high; betrifft nur `SAFE_FOR_TEMPLATES`, das wir nicht nutzen), minimatch 11.0.11 transitiv (GHSA-3924-r96c-gp9w, low, nur Entwicklung).
+- tiptap 3.35.1, react-hook-form 7.92.0, @testing-library/jest-dom 8.0.0 (Major: verlangt vitest ≥ 5, vorhanden 5.1), postcss 8.5.34, github/codeql-action/upload-sarif 4.39.5.
+- Fasst die Dependabot-PRs #177–#183 zusammen; TypeScript 7 (#152) bleibt offen.
+
 ### SEPA-Mandat: Verifizierung als eigener Satz
 
 - Audit-Text im elektronischen SEPA-Mandat (CORE und B2B): „Der Kunde hat der <EEG> am <Datum> um <Uhrzeit> Uhr auf elektronischem Weg seine Zustimmung zum SEPA-Lastschriftmandat erteilt.“ Bei bestätigter E-Mail-Adresse folgt „Seine E-Mail-Adresse wurde verifiziert.“, sonst nichts (bisher „nach Verifizierung/Eingabe seiner E-Mail-Adresse am …“, zeitlich ungenau: die Bestätigung kommt nach dem Absenden). Mit der EEG abgestimmt, die den ursprünglichen Wortlaut vorgegeben hatte.
