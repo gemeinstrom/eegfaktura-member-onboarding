@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Billing-Korrektheit (Audit 2026-12-08: K1, K3, K4, K5)
+
+- **K1** Neue Funktion `application.ApplyActivationBillingTx` (Edition-Snapshot `edition_at_activation` + `trial_started_at` der EEG bei der ersten Aktivierung) — jetzt in allen drei Aktivierungspfaden: generischer Statuswechsel, manuelle Aktivierung ohne Import (PROJ-53) **und** Aktivierungs-Check-Batch (`importing.markActivated`), der sie bisher übersprang. Bestandsdaten werden nicht nachgezogen.
+- **K3** Mollie: POSTs tragen einen `Idempotency-Key`, gleich über alle Wiederholungsversuche eines Aufrufs → keine zweite Lastschrift, wenn die erste Antwort verloren geht. Test.
+- **K4** Chargeback-Owner-Alert: der Webhook nutzt jetzt den Scheduler des Servers (mit Mailer, geteilte DB) statt eines zweiten Schedulers mit eigenem DB-Pool; der Daily-Cron hängt den Chargeback-Mailer an (Status-Sync erkennt Chargebacks). Ein Scheduler-Builder statt zwei Kopien (`buildBillingScheduler` öffnet nur die DB und nutzt `billingSchedulerForHTTP`). Chargeback-Audit und -Mail nur beim ersten Erkennen pro Zahlung (`ExistsByKindAndPayment`) — Mollie wiederholt Webhooks, und ist die Rechnung noch offen (verlorener „paid“-Webhook), sieht auch jeder Daily-Lauf die Zahlung erneut. Test.
+- **Chargeback-Erkennung** (bestehender Fehler, im Review gefunden, mit Mollie-Doku bestätigt): Mollie kennt keinen Zahlungsstatus `charged_back` — ein Chargeback kommt als erneuter Webhook, die Zahlung bleibt `paid` und trägt `amountChargedBack`. Bisher wurde ein Chargeback deshalb als Zahlungseingang verbucht (und ein Cool-down aufgehoben). Erkannt wird er im Normalfall nur über den Webhook; der Daily-Sync sieht nur noch offene Rechnungen. Jetzt: `mollie.Payment.IsChargedBack()`; Mandat aus, Audit, Owner-Mail (einmal pro Zahlung), Betrag aus `amountChargedBack`. Rechnungsstatus bleibt unverändert (fachliche Entscheidung offen). Konstante `PaymentStatusChargedBack` entfernt. Tests.
+- **K5** PROJ-31-Gate „fail closed“: kann der Entrypoint nicht geladen werden, bricht der Statuswechsel aus `submitted` ab, statt ohne E-Mail-Bestätigung durchzulassen.
+
 ### CI-Gates (Audit 2026-12-08: I5, I6, I9, I11)
 
 - **I5** `govulncheck` (v1.10.0) im Backend-Job und `npm audit --omit=dev --audit-level=high` im Frontend-Job als harte Gates (beide Stand 0). gosec ohne `-no-fail` (Stand 0 Findings). Semgrep-Image gepinnt (`semgrep/semgrep:1.187.0@sha256:…`, vorher ungepinntes `returntocorp/semgrep`). Semgrep (21 Warnings) und Trivy-Dockerfiles bleiben bis zur Sichtung nur meldend; Kopfkommentar von `security-scan.yml` korrigiert. `docs/security.md`: Vorgehen, wenn ein Gate ohne verfügbaren Fix rot ist.
