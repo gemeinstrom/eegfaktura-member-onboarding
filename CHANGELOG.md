@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend-Kleinkram (Audit 2026-12-08: B5 teilweise, B7, B8, I7)
+
+- **B5** Ein `shared.Application.DisplayName()` statt vier Kopien (Mails, Erinnerungs-Liste, Excel-Sortierung und Exportfeld „Name“), die sich schon im Trimmen unterschieden. Firmentypen (Unternehmen, Verein, Gemeinde) → Firmenname, sonst Vor- und Nachname, jeder Teil getrimmt. Ein leerer/unbekannter Mitgliedstyp zeigt jetzt den Personennamen (vorher in Mails den Firmennamen; mit gültigen Daten nicht erreichbar). Test.
+- **B7** Veraltete Kommentare (Batch-Größe 1–20 → 5, „13 columns“), „(PROJ-60)“ aus dem Text der Datenweiterleitungs-Fehlermail an EEGs entfernt.
+- **B8** `NewSMTPMailService`: ein `parse`-Helfer statt 12× desselben Template-Ladeblocks (Fehler wird weiterhin zurückgegeben).
+- **I7** `make seed-dev` / `make screenshots-stack` luden `db/seed/dev_screenshots.sql`, das seit Migration 000071 still scheiterte → laden jetzt `db/seeds/dev_seed.sql` + `db/seeds/screenshot_seed.sql` mit `ON_ERROR_STOP` (ein kaputtes Seed bricht ab); die kaputte Kopie ist gelöscht. `screenshot_seed.sql` blendet zusätzlich E-Auto-Anzahl/-km und Netzbetreiber-Vollmacht ein.
+
 ### Frontend: Kleinkram aus dem Audit 2026-12-08 (F1–F4, F7)
 
 - **F1** ESLint ignoriert `.claude/**` (liegengebliebene Agent-Worktrees machten das lokale Lint rot).
