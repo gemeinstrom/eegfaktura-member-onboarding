@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Frontend: Zählpunkt-Felder, Downloads und Status-Dialoge entflochten (Audit 2026-12-08, F11–F13, verhaltensneutral)
+
+- **F11** `MeteringPointFields` und seine Blöcke (Zählpunkt-Zeile, Erzeugung, Batterie, Verbrauch, abweichende Adresse) holen das Formular über `useFormContext` statt über eine `form`-Prop und leiten Sichtbarkeit/Pflicht je Feld selbst aus dem Feld-Zustand ab — die Zeile bekam vorher 21 Props, jetzt 6. Die beiden Effekte für die Checkboxen „Abweichende Adresse“ und „Batteriespeicher vorhanden“ bleiben bewusst: sie öffnen den Block, wenn Werte nachträglich per `form.reset` (Entwurf/Admin-Laden) ankommen, und lassen ihn danach offen; eine abgeleitete Variante würde beim Leeren aller Felder den Block zuklappen.
+- **F12** Die vier Download-Handler im Antrags-Detail (Excel, Beitrittsbestätigung, Beitrittserklärung, SEPA-Mandat) laufen über einen Hook `useDownload` (Lade-Flag, Fehlermeldung bzw. Toast, Browser-Download).
+- **F13** `AdminStatusActions` (809 → 446 Zeilen): die Dialoge „Begründung“ (Ablehnen, Infos anfordern, drei Resets), „EEG umzuordnen“ und „Manuell aktivieren“ liegen in `admin-status-dialogs.tsx` mit eigenem State; der Elternteil remountet sie je Öffnung per `key` statt die Felder von Hand zurückzusetzen. Fehlerbeschreibung (Konflikt mit „Seite neu laden“) ist eine gemeinsame Funktion.
+- Aus dem Review: Begründungs-Dialog und „Manuell aktivieren“ lassen sich während des Requests nicht schließen (sonst Escape + Wiederöffnen → zweiter Statuswechsel bzw. zweiter POST); die Aktionsleiste bleibt gesperrt, solange der Begründungs-Dialog sendet (wie vor dem Aufteilen). Test `admin-status-dialogs.test.tsx`.
+
 ### Frontend-Kleinkram (Audit 2026-11-07: K13, Q-F2, Q-F3, Q-F5)
 
 - **K13** Der Statusfilter der Antragsliste bietet jetzt auch „E-Mail bestätigt“ an. Die Optionen kommen aus der Badge-Konfiguration (`STATUS_CONFIG`) statt aus einer eigenen Liste — gleiche Labels, kein Status fehlt mehr.
