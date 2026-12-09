@@ -10,6 +10,16 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Billing: Chargeback-Folgepunkte aus #200 (Mail-Race, Teil-/zurückgenommene Chargebacks, Vendor-Pre-Lookup, Cool-down nach Gutschrift)
+
+- **Mail-Race:** Webhook (Server-Pod) und Daily-Cron (CronJob-Pod) konnten denselben Chargeback gleichzeitig verarbeiten; beide sahen „noch nicht gemeldet“ → zwei Owner-Mails, zwei Audit-Zeilen. Neu: `InsertOncePerPayment` prüft und schreibt das Audit-Ereignis unter einer transaktionalen Advisory-Sperre je Art + Zahlung; Mandat-Flip und Mail laufen nur für den Gewinner. Der Schlüssel enthält die ID des jüngsten offenen Chargebacks, damit ein zweiter Chargeback nach einer Rücknahme wieder gemeldet wird (Einträge ohne ID gelten weiter pro Zahlung).
+- **Zurückgenommener Chargeback:** Bei einem Chargeback liest der Sync jetzt `GET /payments/{id}/chargebacks`. Tragen alle Chargebacks `reversedAt`, geht die Rechnung zurück auf `paid` (nur aus `sent`/`overdue` ohne `paid_at`, nicht bei Gutschrift), ein reiner Zahlungs-Cool-down endet (manuelle Sperren bleiben), neues Audit `mollie_chargeback_reversed` (einmal pro Zahlung). Das Mandat bleibt aus, keine Mail. Bisher blieb die Rechnung offen, obwohl das Geld zurück war.
+- **Teil-Chargeback:** Mail („Zurückgebuchter Betrag: EUR X von EUR Y“) und Audit nennen den offenen (nicht zurückgenommenen) Betrag statt `amountChargedBack`; Audit trägt `payment_amount` und `partial`. Die Rechnung wird weiterhin ganz geöffnet (sie kennt keinen Teilbetrag). Ist die Chargeback-Liste nicht lesbar, gilt wie bisher `amountChargedBack`.
+- **Vendor-Pre-Lookup vor der Lastschrift:** Vor `CreateRecurringPayment` sucht die Freigabe unter den Zahlungen des Mollie-Kunden eine gültige mit `metadata.billing_invoice_id` = Rechnung und übernimmt sie (Metadaten tolerant gelesen: eine von Hand angelegte Zahlung mit anderem Metadaten-Typ wird übersprungen). Schützt vor Doppel-Lastschrift nach Absturz + Neu-Freigabe außerhalb von Mollies 1-h-Idempotenz-Fenster. Ist Mollie nicht lesbar, wird nicht eingezogen (Rechnung `sent` mit Fehlervermerk, wie bei gescheitertem Create). FreeFinance bleibt beim bestehenden DB-Pre-Lookup (Restfenster PROJ-108c).
+- **Cool-down nach Gutschrift:** Storniert eine Gutschrift die letzte überfällige Rechnung einer EEG, endet der Zahlungs-Cool-down sofort (`reactivated`, `reason_code='credit_note'`) — nur wenn die jüngste Sperre der Zahlungs-Cool-down ist; manuelle Sperren bleiben.
+- `invoice_repo`: Spaltenliste und Scan-Schleife je einmal (`invoiceSelect`, `queryInvoices`) statt viermal.
+- Keine Migration (`billing_audit_log.kind` und `reason_code` ohne CHECK).
+
 ### Audit-Restpunkte: Core-Resync-Längen, CI-Postgres per Digest, Mail-`ctx` (Audit 2026-12-08)
 
 - **Core-Resync übernimmt keine zu langen Werte mehr.** Ist ein Wert in eegFaktura länger, als das Admin-Bearbeiten erlaubt (z. B. Straße oder Ort über 100 Zeichen), bleibt der Onboarding-Wert stehen; die Antwort meldet das Feld in `skipped`, die Admin-Oberfläche zeigt eine Warnung. Vorher wurde der Wert übernommen und der Antrag ließ sich danach im Admin-Bearbeiten nicht mehr speichern. Die übrigen Felder werden normal abgeglichen.
