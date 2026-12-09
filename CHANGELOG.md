@@ -10,6 +10,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend: `application.bank_confirmed_at` wird nicht mehr gelesen (Audit DC6, Schritt 1 von 2)
+
+- Die Spalte stempelte den Übergang `awaiting_bank_confirmation → ready_for_activation`; den Status gibt es seit PROJ-91 (2026-06-09) nicht mehr. Seitdem schrieb kein Code die Spalte, gelesen wurde sie nie (nur in `Application.BankConfirmedAt` gescannt; nicht im Frontend, Export oder Config-Export). Entfernt: Feld, Scan, Parameter von `UpdateStatusAdminTx`, die `= NULL`-Zeilen in `ResetImportTx`/`ResetToReviewTx`, API-Feld `bankConfirmedAt` (war `omitempty` und für alle seit PROJ-91 bearbeiteten Anträge leer), Swagger und Doku. Die Spalte bleibt vorerst in der Datenbank (ein alter Pod liest sie während des Rollouts); der Drop folgt in einem eigenen PR, wenn dieser Stand in Test und Prod läuft.
+- Doku: Die Reset-Pfade nannten eine Feldanzahl (13), die nicht mehr stimmte (`edition_at_activation`, `consent_reminder_*` kamen dazu). Die Zahl ist überall entfernt; `docs/api-spec.md` (`/reset-import`) führt jetzt die vollständige Liste, die anderen Stellen verweisen darauf.
+
 ### Formular-Konsistenz und einheitliche Bezeichnungen (Audit 2026-11-07 K15; Review-Folgepunkte #199/#201)
 
 - **Fehlerbehebung – Korrigieren-Link (`needs_info`):** Ein Unternehmen, eine Gemeinde oder ein Verein konnte beim Korrigieren die Ansprechperson bzw. die abweichende Rechnungs-E-Mail nicht entfernen. Das Formular schickte beim abgewählten Haken keinen Wert, der Server las das als „unverändert“, Ansprechperson und Rechnungs-E-Mail blieben gespeichert. Jetzt geht der Haken bei Organisationen immer als `true`/`false` mit (wie im Admin-Bearbeiten); der Server leert die Felder bei `false` (bestehende Logik). Bei Personentypen bleibt er weggelassen. Ebenso lassen sich Name und Telefon der Ansprechperson einzeln leeren (geleertes Feld geht als `""` mit, der Server speichert NULL — wie im Admin-Bearbeiten).
