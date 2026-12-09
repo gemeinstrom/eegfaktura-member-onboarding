@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Billing: Gutschrift-Mail an die EEG
+
+- **Text korrigiert:** Die Mail sagte, die Gutschrift werde „in der nächsten Abrechnungs-Periode verrechnet“ — das passiert nicht. Die Gutschrift storniert die Rechnung; eine offene Lastschrift wird storniert, ein bereits eingezogener (oder noch eingehender) Betrag wird erstattet. Die Mail sagt das jetzt so.
+
 ### Billing: Mandats-PDF für die Plattform-Abrechnung
 
 - **Neu:** Die Plattform erzeugt das SEPA-Lastschriftmandat (SEPA-Basis-Lastschrift, wiederkehrend), das die EEG unterschreibt. Zahlungsempfänger ist Stichting Mollie Payments mit Mollies Gläubiger-ID `NL08ZZZ502057730000` „im Auftrag von“ dem Plattform-Betreiber (`CUSTOMER_ONBOARDING_OWNER_NAME`/`_ADDRESS`, keine neue Konfiguration); Zahlungspflichtiger ist die EEG mit Name und Anschrift aus den Core-Stammdaten. Kontoinhaber, IBAN, BIC, Ort/Datum und Unterschrift trägt die EEG ein. Mandatsreferenz `MO-<RC>-<YYYYMMDD>` (Erzeugungsdatum, Wiener Zeit). Name, Anschrift und Gläubiger-ID von Mollie vor dem Livegang bestätigen.
