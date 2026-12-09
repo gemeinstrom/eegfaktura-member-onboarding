@@ -67,6 +67,15 @@ Hat der Antrag eine Zusatzinformation, steht sie als eigener Abschnitt **Zusatzi
 
 Ändert ein Admin die Zusatzinformation im Dialog **Bearbeiten**, bekommt das Mitglied zusätzlich die Mail **„Zusatzinformation zu deinem Antrag geändert“** mit dem neuen Text oder dem Hinweis, dass sie entfernt wurde. Die EEG-Kontaktadresse bekommt eine Kopie; „Antworten“ geht bei beiden Mails an die EEG. Ohne EEG-Kontaktadresse entfällt die Kopie. Ändert das Mitglied den Text selbst über den Rückfrage-Link, geht diese Mail nicht raus — ebenso nicht, solange das Mitglied seine E-Mail-Adresse noch nicht bestätigt hat (bei EEGs mit E-Mail-Bestätigung).
 
+### Beitrittserklärung zum Unterschreiben
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Hat die EEG [Beitrittserklärung vom Mitglied unterschreiben lassen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen) eingeschaltet, hängt an der Eingangsbestätigung (1) bzw. an der Mail beim Import (5) zusätzlich die **Beitrittserklärung** als eigenes PDF (`Beitrittserklaerung-<Antragsnummer>.pdf`) — immer in derselben Mail wie das SEPA-Mandat. Mitglieder ohne SEPA-Mandat bekommen sie mit der Eingangsbestätigung, ebenso alle Mitglieder, wenn in den EEG-Stammdaten Angaben für das Mandat fehlen. Die Mail nennt die angehängten Dokumente und bittet, sie unterschrieben an die EEG zurückzuschicken. Beim erneuten Senden der Eingangsbestätigung ist die Beitrittserklärung dabei, sofern sie zur Eingangsbestätigung gehört; das SEPA-Mandat wie bisher nicht. Die EEG-Ablage-Kopie des Mandats (Mail B) enthält die Beitrittserklärung nicht.
+
+Den **Vertragstext der Beitrittserklärung** aus den Einstellungen druckt die Plattform als Abschnitt **Vereinbarungen** in jede Beitrittserklärung und Beitrittsbestätigung.
+
 ### PDFs nachträglich herunterladen
 
 In der Antrags-Detailansicht kannst du die erzeugten Dokumente jederzeit über

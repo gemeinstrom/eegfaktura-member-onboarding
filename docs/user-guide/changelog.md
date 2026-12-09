@@ -6,6 +6,13 @@
 
 ## 2026-12-09
 
+**Beitrittserklärung vom Mitglied unterschreiben lassen**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld **Vertragstext der Beitrittserklärung** für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe [Admin-Einstellungen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen).
+
 **Plattform-Abrechnung: SEPA-Mandat zum Unterschreiben im Anhang**
 
 Die Mail beim Live-Schalten der Plattform-Abrechnung enthält jetzt das vorbereitete SEPA-Lastschriftmandat als PDF. Du trägst Kontoinhaber, IBAN, Ort und Datum ein, unterschreibst und schickst es an den Plattform-Betreiber zurück.

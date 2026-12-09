@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-141: Beitrittserklärung vom Mitglied unterschreiben lassen
+
+- **Neu:** Per-EEG-Schalter „Beitrittserklärung vom Mitglied unterschreiben lassen“ und Textfeld „Vertragstext der Beitrittserklärung“ (Migration 000102, Spalten `member_signs_joining_declaration`, `joining_declaration_contract_text` mit CHECK ≤ 5.000 Zeichen). Beide in `GET/PUT /api/admin/settings/eeg` (Patch-Semantik) und im Konfigurations-Export/-Import.
+- **PDF:** Abschnitt „VEREINBARUNGEN“ in Beitrittserklärung und Beitrittsbestätigung, wenn Text befüllt. Mit Schalter Unterschriftsblock für das Mitglied in der Beitrittserklärung, vor dem Vorstandsblock; beide Blöcke nie über einen Seitenumbruch getrennt.
+- **Mails:** Mit Schalter hängt die Beitrittserklärung als zweites PDF an der Mail mit dem SEPA-Mandat: Eingangsbestätigung (Absenden, Wieder-Einreichen, externe Schnittstelle, erneutes Senden) oder Import-Mail bei „SEPA-Mandat erst beim Import“ (Einzugsart core/b2b und vollständige EEG-Stammdaten fürs Mandat); sonst immer die Eingangsbestätigung. Nicht bei der Mandats-Erneuerung, nicht in der EEG-Ablage-Kopie des Mandats. Der Hinweis in der Mail nennt die tatsächlich angehängten Dokumente. Vorstands-Mail bei Aktivierung mit eigenem Text, wenn das Mitglied unterschreibt.
+- **Prüfung beim Speichern:** nur im PDF darstellbare Zeichen (Windows-1252), Meldung nennt das erste ungültige Zeichen; dieselbe Prüfung im Konfigurations-Import und gespiegelt im Admin-Web (Sofort-Meldung am Feld, Auto-Save wartet).
+
 ### Schema: Spalte `application.bank_confirmed_at` gelöscht (Audit DC6, Schritt 2 von 2, Migration 000101)
 
 - Migration 000101 `DROP COLUMN IF EXISTS bank_confirmed_at`. Der Code liest und schreibt die Spalte seit Schritt 1 (#215, ausgerollt 2026-12-09) nicht mehr. Werte aus der Zeit vor PROJ-91 gehen verloren; der Übergang selbst steht im `status_log`. Die Down-Migration legt die Spalte leer wieder an. **Rollback:** vor einem Rollback auf ein Image vor Schritt 1 erst `migrate down 1`.
