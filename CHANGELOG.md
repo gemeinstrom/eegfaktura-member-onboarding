@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend: Tenant-Prüfung an einer Stelle (Audit 2026-11-07 Q-B7)
+
+- Die EEG-Berechtigung der Admin-Handler läuft über `canAccessRC(claims, rc)` und `writeForbidden` in `internal/http/tenant.go`; die beiden gleichnamigen `parseRCAndCheck` (Admin, Datenexport) sind eine Funktion. 16 Inline-Prüfungen umgestellt (API-Key, Rechtsdokumente, Tarife, Antragsdetail, Kunden-Onboarding, EEG-Rechnungen, Config-Export), Zugriff unverändert: Superuser alles, Tenant-Admin nur RCs aus dem Token, ohne RCs nichts.
+- **Sichtbar:** Ein 403 wegen fremder EEG meldet in allen Handler-Prüfungen `Kein Zugriff auf diese EEG.` (Code `forbidden` wie bisher). Vorher je nach Endpunkt `Forbidden`, `Kein Zugriff auf diesen Antrag.` oder `Kein Zugriff auf diese EEG.`; drei Prüfungen in Services (EEG-Wechsel, fremde Datenexport-Konfigurationen/-Jobs, Kunden-Onboarding-Status) melden weiter `Forbidden`. Der Datenexport meldet ein fehlendes `rc_number` mit demselben Text wie die übrigen Admin-Endpunkte.
+- Listen-Filter (Antragsliste, Bulk-Aktionen, Import-/Aktivierungs-Batch, EEG-Liste) bleiben unverändert — dort ist `nil` das Superuser-Signal, keine Ja/Nein-Prüfung.
+- Query-Parameter-Namen unverändert; `docs/api-spec.md` §3 nennt jetzt die zwei Ausnahmen mit `rcNumber` (Tarife, Config-Export/-Import) und das 403-Format.
+- Tests: Tabellentests für `canAccessRC` (Superuser, mehrere RCs, `nil`/leere RC-Liste) und `parseRCAndCheck`.
+
 ### Helm: Postgres mit schreibgeschütztem Root-Dateisystem (KSV-0014)
 
 - Der Postgres-Container läuft mit `readOnlyRootFilesystem: true`. Beschreibbar sind nur das Daten-Volume und zwei `emptyDir` für `/var/run/postgresql` (Socket, Lockfile) und `/tmp`. Lokal mit `postgres:16-alpine`, UID 999 und read-only Root geprüft: Erst-Init, Neustart mit vorhandenen Daten, `CHECKPOINT` (Velero-Hook) und ein auf Platte ausgelagerter Sort laufen. Die KSV-0014-Ausnahme in `.trivyignore.yaml` entfällt; Trivy 0.77 meldet für `postgres.yaml` nichts. **Deploy:** Das Postgres-StatefulSet startet dabei einmal neu (kurze DB-Unterbrechung).
