@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Tests: DB-gestützte Integrationstests für Statuswechsel, Resets, Einreichen und Import (Audit 2026-11-07, T6)
+
+- Neues Paket `internal/integration`: läuft nur mit `TEST_DATABASE_URL` (sonst übersprungen), legt auf dem Server eine eigene Datenbank an, spielt alle Migrationen ein und löscht sie am Ende. Verdrahtung wie `cmd/server` mit echten Repositories und PDF-Generatoren, Mail und Core als Fakes; jeder Test legt seine eigene EEG an.
+- Abgedeckt: Aktivierung setzt Edition-Snapshot und Trial-Start (nur beim ersten Mal), auch über den Aktivierungs-Check-Batch; Ablehn-Mail-Fehler schreibt nichts, `notifyMember=false` geht ohne Mail durch; Vorstands-Modus rollt bei Mailfehler die Aktivierung samt Billing-Feldern zurück und verweigert ohne Kontaktadresse; PROJ-31-Sperre vor der Bestätigung; unerlaubter Übergang; `reset-import` (auch Sperre bei laufendem Import), `reset-activation` (Import-Daten bleiben), `reset-to-review` (Feld-Cleanup); Einreichen mit Einwilligungen, unbekanntes Dokument → 400 ohne Schreibvorgang, Bestätigungs-Token nur als Hash; Import erfolgreich bis `ready_for_activation`, Core-Fehler → `import_failed` und erneuter Import, Ablehnung vor dem Core-Aufruf (Status, fremder Tenant, Mitgliedsnummer im Core oder lokal vergeben).
+- CI: Der Backend-Job bekommt einen Postgres-16-Service und `TEST_DATABASE_URL`; `go test ./...` führt die Tests dort mit aus. Lokal: `TEST_DATABASE_URL=postgres://postgres:password@localhost:5432/postgres?sslmode=disable go test ./internal/integration/`.
+
 ### Frontend: Zählpunkt-Felder, Downloads und Status-Dialoge entflochten (Audit 2026-12-08, F11–F13, verhaltensneutral)
 
 - **F11** `MeteringPointFields` und seine Blöcke (Zählpunkt-Zeile, Erzeugung, Batterie, Verbrauch, abweichende Adresse) holen das Formular über `useFormContext` statt über eine `form`-Prop und leiten Sichtbarkeit/Pflicht je Feld selbst aus dem Feld-Zustand ab — die Zeile bekam vorher 21 Props, jetzt 6. Die beiden Effekte für die Checkboxen „Abweichende Adresse“ und „Batteriespeicher vorhanden“ bleiben bewusst: sie öffnen den Block, wenn Werte nachträglich per `form.reset` (Entwurf/Admin-Laden) ankommen, und lassen ihn danach offen; eine abgeleitete Variante würde beim Leeren aller Felder den Block zuklappen.
