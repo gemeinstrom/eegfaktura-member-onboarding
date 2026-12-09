@@ -145,6 +145,8 @@ go build -o bin/server.exe ./cmd/server && ./bin/server.exe
 ```
 
 The server reads configuration from environment variables (see `.env.example`).
+Without `KEYCLOAK_JWKS_URL` (no admin auth, local dev only) it starts only with
+`ENVIRONMENT=development`; `make run` sets that by default.
 Default port is `8080`. Health check: `GET http://localhost:8080/health`.
 
 **One-shot local setup**
