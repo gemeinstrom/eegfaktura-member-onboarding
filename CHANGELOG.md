@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Billing: Mandats-PDF für die Plattform-Abrechnung
+
+- **Neu:** Die Plattform erzeugt das SEPA-Lastschriftmandat (SEPA-Basis-Lastschrift, wiederkehrend), das die EEG unterschreibt. Zahlungsempfänger ist Stichting Mollie Payments mit Mollies Gläubiger-ID `NL08ZZZ502057730000` „im Auftrag von“ dem Plattform-Betreiber (`CUSTOMER_ONBOARDING_OWNER_NAME`/`_ADDRESS`, keine neue Konfiguration); Zahlungspflichtiger ist die EEG mit Name und Anschrift aus den Core-Stammdaten. Kontoinhaber, IBAN, BIC, Ort/Datum und Unterschrift trägt die EEG ein. Mandatsreferenz `MO-<RC>-<YYYYMMDD>` (Erzeugungsdatum, Wiener Zeit). Name, Anschrift und Gläubiger-ID von Mollie vor dem Livegang bestätigen.
+- **Mail beim Live-Schalten:** Ohne aktives Mandat hängt die Mail das PDF an (`sepa-lastschriftmandat-<Mandatsreferenz>.pdf`) und nennt die Referenz; den Zahlungsdienstleister nennt sie neutral „Mollie“. Scheitert die PDF-Erzeugung, geht keine Mail raus und die EEG wird nicht live geschaltet. Ohne `CUSTOMER_ONBOARDING_OWNER_NAME` bricht das Live-Schalten (ohne aktives Mandat) mit `409 owner_name_missing` ab.
+- **Owner-Download:** neuer Endpoint `GET /api/admin/billing/eegs/{rc}/mandate-pdf` (Owner-only, unabhängig vom Live-Status; Header `X-Mandate-Reference`, Referenz im Dateinamen; `409 owner_name_missing` ohne Betreiber-Name) und Button „Mandats-PDF“ im Tab EEGs bei EEGs ohne aktives Mandat; die Meldung nach dem Download nennt die Referenz. Jeder Download und jedes Live-Schalten an einem anderen Tag erzeugt eine neue Referenz — maßgeblich ist die auf dem unterschriebenen Papier.
+- **Review #226:** lange EEG-Namen und Anschriften brechen im PDF um statt aus dem Rahmen zu laufen.
+- **Mandat erfassen:** Hinweis unter dem Feld Mandatsreferenz („Steht auf dem unterschriebenen Mandat“); die Referenz wird bewusst nicht vorbefüllt, weil das Papier von einem anderen Tag stammen kann.
+
 ### Billing: Owner-Abrechnung — Preis-Version, Halte-Sperre, Rechnungsliste, Doppel-Gutschrift, Reaktivierung, Cockpit-Cool-down, Texte
 
 - **Neue Preis-Version:** „Neue Version anlegen“ scheiterte immer am EXCLUDE-Constraint (die offene Version wurde nicht geschlossen). Jetzt schließt eine Transaktion die offene Version der Edition zum neuen Startdatum und legt die neue an. Startdatum nicht nach dem Start der offenen Version → `400`; Überschneidung mit einer älteren Version → `409`. Der Dialogtext nennt die Regel.

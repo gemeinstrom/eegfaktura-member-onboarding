@@ -6,6 +6,13 @@
 
 ## 2026-12-09
 
+**Plattform-Abrechnung: SEPA-Mandat zum Unterschreiben im Anhang**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die Mail beim Live-Schalten der Plattform-Abrechnung enthält jetzt das vorbereitete SEPA-Lastschriftmandat als PDF. Du trägst Kontoinhaber, IBAN, Ort und Datum ein, unterschreibst und schickst es an den Plattform-Betreiber zurück.
+
 **Plattform-Abrechnung: SEPA-Mandat statt Test-Lastschrift**
 
 !!! warning "Derzeit nur in der Test-Umgebung"

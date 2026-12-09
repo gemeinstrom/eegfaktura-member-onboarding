@@ -770,12 +770,12 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 ### Was im Hintergrund passiert
 
 !!! warning "Derzeit nur in der Test-Umgebung"
-    Schritt 4 (SEPA-Mandat statt Test-Lastschrift) ist noch nicht in der Produktiv-Umgebung verfügbar.
+    Schritt 4 (SEPA-Mandat im Anhang statt Test-Lastschrift) ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
-4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit der Bitte, ein **unterschriebenes SEPA-Lastschriftmandat** deiner EEG an den Plattform-Betreiber zu schicken. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über **Mollie Payments B.V.** automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
+4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit dem vorbereiteten **SEPA-Lastschriftmandat** im Anhang (PDF, Mandatsreferenz im Format *MO-RC-Nummer-Datum*). Trage Kontoinhaber, IBAN, Ort und Datum ein, lass es von einer zeichnungsberechtigten Person unterschreiben und schick es an die in der Mail genannte Adresse des Plattform-Betreibers zurück. Auf dem Mandat steht als Zahlungsempfänger der Zahlungsdienstleister Mollie, der im Auftrag des Plattform-Betreibers einzieht. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über den Zahlungsdienstleister Mollie automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
 ### Edition wechseln
