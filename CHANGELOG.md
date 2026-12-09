@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Helm: Postgres mit schreibgeschütztem Root-Dateisystem (KSV-0014)
+
+- Der Postgres-Container läuft mit `readOnlyRootFilesystem: true`. Beschreibbar sind nur das Daten-Volume und zwei `emptyDir` für `/var/run/postgresql` (Socket, Lockfile) und `/tmp`. Lokal mit `postgres:16-alpine`, UID 999 und read-only Root geprüft: Erst-Init, Neustart mit vorhandenen Daten, `CHECKPOINT` (Velero-Hook) und ein auf Platte ausgelagerter Sort laufen. Die KSV-0014-Ausnahme in `.trivyignore.yaml` entfällt; Trivy 0.77 meldet für `postgres.yaml` nichts. **Deploy:** Das Postgres-StatefulSet startet dabei einmal neu (kurze DB-Unterbrechung).
+
 ### Tests: DB-gestützte Integrationstests für Statuswechsel, Resets, Einreichen und Import (Audit 2026-11-07, T6)
 
 - Neues Paket `internal/integration`: läuft nur mit `TEST_DATABASE_URL` (sonst übersprungen), legt auf dem Server eine eigene Datenbank an, spielt alle Migrationen ein und löscht sie am Ende. Verdrahtung wie `cmd/server` mit echten Repositories und PDF-Generatoren, Mail und Core als Fakes; jeder Test legt seine eigene EEG an.
