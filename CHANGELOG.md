@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Billing: bezahlte Rechnung hebt keine manuelle Sperre mehr auf
+
+- `OnInvoicePaid` nutzt denselben Helfer wie Gutschrift und Chargeback-Rücknahme: Reaktivierung nur, wenn keine überfällige Rechnung mehr offen ist **und** die jüngste Sperre der Zahlungs-Cool-down ist. Vorher hob jede bezahlte letzte Rechnung auch eine manuelle Sperre des Owners still auf. Ausnahme bleibt: Wurde die Rechnung erst *nach* der manuellen Sperre überfällig, ist der Zahlungs-Cool-down die jüngste Sperre, und die Zahlung hebt beide auf (Single-Reason-Modell).
+- Logs nennen jetzt, warum ein Cool-down nach einer Zahlung bleibt (`open_overdue` bzw. `latest_reason_code`).
+- Nebenwirkung: Bei einer EEG, die gar nicht gesperrt ist, schreibt eine Zahlung kein `reactivated`-Event mehr, und der Daily-Sync zählt sie nicht mehr als „Cool-down aufgehoben“.
+
 ### Billing: Chargeback-Folgepunkte aus #200 (Mail-Race, Teil-/zurückgenommene Chargebacks, Vendor-Pre-Lookup, Cool-down nach Gutschrift)
 
 - **Mail-Race:** Webhook (Server-Pod) und Daily-Cron (CronJob-Pod) konnten denselben Chargeback gleichzeitig verarbeiten; beide sahen „noch nicht gemeldet“ → zwei Owner-Mails, zwei Audit-Zeilen. Neu: `InsertOncePerPayment` prüft und schreibt das Audit-Ereignis unter einer transaktionalen Advisory-Sperre je Art + Zahlung; Mandat-Flip und Mail laufen nur für den Gewinner. Der Schlüssel enthält die ID des jüngsten offenen Chargebacks, damit ein zweiter Chargeback nach einer Rücknahme wieder gemeldet wird (Einträge ohne ID gelten weiter pro Zahlung).
