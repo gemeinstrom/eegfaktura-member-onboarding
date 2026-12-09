@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Fix: Aktivierungs-Mail-Marker nach Reset nicht mehr gesetzt
+
+- Im Auto-Modus geht die Beitrittsbestätigung nach dem Commit asynchron raus und setzt danach `activation_notification_sent_at`. Wurde der Antrag in diesen Sekunden per `reset-activation` (oder einen späteren Reset) zurückgesetzt, ging die Beitrittsbestätigung trotzdem raus und der Marker stand danach wieder am Antrag; bei der nächsten Aktivierung übersprang der Versand die Mail. Jetzt prüft der Versand nach dem Neuladen auch den Status (nicht mehr `activated` → keine Mail, Info-Log), und es setzen `SetActivationNotificationSentAt` und `SetBoardDeclarationSentAt` (Vorstands-Modus, gleiches Muster nach dem Commit bzw. im Aktivierungs-Check-Batch) den Marker nur, solange der Antrag `activated` ist (`WHERE status = 'activated'`); sonst Info-Log „activation marker skipped: application not found or not activated". Bewusstes Restrisiko: Reset und erneute Aktivierung beide innerhalb eines laufenden SMTP-Versands (Sekunden) — dann setzt der alte Versand den Marker der neuen Aktivierung. Swagger-Text zu `reset-activation` nennt jetzt `ready_for_activation` statt `imported` (PROJ-125). Beide Marker werden nur direkt nach einer Aktivierung gesetzt, sonst ändert sich nichts.
+
 ### Billing: bezahlte Rechnung hebt keine manuelle Sperre mehr auf
 
 - `OnInvoicePaid` nutzt denselben Helfer wie Gutschrift und Chargeback-Rücknahme: Reaktivierung nur, wenn keine überfällige Rechnung mehr offen ist **und** die jüngste Sperre der Zahlungs-Cool-down ist. Vorher hob jede bezahlte letzte Rechnung auch eine manuelle Sperre des Owners still auf. Ausnahme bleibt: Wurde die Rechnung erst *nach* der manuellen Sperre überfällig, ist der Zahlungs-Cool-down die jüngste Sperre, und die Zahlung hebt beide auf (Single-Reason-Modell).
