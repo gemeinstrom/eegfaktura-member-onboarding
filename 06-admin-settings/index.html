@@ -724,6 +724,34 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beitrittserklärung vom Mitglied unterschreiben lassen (Alle Optionen)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Beitrittserklärung vom Mitglied unterschreiben lassen (Alle Optionen)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertragstext-der-beitrittserklarung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertragstext der Beitrittserklärung
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#beitrittserklarung-vom-vorstand-genehmigen-lassen-alle-optionen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1535,6 +1563,58 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <p>So fällt es im Postfach sofort auf, dass für diesen Antrag ein abweichender Abrechnungs-Ablauf nötig ist.</p>
 <p><strong>Beispiel — Max Mustermann hakt die SEPA-Checkbox nicht an:</strong> Im Antrags-Detail erscheint über der Bankverbindungs-Karte ein blauer Info-Streifen mit der Mitteilung „Kein SEPA-Lastschriftmandat erteilt — die Bankdaten sind erfasst, aber kein Lastschriftauftrag aktiv. Zahlungsmodalitäten direkt mit dem Mitglied vereinbaren." Die Bank-Informationen siehst du wie sonst auch, nur das Mandat-PDF entfällt.</p>
 <p><strong>Bestehende Mitglieder umstellen:</strong> Der Admin-Edit-Form für einen einzelnen Antrag erlaubt weiterhin manuell die <em>Einzugsart</em> zu ändern — das ist unabhängig von diesem Toggle. Der Toggle wirkt nur auf neue Submits über das öffentliche Formular.</p>
+<h3 id="beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen">Beitrittserklärung vom Mitglied unterschreiben lassen <em>(Alle Optionen)</em><a class="headerlink" href="#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p>Für EEGs, die eine schriftliche Beitrittserklärung des Mitglieds brauchen — z. B. Genossenschaften. Das Mitglied unterschreibt die Beitrittserklärung (händisch oder mit ID Austria) und schickt sie an die EEG zurück.</p>
+<p><strong>Schalter aktiv:</strong> Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied (bei Organisationen: zeichnungsberechtigte Person) und geht als <strong>eigenes PDF in derselben Mail wie das SEPA-Mandat</strong> an das Mitglied:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung „SEPA-Mandat erst beim Import“</th>
+<th>Mitglied mit SEPA-Mandat</th>
+<th>Mitglied ohne SEPA-Mandat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aus</td>
+<td>Eingangsbestätigung (direkt nach dem Absenden)</td>
+<td>Eingangsbestätigung</td>
+</tr>
+<tr>
+<td>an</td>
+<td>Mail beim Import (mit Mitgliedsnummer)</td>
+<td>Eingangsbestätigung</td>
+</tr>
+</tbody>
+</table>
+<p>Fehlen in den EEG-Stammdaten Angaben für das SEPA-Mandat (z. B. die Gläubiger-ID), geht beim Import für ein SEPA-Basismandat keine Mandats-Mail raus — die Beitrittserklärung kommt dann gleich mit der Eingangsbestätigung. Bei Firmenlastschrift (B2B) wartet der Import ohnehin, bis die Stammdaten vollständig sind; dort kommt sie immer mit der Mail beim Import.</p>
+<p>Die Mail sagt, welche Dokumente angehängt sind und dass das Mitglied sie unterschrieben zurückschicken soll. Sendest du die Eingangsbestätigung erneut, ist die Beitrittserklärung dabei, wenn sie laut Tabelle zur Eingangsbestätigung gehört. Die Mail beim Import lässt sich nicht erneut senden; dafür nimmst du <strong>Herunterladen</strong>. Bei der Mandats-Erneuerung nach einer Bankdaten-Änderung kommt sie nicht noch einmal mit.</p>
+<p><strong>Mit Vorstands-Genehmigung:</strong> Die Beitrittserklärung hat dann zwei Unterschriftszeilen: zuerst das Mitglied, dann der Vorstand. Der Vorstand zeichnet das vom Mitglied unterschriebene und zurückgeschickte Exemplar gegen; die Mail an den Vorstand beim Wechsel auf „Aktiviert“ sagt das und nennt die angehängte Beitrittserklärung nur zur Ansicht bzw. als Ersatz.</p>
+<p><strong>Gut zu wissen:</strong></p>
+<ul>
+<li>Der Schalter wirkt nur für Mails, die ab dann verschickt werden. Bereits eingereichte Anträge bekommen nichts nachgeschickt; die Beitrittserklärung kannst du jederzeit im Antrag über <strong>Herunterladen</strong> holen.</li>
+<li>Steht „SEPA-Mandat erst beim Import“ auf an und stellst du einen Antrag vor dem Import auf „kein SEPA“ um, geht beim Import keine Mail raus. Lade die Beitrittserklärung dann über <strong>Herunterladen</strong> und schick sie selbst. Dasselbe gilt, wenn das SEPA-Mandat beim Import nicht erzeugt werden kann.</li>
+<li>Ergänzt du fehlende EEG-Stammdaten erst zwischen Einreichen und Import, bekommt ein Mitglied mit SEPA-Basismandat die Beitrittserklärung zweimal: mit der Eingangsbestätigung und mit der Mail beim Import.</li>
+<li>Aktivierst du einen Antrag ohne Import oder markierst ihn als manuell importiert, geht keine Mail beim Import raus — auch nicht die Beitrittserklärung. Lade sie dann über <strong>Herunterladen</strong> und schick sie selbst.</li>
+<li>Das SEPA-Mandat bleibt unverändert; es unterschreibt der Kontoinhaber.</li>
+<li>Nach eegFaktura hochgeladen wird die Beitrittserklärung weiterhin nur mit Vorstands-Genehmigung (siehe unten). Das unterschriebene Exemplar legst du selbst in eegFaktura ab.</li>
+</ul>
+<h4 id="vertragstext-der-beitrittserklarung">Vertragstext der Beitrittserklärung<a class="headerlink" href="#vertragstext-der-beitrittserklarung" title="Permanent link">&para;</a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p>Im Textfeld darunter trägst du eure eigenen Vereinbarungen ein — z. B. Preise, Vollmacht, Geltung von Satzung und Bezugsvereinbarung, Geschäftsanteil und Mitgliedsbeitrag. Der Text erscheint als Abschnitt <strong>Vereinbarungen</strong> auf jeder Beitrittserklärung und Beitrittsbestätigung, auf der Beitrittserklärung direkt über der Unterschrift des Mitglieds. Er gilt für alle Mitglieder der EEG; Absprachen mit einzelnen Mitgliedern gehören in die <a href="#zusatzinformation">Zusatzinformation</a> des Antrags.</p>
+<ul>
+<li>Reiner Text mit Zeilenumbrüchen und Absätzen, höchstens 5.000 Zeichen. Ein leeres Feld bedeutet: kein Abschnitt.</li>
+<li>Der Text funktioniert auch ohne den Schalter oben — dann steht er in Beitrittsbestätigung und Beitrittserklärung, nur ohne Unterschriftszeile für das Mitglied.</li>
+<li>Erlaubt sind die Zeichen, die das PDF darstellen kann: Umlaute, ß, €, „ “, ‚ ‘, –, …, • und Ähnliches. Zeichen wie ≥, ≤, ✓ oder Emojis werden nicht gespeichert; am Feld steht dann, welches Zeichen du ersetzen musst (z. B. „mind.“ statt „≥“).</li>
+<li>Änderst du den Text später, zeigen schon verschickte PDFs den alten Stand; ein neuer Download zeigt den aktuellen.</li>
+</ul>
 <h3 id="beitrittserklarung-vom-vorstand-genehmigen-lassen-alle-optionen">Beitrittserklärung vom Vorstand genehmigen lassen <em>(Alle Optionen)</em><a class="headerlink" href="#beitrittserklarung-vom-vorstand-genehmigen-lassen-alle-optionen" title="Permanent link">&para;</a></h3>
 <p>Manche EEGs wollen die Beitrittsbestätigung nicht automatisch ans Mitglied versenden lassen, sondern stattdessen vom Vorstand formell genehmigen lassen — z. B. weil die Statuten einen Aufnahmebeschluss erfordern oder die EEG den Beitrittsprozess mit einer unterschriebenen Bestätigung dokumentieren will.</p>
 <p><strong>Toggle aktiv:</strong> Beim Wechsel auf Status „Aktiviert" entfällt die automatische Beitrittsbestätigungs-Mail an das Mitglied. Stattdessen geht eine Beitrittserklärung mit Vorstands-Signaturblock am Ende an die in den EEG-Stammdaten hinterlegte Kontakt-E-Mail. Der Vorstand unterschreibt das Dokument und leitet es per Hand an das Mitglied weiter. Das Mitglied wird zusätzlich über die reguläre eegFaktura-Aktivierungs-Mail über seinen Status informiert.</p>
