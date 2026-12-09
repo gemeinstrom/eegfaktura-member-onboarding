@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## 2026-12-09
+
+Deployed: Test und Prod, `sha-c0097a2` (v1.53.0; #176–#227 und #236). Migrationen 000098–000100 angewendet; Test-Hinweise im User-Guide und im Admin-Handbuch entfernt. Helm: `billingDaily.trustedProxyCIDRs` aus den Env-Values entfernt (jetzt `backend.trustedProxyCIDRs`).
+
 ### Billing: Gutschrift-Mail an die EEG
 
 - **Text korrigiert:** Die Mail sagte, die Gutschrift werde „in der nächsten Abrechnungs-Periode verrechnet“ — das passiert nicht. Die Gutschrift storniert die Rechnung; eine offene Lastschrift wird storniert, ein bereits eingezogener (oder noch eingehender) Betrag wird erstattet. Die Mail sagt das jetzt so.

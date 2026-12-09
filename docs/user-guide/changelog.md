@@ -8,29 +8,17 @@
 
 **Plattform-Abrechnung: SEPA-Mandat zum Unterschreiben im Anhang**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die Mail beim Live-Schalten der Plattform-Abrechnung enthält jetzt das vorbereitete SEPA-Lastschriftmandat als PDF. Du trägst Kontoinhaber, IBAN, Ort und Datum ein, unterschreibst und schickst es an den Plattform-Betreiber zurück.
 
 **Plattform-Abrechnung: SEPA-Mandat statt Test-Lastschrift**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Wird die Plattform-Abrechnung für deine EEG live geschaltet, bittet dich eine Mail, ein unterschriebenes SEPA-Lastschriftmandat an den Plattform-Betreiber zu schicken. Die bisher angekündigte Test-Lastschrift über EUR 0,01 gibt es nicht mehr.
 
 **Edition wechseln: über den Plattform-Betreiber**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die E-Mail zur Einrichtung des SEPA-Mandats sagt jetzt, dass ein Wechsel zwischen Standard und Pro über den Plattform-Betreiber läuft. In den Einstellungen gibt es dafür keinen Schalter. Die Hilfe zum Tab **Rechnungen** nennt außerdem genau, welche Funktionen während eines Zahlungs-Cool-Downs gesperrt sind.
 
 **Abgleich mit eegFaktura: zu lange Werte werden nicht übernommen**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Ist beim **Stammdaten-Abgleich** ein Wert in eegFaktura länger, als das Bearbeiten-Formular erlaubt (z. B. Straße oder Ort über 100 Zeichen), bleibt der bisherige Wert stehen und eine Warnung nennt das Feld. Bisher wurde der Wert übernommen, und der Antrag ließ sich danach nicht mehr speichern.
 
@@ -38,24 +26,15 @@ Ist beim **Stammdaten-Abgleich** ein Wert in eegFaktura länger, als das Bearbei
 
 **Korrigieren-Link: Ansprechperson und Rechnungs-E-Mail lassen sich entfernen**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Hat ein Unternehmen, eine Gemeinde oder ein Verein beim Korrigieren des Antrags (Status *Info benötigt*) den Haken bei der Ansprechperson oder der abweichenden Rechnungs-E-Mail entfernt, blieben die Angaben bisher trotzdem gespeichert. Jetzt werden sie entfernt. Außerdem führt ein versehentliches Leerzeichen am Ende einer E-Mail-Adresse nicht mehr zu einem Fehler beim Absenden.
 
 **Einheitliche Bezeichnungen**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Mails, Beitritts-PDF und Admin-Oberfläche verwenden für den Mitgliedstyp dieselben Bezeichnungen wie das Beitrittsformular, z. B. „Pauschalierter Landwirt“ und „Gemeinde / öffentliche Körperschaft“. Der Rechnungsstatus heißt überall „Vorschau“ und „Überfällig“.
 
 ## 2026-11-26
 
 **Elektronisches SEPA-Mandat: Verifizierung als eigener Satz**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Der Satz zur elektronischen Zustimmung nennt jetzt zuerst Datum und Uhrzeit der Zustimmung: „Der Kunde hat der EEG Musterstadt am 22.11.2026 um 13:40 Uhr auf elektronischem Weg seine Zustimmung zum SEPA-Lastschriftmandat erteilt.“ Hat das Mitglied seine E-Mail-Adresse über den Bestätigungslink bestätigt, folgt „Seine E-Mail-Adresse wurde verifiziert.“ Bisher stand „nach Verifizierung seiner E-Mail-Adresse am …“ — zeitlich ungenau, denn die Bestätigung kommt erst nach dem Absenden.
 

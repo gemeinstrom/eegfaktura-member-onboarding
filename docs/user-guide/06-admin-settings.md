@@ -172,9 +172,6 @@ Im Modus *Alle Optionen* findest du einen separaten Toggle:
 
 Auch beim B2B-Audit-Pfad bekommt der EEG-Kontakt die Ablage-Kopie per E-Mail.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Der neue Wortlaut ist noch nicht in der Produktiv-Umgebung verfügbar. Dort steht noch „nach Verifizierung/Eingabe seiner E-Mail-Adresse am …“.
-
 > **Beispiel-Wortlaut Audit-Trail-Block:**
 > *Der Kunde hat der Musterstadt EEG am 21.05.2026 um 11:50 Uhr auf elektronischem Weg seine Zustimmung zum SEPA-Lastschriftmandat erteilt. Seine E-Mail-Adresse wurde verifiziert.*
 
@@ -212,9 +209,6 @@ Sobald die Hausbank des Mitglieds die B2B-Registrierung bestätigt hat, geht der
 ### SEPA-Feld für ausgewählte Mitgliedstypen auf optional setzen *(Alle Optionen)*
 
 Manche EEGs erzwingen SEPA-Lastschrift nicht für alle Mitglieder — typische Fälle sind Privatmitglieder, die per Dauerauftrag oder Überweisung zahlen möchten, oder Vereine mit eigener Buchhaltung, die nicht per Lastschrift gezogen werden wollen. Mit diesem Toggle kannst du das SEPA-Einwilligungs-Feld im Mitgliederformular für ausgewählte Mitgliedstypen **optional** statt verpflichtend machen.
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Checkboxen heißen „Privatperson“ und „Gemeinde / öffentliche Körperschaft“ derzeit nur in der Test-Umgebung; in der Produktiv-Umgebung noch „Privat“ und „Gemeinde“.
 
 **Toggle aktiv:** Im Modus *Alle Optionen* öffnet sich darunter eine Liste mit fünf Checkboxen — *Privatperson*, *Pauschalierter Landwirt*, *Verein*, *Gemeinde / öffentliche Körperschaft*, *Unternehmen*. Du wählst, für welche Mitgliedstypen die SEPA-Einwilligung im Formular optional sein soll. Mitglieder dieser Typen können den Antrag dann auch ohne Häkchen bei der SEPA-Lastschriftermächtigung einreichen — in dem Fall wird die *Einzugsart* auf „Kein SEPA" gesetzt und es wird kein Mandat-PDF erzeugt.
 
@@ -769,9 +763,6 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 
 ### Was im Hintergrund passiert
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Schritt 4 (SEPA-Mandat im Anhang statt Test-Lastschrift) ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
@@ -779,9 +770,6 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
 ### Edition wechseln
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die E-Mail zur Einrichtung des SEPA-Mandats nennt den Weg über den Plattform-Betreiber erst in der Test-Umgebung; in der Produktiv-Umgebung verweist sie noch auf die EEG-Einstellungen.
 
 Den Wechsel zwischen den Editionen **Standard** und **Pro** stellst du nicht selbst ein — er läuft über den Plattform-Betreiber. Wichtig zu wissen:
 
