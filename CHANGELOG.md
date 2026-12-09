@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Schema: Spalte `application.bank_confirmed_at` gelöscht (Audit DC6, Schritt 2 von 2, Migration 000101)
+
+- Migration 000101 `DROP COLUMN IF EXISTS bank_confirmed_at`. Der Code liest und schreibt die Spalte seit Schritt 1 (#215, ausgerollt 2026-12-09) nicht mehr. Werte aus der Zeit vor PROJ-91 gehen verloren; der Übergang selbst steht im `status_log`. Die Down-Migration legt die Spalte leer wieder an. **Rollback:** vor einem Rollback auf ein Image vor Schritt 1 erst `migrate down 1`.
+
 ## 2026-12-09
 
 Deployed: Test und Prod, `sha-c0097a2` (v1.53.0; #176–#227 und #236). Migrationen 000098–000100 angewendet; Test-Hinweise im User-Guide und im Admin-Handbuch entfernt. Helm: `billingDaily.trustedProxyCIDRs` aus den Env-Values entfernt (jetzt `backend.trustedProxyCIDRs`).
