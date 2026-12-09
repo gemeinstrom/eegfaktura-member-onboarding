@@ -6,6 +6,13 @@
 
 ## 2026-12-09
 
+**Plattform-Abrechnung: SEPA-Mandat statt Test-Lastschrift**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Wird die Plattform-Abrechnung für deine EEG live geschaltet, bittet dich eine Mail, ein unterschriebenes SEPA-Lastschriftmandat an den Plattform-Betreiber zu schicken. Die bisher angekündigte Test-Lastschrift über EUR 0,01 gibt es nicht mehr.
+
 **Abgleich mit eegFaktura: zu lange Werte werden nicht übernommen**
 
 !!! warning "Derzeit nur in der Test-Umgebung"

@@ -769,10 +769,13 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 
 ### Was im Hintergrund passiert
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Schritt 4 (SEPA-Mandat statt Test-Lastschrift) ist noch nicht in der Produktiv-Umgebung verfügbar.
+
 1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
-4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, kommt einmalig eine **EUR 0,01-Test-Lastschrift** von **Mollie Payments B.V.** auf dein EEG-Konto. Das ist die SEPA-Mandate-Aktivierung und kein Fehler — die Lastschrift wird wieder gutgeschrieben. Danach werden die regulären Quartals-Rechnungen automatisch eingezogen.
+4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit der Bitte, ein **unterschriebenes SEPA-Lastschriftmandat** deiner EEG an den Plattform-Betreiber zu schicken. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über **Mollie Payments B.V.** automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Sechs nicht-kritische Funktionen (Datenweiterleitung, Reconciliation, Excel-Export usw.) gehen automatisch in einen Cool-Down — die Public-Mitglieder-Onboarding-Form bleibt **immer** offen. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
 ### Edition-Switch (im erweiterten Modus)
