@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Backend-Kleinkram (Audit 2026-11-07: T5, Q-B11, Q-B15; Review-Folgepunkte)
+
+- **Admin-`iban`:** Ein mitgesendeter, unveränderter IBAN-Wert (verglichen ohne jeglichen Whitespace und ohne Groß-/Kleinschreibung) wird jetzt angenommen und ignoriert; nur ein abweichender Wert bleibt `400`. Ein API-Client, der den ganzen Datensatz zurückschickt, scheitert nicht mehr. Test.
+- **Core-Pfadsegmente escaped:** Teilnehmer-ID, Tenant und Billing-Config-ID gehen per `url.PathEscape` in die Core-URLs — ein `/` oder `?` im Wert trifft keinen anderen Endpunkt. Für gültige Werte (UUIDs, RC-Nummern) ändert sich nichts. Test.
+- **T5** Sperre für `TEST_AUTH_MODE=headers` als `validateTestAuthMode` mit Tabellentest. Seit 2026-12-09 Allowlist: der Modus startet nur mit `ENVIRONMENT=development` (CI, Screenshots). Vorher sperrte nur der exakte Wert `production` — ein Tippfehler oder ein fehlender Wert hätte die fälschbaren Test-Header durchgelassen. Helm setzt `production` als Default, laufende Umgebungen sind nicht betroffen.
+- **Q-B11** Person-/Adressfelder und Zusatzangaben als gemeinsame Feldgruppen `PersonFieldsUpdate`/`ExtraFieldsUpdate` (eingebettet, JSON-Keys flach, Tags unverändert) mit je einem Helfer für Mitglieder- und Admin-Bearbeiten; dazu `grantNetworkOperatorAuthorization`. Gleiche Reihenfolge und Fehler wie vorher.
+- **Q-B15** `shared.Deref` statt acht gleicher `deref*`-Helfer; `claimsSubject(r)` statt 18 Inline-Kopien und `billingSubject`; ein `YesNoLabel` für Ja/Nein in Mails und Beitrittsbestätigungs-PDF (vorher sechs Inline-Kopien); `ResolveSepaMandateType` ohne ungenutzten Parameter; `ApplicationRepository.HasAnyActivationFor` (ohne Aufrufer) entfernt.
+
 ### Backend: Tenant-Prüfung an einer Stelle (Audit 2026-11-07 Q-B7)
 
 - Die EEG-Berechtigung der Admin-Handler läuft über `canAccessRC(claims, rc)` und `writeForbidden` in `internal/http/tenant.go`; die beiden gleichnamigen `parseRCAndCheck` (Admin, Datenexport) sind eine Funktion. 16 Inline-Prüfungen umgestellt (API-Key, Rechtsdokumente, Tarife, Antragsdetail, Kunden-Onboarding, EEG-Rechnungen, Config-Export), Zugriff unverändert: Superuser alles, Tenant-Admin nur RCs aus dem Token, ohne RCs nichts.
