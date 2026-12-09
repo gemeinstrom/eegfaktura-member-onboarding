@@ -13,6 +13,13 @@
 
 Wird die Plattform-Abrechnung für deine EEG live geschaltet, bittet dich eine Mail, ein unterschriebenes SEPA-Lastschriftmandat an den Plattform-Betreiber zu schicken. Die bisher angekündigte Test-Lastschrift über EUR 0,01 gibt es nicht mehr.
 
+**Edition wechseln: über den Plattform-Betreiber**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die E-Mail zur Einrichtung des SEPA-Mandats sagt jetzt, dass ein Wechsel zwischen Standard und Pro über den Plattform-Betreiber läuft. In den Einstellungen gibt es dafür keinen Schalter. Die Hilfe zum Tab **Rechnungen** nennt außerdem genau, welche Funktionen während eines Zahlungs-Cool-Downs gesperrt sind.
+
 **Abgleich mit eegFaktura: zu lange Werte werden nicht übernommen**
 
 !!! warning "Derzeit nur in der Test-Umgebung"

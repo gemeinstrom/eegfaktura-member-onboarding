@@ -776,15 +776,17 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
 4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit der Bitte, ein **unterschriebenes SEPA-Lastschriftmandat** deiner EEG an den Plattform-Betreiber zu schicken. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über **Mollie Payments B.V.** automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
-5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Sechs nicht-kritische Funktionen (Datenweiterleitung, Reconciliation, Excel-Export usw.) gehen automatisch in einen Cool-Down — die Public-Mitglieder-Onboarding-Form bleibt **immer** offen. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
+5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
-### Edition-Switch (im erweiterten Modus)
+### Edition wechseln
 
-Im erweiterten Modus findest du in den Stammdaten-Einstellungen einen Switch zwischen den Editionen **Standard** und **Pro**. Wichtig zu wissen:
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Die E-Mail zur Einrichtung des SEPA-Mandats nennt den Weg über den Plattform-Betreiber erst in der Test-Umgebung; in der Produktiv-Umgebung verweist sie noch auf die EEG-Einstellungen.
 
-- **Snapshot-Pattern**: bestehende Aktivierungen behalten ihren ursprünglichen Tarif, auch wenn du switchst. Nur **neue** Mitglieder-Aktivierungen ab dem Switch-Zeitpunkt tragen die neue Edition. So kannst du jederzeit problemlos wechseln, ohne dass alte Buchungen rückwirkend teurer werden.
-- **Pro → Standard Downgrade-Block**: ein Downgrade ist nur möglich, wenn keine Pro-only-Features mehr aktiv sind (Externe API-Key, Datenweiterleitung, Reconciliation-Backstop, Vorstands-Workflow, SEPA-Mandat-Audit, eigenes Brand-Theme). Der Dialog zeigt dir die Liste der aktiven Sperren mit Direktlinks zum jeweiligen Setting. Der automatische Upload nach eegFaktura sperrt den Wechsel nicht, seine Schalter bleiben dabei unverändert.
-- **Wirkungs-Zeitpunkt**: der Switch wirkt **sofort**. Du musst keine zusätzlichen Schritte machen — die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition versiegelt.
+Den Wechsel zwischen den Editionen **Standard** und **Pro** stellst du nicht selbst ein — er läuft über den Plattform-Betreiber. Wichtig zu wissen:
+
+- **Bestehende Aktivierungen behalten ihren Tarif**: Nur **neue** Mitglieder-Aktivierungen ab dem Wechsel tragen die neue Edition. Alte Buchungen werden nicht rückwirkend teurer.
+- **Wirkungs-Zeitpunkt**: der Wechsel wirkt **sofort**; die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition berechnet.
 
 ### Fragen?
 
