@@ -1206,10 +1206,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#edition-switch-im-erweiterten-modus" class="md-nav__link">
+  <a href="#edition-wechseln" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Edition-Switch (im erweiterten Modus)
+        Edition wechseln
       
     </span>
   </a>
@@ -2118,14 +2118,17 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <li><strong>Quartalsabschluss</strong>: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).</li>
 <li><strong>Live-Schalter</strong>: solange die Plattform-Abrechnung <strong>nicht</strong> live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf <code>Vorschau</code> — du kannst sie also vorher prüfen.</li>
 <li><strong>SEPA-Lastschrift via Mollie</strong>: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit der Bitte, ein <strong>unterschriebenes SEPA-Lastschriftmandat</strong> deiner EEG an den Plattform-Betreiber zu schicken. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über <strong>Mollie Payments B.V.</strong> automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.</li>
-<li><strong>Bei Zahlungsproblemen</strong>: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf <code>Überfällig</code> gesetzt. Sechs nicht-kritische Funktionen (Datenweiterleitung, Reconciliation, Excel-Export usw.) gehen automatisch in einen Cool-Down — die Public-Mitglieder-Onboarding-Form bleibt <strong>immer</strong> offen. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.</li>
+<li><strong>Bei Zahlungsproblemen</strong>: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf <code>Überfällig</code> gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.</li>
 </ol>
-<h3 id="edition-switch-im-erweiterten-modus">Edition-Switch (im erweiterten Modus)<a class="headerlink" href="#edition-switch-im-erweiterten-modus" title="Permanent link">&para;</a></h3>
-<p>Im erweiterten Modus findest du in den Stammdaten-Einstellungen einen Switch zwischen den Editionen <strong>Standard</strong> und <strong>Pro</strong>. Wichtig zu wissen:</p>
+<h3 id="edition-wechseln">Edition wechseln<a class="headerlink" href="#edition-wechseln" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Die E-Mail zur Einrichtung des SEPA-Mandats nennt den Weg über den Plattform-Betreiber erst in der Test-Umgebung; in der Produktiv-Umgebung verweist sie noch auf die EEG-Einstellungen.</p>
+</div>
+<p>Den Wechsel zwischen den Editionen <strong>Standard</strong> und <strong>Pro</strong> stellst du nicht selbst ein — er läuft über den Plattform-Betreiber. Wichtig zu wissen:</p>
 <ul>
-<li><strong>Snapshot-Pattern</strong>: bestehende Aktivierungen behalten ihren ursprünglichen Tarif, auch wenn du switchst. Nur <strong>neue</strong> Mitglieder-Aktivierungen ab dem Switch-Zeitpunkt tragen die neue Edition. So kannst du jederzeit problemlos wechseln, ohne dass alte Buchungen rückwirkend teurer werden.</li>
-<li><strong>Pro → Standard Downgrade-Block</strong>: ein Downgrade ist nur möglich, wenn keine Pro-only-Features mehr aktiv sind (Externe API-Key, Datenweiterleitung, Reconciliation-Backstop, Vorstands-Workflow, SEPA-Mandat-Audit, eigenes Brand-Theme). Der Dialog zeigt dir die Liste der aktiven Sperren mit Direktlinks zum jeweiligen Setting. Der automatische Upload nach eegFaktura sperrt den Wechsel nicht, seine Schalter bleiben dabei unverändert.</li>
-<li><strong>Wirkungs-Zeitpunkt</strong>: der Switch wirkt <strong>sofort</strong>. Du musst keine zusätzlichen Schritte machen — die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition versiegelt.</li>
+<li><strong>Bestehende Aktivierungen behalten ihren Tarif</strong>: Nur <strong>neue</strong> Mitglieder-Aktivierungen ab dem Wechsel tragen die neue Edition. Alte Buchungen werden nicht rückwirkend teurer.</li>
+<li><strong>Wirkungs-Zeitpunkt</strong>: der Wechsel wirkt <strong>sofort</strong>; die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition berechnet.</li>
 </ul>
 <h3 id="fragen">Fragen?<a class="headerlink" href="#fragen" title="Permanent link">&para;</a></h3>
 <p>Bei Rückfragen zur Plattform-Abrechnung wende dich an den Plattform-Betreiber. Die E-Mail-Adresse findest du am Ende jeder Rechnungs-E-Mail.</p>
