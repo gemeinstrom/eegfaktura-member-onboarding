@@ -4,6 +4,22 @@
 
 ---
 
+## 2026-12-08
+
+**Korrigieren-Link: Ansprechperson und Rechnungs-E-Mail lassen sich entfernen**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Hat ein Unternehmen, eine Gemeinde oder ein Verein beim Korrigieren des Antrags (Status *Info benötigt*) den Haken bei der Ansprechperson oder der abweichenden Rechnungs-E-Mail entfernt, blieben die Angaben bisher trotzdem gespeichert. Jetzt werden sie entfernt. Außerdem führt ein versehentliches Leerzeichen am Ende einer E-Mail-Adresse nicht mehr zu einem Fehler beim Absenden.
+
+**Einheitliche Bezeichnungen**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Mails, Beitritts-PDF und Admin-Oberfläche verwenden für den Mitgliedstyp dieselben Bezeichnungen wie das Beitrittsformular, z. B. „Pauschalierter Landwirt“ und „Gemeinde / öffentliche Körperschaft“. Der Rechnungsstatus heißt überall „Vorschau“ und „Überfällig“.
+
 ## 2026-11-26
 
 **Elektronisches SEPA-Mandat: Verifizierung als eigener Satz**

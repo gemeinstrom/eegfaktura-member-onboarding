@@ -213,7 +213,10 @@ Sobald die Hausbank des Mitglieds die B2B-Registrierung bestätigt hat, geht der
 
 Manche EEGs erzwingen SEPA-Lastschrift nicht für alle Mitglieder — typische Fälle sind Privatmitglieder, die per Dauerauftrag oder Überweisung zahlen möchten, oder Vereine mit eigener Buchhaltung, die nicht per Lastschrift gezogen werden wollen. Mit diesem Toggle kannst du das SEPA-Einwilligungs-Feld im Mitgliederformular für ausgewählte Mitgliedstypen **optional** statt verpflichtend machen.
 
-**Toggle aktiv:** Im Modus *Alle Optionen* öffnet sich darunter eine Liste mit fünf Checkboxen — *Privat*, *Pauschalierter Landwirt*, *Verein*, *Gemeinde*, *Unternehmen*. Du wählst, für welche Mitgliedstypen die SEPA-Einwilligung im Formular optional sein soll. Mitglieder dieser Typen können den Antrag dann auch ohne Häkchen bei der SEPA-Lastschriftermächtigung einreichen — in dem Fall wird die *Einzugsart* auf „Kein SEPA" gesetzt und es wird kein Mandat-PDF erzeugt.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Die Checkboxen heißen „Privatperson“ und „Gemeinde / öffentliche Körperschaft“ derzeit nur in der Test-Umgebung; in der Produktiv-Umgebung noch „Privat“ und „Gemeinde“.
+
+**Toggle aktiv:** Im Modus *Alle Optionen* öffnet sich darunter eine Liste mit fünf Checkboxen — *Privatperson*, *Pauschalierter Landwirt*, *Verein*, *Gemeinde / öffentliche Körperschaft*, *Unternehmen*. Du wählst, für welche Mitgliedstypen die SEPA-Einwilligung im Formular optional sein soll. Mitglieder dieser Typen können den Antrag dann auch ohne Häkchen bei der SEPA-Lastschriftermächtigung einreichen — in dem Fall wird die *Einzugsart* auf „Kein SEPA" gesetzt und es wird kein Mandat-PDF erzeugt.
 
 **Toggle aus (Standard):** Verhalten wie bisher — alle Mitglieder müssen der SEPA-Lastschrift im Formular zustimmen.
 
@@ -762,13 +765,13 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 
 - **Lesen**: die Liste ist read-only. Status-Änderungen, Gutschriften und PDF-Versand laufen über den Plattform-Betreiber.
 - **PDF-Download** kommt in einer späteren Iteration. Heute landet die Rechnung direkt per Mail bei dir.
-- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (Trial-Phase, keine Aktivierungen, oder Preview-Modus), siehst du „Noch keine Rechnungen erzeugt".
+- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (Trial-Phase, keine Aktivierungen, oder Vorschau-Modus), siehst du „Noch keine Rechnungen erzeugt".
 
 ### Was im Hintergrund passiert
 
-1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Preview`.
+1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
-3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Preview` — du kannst sie also vorher prüfen.
+3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
 4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, kommt einmalig eine **EUR 0,01-Test-Lastschrift** von **Mollie Payments B.V.** auf dein EEG-Konto. Das ist die SEPA-Mandate-Aktivierung und kein Fehler — die Lastschrift wird wieder gutgeschrieben. Danach werden die regulären Quartals-Rechnungen automatisch eingezogen.
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Sechs nicht-kritische Funktionen (Datenweiterleitung, Reconciliation, Excel-Export usw.) gehen automatisch in einen Cool-Down — die Public-Mitglieder-Onboarding-Form bleibt **immer** offen. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 

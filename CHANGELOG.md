@@ -10,6 +10,19 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Formular-Konsistenz und einheitliche Bezeichnungen (Audit 2026-11-07 K15; Review-Folgepunkte #199/#201)
+
+- **Fehlerbehebung – Korrigieren-Link (`needs_info`):** Ein Unternehmen, eine Gemeinde oder ein Verein konnte beim Korrigieren die Ansprechperson bzw. die abweichende Rechnungs-E-Mail nicht entfernen. Das Formular schickte beim abgewählten Haken keinen Wert, der Server las das als „unverändert“, Ansprechperson und Rechnungs-E-Mail blieben gespeichert. Jetzt geht der Haken bei Organisationen immer als `true`/`false` mit (wie im Admin-Bearbeiten); der Server leert die Felder bei `false` (bestehende Logik). Bei Personentypen bleibt er weggelassen. Ebenso lassen sich Name und Telefon der Ansprechperson einzeln leeren (geleertes Feld geht als `""` mit, der Server speichert NULL — wie im Admin-Bearbeiten).
+- **Fehlerbehebung – Leerzeichen in E-Mail-Feldern:** Das Beitrittsformular prüfte E-Mail der Ansprechperson und Rechnungs-E-Mail getrimmt, schickte aber den Rohwert; „max@example.org “ scheiterte erst am Server mit 400. Jetzt trimmt der Payload E-Mail, Ansprechperson und Rechnungs-E-Mail wie das Admin-Bearbeiten; ein nur aus Leerzeichen bestehender Wert geht nicht mit.
+- **Externe API:** `residentStreet` und `residentCity` haben jetzt die Grenze 100 wie im öffentlichen Formular und im Admin-Bearbeiten (vorher 255). Ein längerer Wert wurde gespeichert, der Antrag ließ sich danach im Admin-Bearbeiten aber nicht mehr speichern. Längere Werte → `422 validation_error` mit Feldname; `docs/api-spec.md` 8.1 nennt die Grenzen. Abwägung: die DB-Spalte erlaubt 255; ein Integrator mit Straßen- oder Ortsnamen über 100 Zeichen bekommt jetzt 422 statt 201 — bei österreichischen Adressen praktisch ausgeschlossen. Werte über 100 Zeichen können weiterhin über den Core-Resync (`resync_service.go`) in den Antrag kommen — Folgepunkt, nicht in diesem PR.
+- **K15 – eine Quelle je Bezeichnung.** Backend: `shared.MemberTypeLabel` für Mails und das Beitritts-PDF (vorher zwei Kopien). Frontend: `MEMBER_TYPE_LABELS` aus `MEMBER_TYPE_OPTIONS` für Antrags-Detail, Admin-Bearbeiten und SEPA-Einstellungen; `billing/invoice-status.ts` für Owner-Rechnungsliste und EEG-eigene Rechnungen. Datenexport bleibt bewusst bei eigenen Tabellen (Zellwerte sind eine Datenschnittstelle für EEG-Tabellen und Plugins).
+- **Sichtbare Textänderungen** (Wortlaut des Beitrittsformulars ist maßgeblich):
+  - Mitglieder-Mail „Antrag eingegangen“, EEG-Benachrichtigung „Neuer Antrag“, Beitritts-PDF (Beitrittsbestätigung und Beitrittserklärung): Mitgliedstyp „Landwirt“ → „Pauschalierter Landwirt“, „Gemeinde“ → „Gemeinde / öffentliche Körperschaft“.
+  - Admin-Antragsdetail und Admin-Bearbeiten: „Gemeinde / öffentl. Körperschaft“ → „Gemeinde / öffentliche Körperschaft“.
+  - EEG-Einstellungen SEPA-Wahl: „Privat“ → „Privatperson“, „Gemeinde“ → „Gemeinde / öffentliche Körperschaft“.
+  - Rechnungen (Owner-Liste und EEG-Ansicht): „Draft“ → „Entwurf“, „Preview“ → „Vorschau“ (Owner), „Ueberfaellig“ → „Überfällig“; Billing-Audit-Filter „Ueberfaellig markiert“ → „Überfällig markiert“. Benutzerhandbuch (Rechnungen) spricht jetzt durchgehend von „Vorschau“.
+  - Unverändert: Datenexport-Zellwerte, Erzeugungsart (Kurzform „PV“ in der Zählpunkt-Detailzeile von Mail/PDF/Admin, Langform „Photovoltaik“ im Export — beides bewusst, jetzt im Code begründet).
+
 ### Backend-Kleinkram (Audit 2026-11-07: T5, Q-B11, Q-B15; Review-Folgepunkte)
 
 - **Admin-`iban`:** Ein mitgesendeter, unveränderter IBAN-Wert (verglichen ohne jeglichen Whitespace und ohne Groß-/Kleinschreibung) wird jetzt angenommen und ignoriert; nur ein abweichender Wert bleibt `400`. Ein API-Client, der den ganzen Datensatz zurückschickt, scheitert nicht mehr. Test.
