@@ -247,6 +247,11 @@ Der Knopf „Stammdaten aus eegFaktura abgleichen" pullt den aktuellen Mitgliede
 3. Wenn Felder unterschiedlich sind: Antrags-Detail wird sofort neu geladen mit den neuen Werten. Ein Toast bleibt 8 Sekunden sichtbar und nennt die geänderten Felder (z. B. „geänderte Felder: Telefon, PLZ (Wohnort), IBAN").
 4. Im Status-Verlauf erscheint ein neuer Eintrag „Stammdaten aus eegFaktura abgeglichen (geänderte Felder: …)".
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Zu lange Werte:** Ist ein Wert in eegFaktura länger, als das Bearbeiten-Formular erlaubt (z. B. Straße oder Ort über 100 Zeichen), wird er nicht übernommen. Eine Warnung nennt das Feld („Nicht übernommen, weil der Wert in eegFaktura zu lang ist: …"). Kürze den Wert in eegFaktura und gleiche erneut ab. Die übrigen Felder werden normal übernommen.
+
 **Wenn ein Antrag manuell aktiviert wurde (ohne Import):** der Knopf ist ausgegraut mit Hinweis „Antrag wurde manuell aktiviert ohne Import — kein Faktura-Mitgliederlink, Abgleich nicht möglich".
 
 #### SEPA-Mandat erneut senden

@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Audit-Restpunkte: Core-Resync-Längen, CI-Postgres per Digest, Mail-`ctx` (Audit 2026-12-08)
+
+- **Core-Resync übernimmt keine zu langen Werte mehr.** Ist ein Wert in eegFaktura länger, als das Admin-Bearbeiten erlaubt (z. B. Straße oder Ort über 100 Zeichen), bleibt der Onboarding-Wert stehen; die Antwort meldet das Feld in `skipped`, die Admin-Oberfläche zeigt eine Warnung. Vorher wurde der Wert übernommen und der Antrag ließ sich danach im Admin-Bearbeiten nicht mehr speichern. Die übrigen Felder werden normal abgeglichen.
+- **CI:** Postgres-Service im E2E-Job per Digest gepinnt.
+- **Mail-`ctx` (Q-B15-Rest):** bewusst nicht an den SMTP-Versand weitergereicht — ein abgebrochener Request würde sonst eine Mail abbrechen, deren Auslöser die DB schon gespeichert hat, ohne Wiederholung (Kunden-Onboarding). Begründung als Kommentar am `MailService`; gegen hängendes SMTP schützt der 10-s-Timeout.
+
 ### Backend: `application.bank_confirmed_at` wird nicht mehr gelesen (Audit DC6, Schritt 1 von 2)
 
 - Die Spalte stempelte den Übergang `awaiting_bank_confirmation → ready_for_activation`; den Status gibt es seit PROJ-91 (2026-06-09) nicht mehr. Seitdem schrieb kein Code die Spalte, gelesen wurde sie nie (nur in `Application.BankConfirmedAt` gescannt; nicht im Frontend, Export oder Config-Export). Entfernt: Feld, Scan, Parameter von `UpdateStatusAdminTx`, die `= NULL`-Zeilen in `ResetImportTx`/`ResetToReviewTx`, API-Feld `bankConfirmedAt` (war `omitempty` und für alle seit PROJ-91 bearbeiteten Anträge leer), Swagger und Doku. Die Spalte bleibt vorerst in der Datenbank (ein alter Pod liest sie während des Rollouts); der Drop folgt in einem eigenen PR, wenn dieser Stand in Test und Prod läuft.

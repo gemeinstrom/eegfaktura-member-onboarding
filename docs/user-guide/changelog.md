@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-09
+
+**Abgleich mit eegFaktura: zu lange Werte werden nicht übernommen**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Ist beim **Stammdaten-Abgleich** ein Wert in eegFaktura länger, als das Bearbeiten-Formular erlaubt (z. B. Straße oder Ort über 100 Zeichen), bleibt der bisherige Wert stehen und eine Warnung nennt das Feld. Bisher wurde der Wert übernommen, und der Antrag ließ sich danach nicht mehr speichern.
+
 ## 2026-12-08
 
 **Korrigieren-Link: Ansprechperson und Rechnungs-E-Mail lassen sich entfernen**
