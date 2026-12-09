@@ -62,3 +62,4 @@ next-env.d.ts
 
 # Trivy-Gate rendert den Chart hierhin (security-scan.yml)
 helm-rendered/
+/private/admin-guide/site/
