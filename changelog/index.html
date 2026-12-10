@@ -1090,7 +1090,42 @@
 <p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
 <p>Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
 </div>
-<p>Unter <em>Alle Optionen</em> stehen die Einstellungen im ersten Tab jetzt in Gruppen mit Überschrift: Registrierung, SEPA-Mandat, Beitrittsdokumente, Aktivierung und Erscheinungsbild. Die Schalter selbst und ihre Wirkung sind unverändert. Siehe <a href="../06-admin-settings/#eeg-stammdaten-sepa-mandat">Admin-Einstellungen</a>.</p>
+<p>Die Einstellungen sind jetzt nach Themen auf sechs Tabs verteilt statt auf zehn Tabs je Editor. Jeder Bereich in einem Tab hat eine eigene Überschrift. Die Schalter selbst und ihre Wirkung sind unverändert.</p>
+<table>
+<thead>
+<tr>
+<th>Bisher</th>
+<th>Jetzt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stammdaten &amp; SEPA: Registrierung aktiv, Stammdaten, Erscheinungsbild</td>
+<td><strong>Allgemein</strong></td>
+</tr>
+<tr>
+<td>Einleitungstext, Formular-Felder, Mehrfachteilnahme, Rechtsdokumente; aus Stammdaten &amp; SEPA: Zählpunkt-Prefixes, Genossenschaftsanteile</td>
+<td><strong>Formular</strong></td>
+</tr>
+<tr>
+<td>Stammdaten &amp; SEPA: E-Mail-Bestätigung, SEPA-Mandat, Beitrittsdokumente</td>
+<td><strong>Antrag &amp; Dokumente</strong> (nur Alle Optionen)</td>
+</tr>
+<tr>
+<td>Stammdaten &amp; SEPA: Aktivierungs-Kriterium, Hochladen nach eegFaktura; Erinnerung</td>
+<td><strong>Aktivierung</strong> (nur Alle Optionen)</td>
+</tr>
+<tr>
+<td>Datenweiterleitung, Externe API, Import / Export</td>
+<td><strong>Daten &amp; Schnittstellen</strong></td>
+</tr>
+<tr>
+<td>Rechnungen</td>
+<td><strong>Rechnungen</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Außerdem: Beim Wechsel von Tab, EEG oder Ansicht werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert, statt nach Verwerfen zu fragen. Blockiert eine fehlende Angabe das Speichern, nennt die Status-Anzeige den Tab, in dem sie fehlt. Der Schalter „Standard-Datenschutzerklärung im Registrierungsformular anzeigen“ steht direkt über der Liste der Rechtsdokumente und speichert automatisch. Der gelbe Hinweis in der einfachen Ansicht erscheint jetzt auch, wenn „Beitrittsbestätigung an die EEG senden“ aktiv ist oder ein eigener Text für die Erinnerung zur Datenfreigabe hinterlegt ist. Siehe <a href="../06-admin-settings/">Admin-Einstellungen</a>.</p>
 <h2 id="2026-12-09">2026-12-09<a class="headerlink" href="#2026-12-09" title="Permanent link">&para;</a></h2>
 <p><strong>Beitrittserklärung vom Mitglied unterschreiben lassen</strong></p>
 <div class="admonition warning">
@@ -1387,7 +1422,7 @@
 <p>Der Umschalter speichert pro EEG. Hinterlegte Werte versteckter Sektionen bleiben in der Datenbank — sie wirken weiter im Mitgliederformular, sind nur nicht editierbar. Wenn in der Einfachen Ansicht eine erweiterte Option aktiv ist (z. B. SEPA-B2B), erscheint oberhalb der Tabs ein <strong>gelber Hinweis-Banner</strong> mit Button „Alle Optionen anzeigen" — damit keine versteckte Einstellung unbemerkt wirkt.</p>
 <p>In der Einfachen Ansicht zeigt der Formular-Felder-Editor nur die drei im Catalog optional voreingestellten Felder (Telefon, Geburtsdatum, Teilnahmefaktor). Mit Alle Optionen die volle Liste (~27 Felder).</p>
 <p><strong>Default-Änderung:</strong> Bankname-Feld ist seit dieser Version <code>Ausgeblendet</code> per Default (statt <code>Optional</code>) — IBAN reicht für die meisten EEGs. Bestehende EEGs mit eigenem Eintrag bleiben unverändert. Wer den Bankname zeigen will, stellt das Feld auf <code>Optional</code> oder <code>Verpflichtend</code> (in <strong>Alle Optionen</strong> zu finden).</p>
-<p>→ <a href="../06-admin-settings/#einfache-ansicht-oder-alle-optionen-proj-67">Admin-Einstellungen — Einfache Ansicht oder Alle Optionen</a></p>
+<p>→ <a href="../06-admin-settings/#einfache-ansicht-oder-alle-optionen">Admin-Einstellungen — Einfache Ansicht oder Alle Optionen</a></p>
 <hr />
 <h2 id="2026-05-30">2026-05-30<a class="headerlink" href="#2026-05-30" title="Permanent link">&para;</a></h2>
 <p><strong>Vereinfachung: „Admin-Vorgabe"-Feldstatus bekommt kein Wert-Eingabefeld mehr</strong></p>
@@ -1542,7 +1577,7 @@
 <li><strong>Variante B:</strong> Mindestens ein Zählpunkt im Core hat eine laufende Netzbetreiber-Anmeldung. Aktiviert das Mitglied bereits sobald die EDA-Meldung beim Netzbetreiber gestartet ist, ohne den Abschluss abzuwarten.</li>
 </ul>
 <p>Beim Übergang auf „Aktiviert" wird die volle Beitrittsbestätigungs-Mail mit PDF versandt.</p>
-<p>→ <a href="../06-admin-settings/#aktivierungs-kriterium">Admin-Einstellungen — Aktivierungs-Kriterium</a></p>
+<p>→ <a href="../06-admin-settings/#aktivierungs-kriterium-alle-optionen">Admin-Einstellungen — Aktivierungs-Kriterium</a></p>
 <p><strong>Manueller Skip-Import — Ausnahmefall <code>approved → activated</code></strong></p>
 <p>Falls ein Mitglied im eegFaktura-Core bereits manuell angelegt/überschrieben wurde und der reguläre Import-Pfad übersprungen werden soll, gibt es jetzt im Detail-View den Button <strong>„Manuell aktivieren …"</strong> als Ausnahmefall.</p>
 <p>→ <a href="../05-admin-status/#ausnahmefall-approved-activated-manueller-skip-import">Statusverwaltung — Ausnahmefall: approved → activated</a></p>
@@ -1555,7 +1590,7 @@
 <p>Beide SEPA-Mandate (Basislastschrift CORE und B2B-Firmenlastschrift) zeigen im Unterschriftsfeld jetzt das <strong>Datum der Übermittlung</strong> vorbefüllt. Das Mitglied trägt nur noch Ort + Unterschrift ein. Das Datum wird im Antrags-Detail unter „Mandatsdatum" angezeigt und beim Faktura-Import als Mandate-Date mitgeführt.</p>
 <p><strong>Zählpunkt-Prefix pro EEG konfigurierbar</strong></p>
 <p>Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + PLZ-Bereich kommen, kannst du in den Einstellungen einen <strong>festen Prefix</strong> pro Richtung (Verbraucher / Einspeisung) hinterlegen. Das Mitglied tippt dann nur noch die individuellen letzten Stellen — der Prefix ist gelockt und kann nicht überschrieben werden. Beim Verlassen des Eingabefelds werden fehlende Stellen automatisch mit führenden Nullen ergänzt.</p>
-<p>→ <a href="../06-admin-settings/#zahlpunkt-prefixes">Admin-Einstellungen — Zählpunkt-Prefixes</a>
+<p>→ <a href="../06-admin-settings/#zahlpunkt-prefixes-alle-optionen">Admin-Einstellungen — Zählpunkt-Prefixes</a>
 → <a href="../02-member-registration/#schritt-6-zahlpunkte-angeben">Mitglieder-Registrierung — Zählpunkte</a></p>
 <p><strong>Zählpunkt-Format 2-6-5-20 in PDF + Mail</strong></p>
 <p>Die Zählpunkt-Nummer wird jetzt überall in der offiziellen E-Control-Gruppierung <code>AT 003100 00000 12345678901234567890</code> angezeigt (PDFs, Bestätigungs-E-Mails, Admin-Detail-View).</p>
