@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## 2026-12-10
+
+Deployed: Test und Prod, `sha-bce75c1` (v1.54.0; #217, #228, #237, #238). Migrationen 000101–000102 angewendet; Test-Hinweise im User-Guide entfernt.
+
 ### PROJ-142: Admin-Einstellungen thematisch in Tabs
 
 - Sechs Tabs nach Themen statt zehn Tabs je Editor: **Allgemein**, **Formular**, **Antrag & Dokumente**\*, **Aktivierung**\*, **Daten & Schnittstellen**, **Rechnungen** (\* nur „Alle Optionen“; ein ausgeblendeter aktiver Tab springt auf Allgemein). Jeder Bereich mit h3-Überschrift (`SettingsGroup`, jetzt mit Einleitungssatz).

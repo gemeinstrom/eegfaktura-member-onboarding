@@ -2,9 +2,6 @@
 
 Die Einstellungsseite ist über **Einstellungen** im Admin-Bereich erreichbar. Sie enthält alle EEG-spezifischen Konfigurationen, verteilt auf diese Tabs:
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Aufteilung in diese Tabs ist noch nicht in der Produktiv-Umgebung verfügbar. Dort heißen die Tabs noch „Stammdaten & SEPA“, „Einleitungstext“, „Formular-Felder“, „Mehrfachteilnahme“, „Erinnerung“, „Rechtsdokumente“, „Externe API“, „Datenweiterleitung“, „Rechnungen“ und „Import / Export“; die Abschnitte dieser Seite gelten dort sinngemäß.
-
 | Tab | Inhalt |
 |---|---|
 | [Allgemein](#tab-allgemein) | Mitgliederregistrierung aktiv, EEG-Stammdaten aus eegFaktura, Erscheinungsbild der Online-Registrierung *(Alle Optionen)* |
@@ -515,9 +512,6 @@ So fällt es im Postfach sofort auf, dass für diesen Antrag ein abweichender Ab
 
 ### Beitrittserklärung vom Mitglied unterschreiben lassen *(Alle Optionen)*
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Für EEGs, die eine schriftliche Beitrittserklärung des Mitglieds brauchen — z. B. Genossenschaften. Das Mitglied unterschreibt die Beitrittserklärung (händisch oder mit ID Austria) und schickt sie an die EEG zurück.
 
 **Schalter aktiv:** Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied (bei Organisationen: zeichnungsberechtigte Person) und geht als **eigenes PDF in derselben Mail wie das SEPA-Mandat** an das Mitglied:
@@ -543,9 +537,6 @@ Die Mail sagt, welche Dokumente angehängt sind und dass das Mitglied sie unters
 - Nach eegFaktura hochgeladen wird die Beitrittserklärung weiterhin nur mit Vorstands-Genehmigung (siehe unten). Das unterschriebene Exemplar legst du selbst in eegFaktura ab.
 
 #### Vertragstext der Beitrittserklärung
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Im Textfeld darunter trägst du eure eigenen Vereinbarungen ein — z. B. Preise, Vollmacht, Geltung von Satzung und Bezugsvereinbarung, Geschäftsanteil und Mitgliedsbeitrag. Der Text erscheint als Abschnitt **Vereinbarungen** auf jeder Beitrittserklärung und Beitrittsbestätigung, auf der Beitrittserklärung direkt über der Unterschrift des Mitglieds. Er gilt für alle Mitglieder der EEG; Absprachen mit einzelnen Mitgliedern gehören in die [Zusatzinformation](#zusatzinformation) des Antrags.
 

@@ -8,9 +8,6 @@
 
 **Einstellungen übersichtlicher gegliedert**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die Einstellungen sind jetzt nach Themen auf sechs Tabs verteilt statt auf zehn Tabs je Editor. Jeder Bereich in einem Tab hat eine eigene Überschrift. Die Schalter selbst und ihre Wirkung sind unverändert.
 
 | Bisher | Jetzt |
@@ -27,9 +24,6 @@ Außerdem: Beim Wechsel von Tab, EEG oder Ansicht werden wartende Änderungen an
 ## 2026-12-09
 
 **Beitrittserklärung vom Mitglied unterschreiben lassen**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld **Vertragstext der Beitrittserklärung** für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe [Admin-Einstellungen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen).
 
