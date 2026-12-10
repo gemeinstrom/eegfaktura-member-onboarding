@@ -81,6 +81,17 @@ Sobald du die fehlenden Werte einträgst, verschwindet der Banner und der Auto-S
 
 In diesem Abschnitt steuerst du die öffentliche Registrierung und hinterlegst die Stammdaten für das SEPA-Lastschriftmandat.
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Die Gruppen-Überschriften sind noch nicht in der Produktiv-Umgebung verfügbar; dort stehen die Einstellungen ohne Überschriften untereinander.
+
+Unter *Alle Optionen* stehen die weiteren Einstellungen in diesen Gruppen mit eigener Überschrift (die Abschnitte dieser Seite folgen noch der früheren Reihenfolge):
+
+- **Registrierung:** E-Mail-Adresse bestätigen, Genossenschaftsanteile, Zählpunkt-Prefixes
+- **SEPA-Mandat:** alle Einstellungen zum SEPA-Lastschriftmandat
+- **Beitrittsdokumente:** Beitrittserklärung vom Mitglied unterschreiben lassen (mit Vertragstext), Vorstands-Genehmigung, Beitrittsbestätigung an die EEG
+- **Aktivierung:** Aktivierungs-Kriterium, Dokumente nach eegFaktura hochladen
+- **Erscheinungsbild der Online-Registrierung**
+
 ![EEG-Einstellungen](images/admin-settings-eeg.png)
 
 ### Vertrag & Onboarding-Status (Plattform buchen)

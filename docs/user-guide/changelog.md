@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-10
+
+**Einstellungen übersichtlicher gegliedert**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Unter *Alle Optionen* stehen die Einstellungen im ersten Tab jetzt in Gruppen mit Überschrift: Registrierung, SEPA-Mandat, Beitrittsdokumente, Aktivierung und Erscheinungsbild. Die Schalter selbst und ihre Wirkung sind unverändert. Siehe [Admin-Einstellungen](06-admin-settings.md#eeg-stammdaten-sepa-mandat).
+
 ## 2026-12-09
 
 **Beitrittserklärung vom Mitglied unterschreiben lassen**

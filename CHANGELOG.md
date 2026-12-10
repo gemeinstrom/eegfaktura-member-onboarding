@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Admin-Einstellungen: Gruppen-Überschriften unter „Alle Optionen“
+
+- Der Tab „Stammdaten“ zeigt die erweiterten Einstellungen in fünf Gruppen mit Überschrift (Registrierung, SEPA-Mandat, Beitrittsdokumente, Aktivierung, Erscheinungsbild). Neue Komponente `SettingsGroup` (gleicher Stil wie der Erscheinungsbild-Abschnitt); die Auto-Upload-Schalter sind als `DocumentUploadSection` aus `ActivationDocumentsSection` herausgelöst und stehen unter „Aktivierung“. Felder, Speichern und Validierung unverändert. Die thematische Neuaufteilung der Tabs folgt als eigenes Feature.
+
 ### PROJ-141: Beitrittserklärung vom Mitglied unterschreiben lassen
 
 - **Neu:** Per-EEG-Schalter „Beitrittserklärung vom Mitglied unterschreiben lassen“ und Textfeld „Vertragstext der Beitrittserklärung“ (Migration 000102, Spalten `member_signs_joining_declaration`, `joining_declaration_contract_text` mit CHECK ≤ 5.000 Zeichen). Beide in `GET/PUT /api/admin/settings/eeg` (Patch-Semantik) und im Konfigurations-Export/-Import.
