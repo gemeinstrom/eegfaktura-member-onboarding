@@ -1,10 +1,12 @@
 # Was ist neu?
 
-Übersicht der Änderungen der letzten Tage, die für **EEG-Admins** und **Mitglieder** spürbar sind. Technische Details, Bug-Fixes ohne UI-Auswirkung und Infrastruktur-Themen sind hier bewusst weggelassen — die finden sich in der Commit-Historie.
+Übersicht der Änderungen nach Monat, die für **EEG-Admins** und **Mitglieder** spürbar sind. Technische Details, Bug-Fixes ohne UI-Auswirkung und Infrastruktur-Themen sind hier bewusst weggelassen — die finden sich in der Commit-Historie.
 
 ---
 
-## 2026-12-10
+## Dezember 2026
+
+_10. Dezember 2026_
 
 **Einstellungen übersichtlicher gegliedert**
 
@@ -21,7 +23,7 @@ Die Einstellungen sind jetzt nach Themen auf sechs Tabs verteilt statt auf zehn 
 
 Außerdem: Beim Wechsel von Tab, EEG oder Ansicht werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert, statt nach Verwerfen zu fragen. Blockiert eine fehlende Angabe das Speichern, nennt die Status-Anzeige den Tab, in dem sie fehlt. Der Schalter „Standard-Datenschutzerklärung im Registrierungsformular anzeigen“ steht direkt über der Liste der Rechtsdokumente und speichert automatisch. Der gelbe Hinweis in der einfachen Ansicht erscheint jetzt auch, wenn „Beitrittsbestätigung an die EEG senden“ aktiv ist oder ein eigener Text für die Erinnerung zur Datenfreigabe hinterlegt ist. Siehe [Admin-Einstellungen](06-admin-settings.md).
 
-## 2026-12-09
+_9. Dezember 2026_
 
 **Beitrittserklärung vom Mitglied unterschreiben lassen**
 
@@ -43,7 +45,7 @@ Die E-Mail zur Einrichtung des SEPA-Mandats sagt jetzt, dass ein Wechsel zwische
 
 Ist beim **Stammdaten-Abgleich** ein Wert in eegFaktura länger, als das Bearbeiten-Formular erlaubt (z. B. Straße oder Ort über 100 Zeichen), bleibt der bisherige Wert stehen und eine Warnung nennt das Feld. Bisher wurde der Wert übernommen, und der Antrag ließ sich danach nicht mehr speichern.
 
-## 2026-12-08
+_8. Dezember 2026_
 
 **Korrigieren-Link: Ansprechperson und Rechnungs-E-Mail lassen sich entfernen**
 
@@ -53,7 +55,9 @@ Hat ein Unternehmen, eine Gemeinde oder ein Verein beim Korrigieren des Antrags 
 
 Mails, Beitritts-PDF und Admin-Oberfläche verwenden für den Mitgliedstyp dieselben Bezeichnungen wie das Beitrittsformular, z. B. „Pauschalierter Landwirt“ und „Gemeinde / öffentliche Körperschaft“. Der Rechnungsstatus heißt überall „Vorschau“ und „Überfällig“.
 
-## 2026-11-26
+## November 2026
+
+_26. November 2026_
 
 **Elektronisches SEPA-Mandat: Verifizierung als eigener Satz**
 
@@ -63,7 +67,7 @@ Der Satz zur elektronischen Zustimmung nennt jetzt zuerst Datum und Uhrzeit der 
 
 Alle Bilder im Handbuch zeigen jetzt den aktuellen Stand der Oberfläche. Neu bebildert sind unter anderem die Dialoge zum Anfordern von Informationen, Ablehnen, Zurücksetzen und Umzuordnen, die Erinnerung zur Datenfreigabe, das Hochladen nach eegFaktura, die Zählpunkt-Adresse und der B2B-Schalter im Dialog **Bearbeiten**, Mehrfachteilnahme und Zusatzinformation sowie die Tabs **Mehrfachteilnahme** und **Rechnungen** in den Einstellungen.
 
-## 2026-11-25
+_25. November 2026_
 
 **Neu: Erinnerung zur Datenfreigabe**
 
@@ -89,7 +93,7 @@ Im Satz zur elektronischen Zustimmung steht „nach Verifizierung seiner E-Mail-
 
 Wer sich im selben Browser nacheinander mit verschiedenen Konten angemeldet hatte, konnte beim Import die Meldung „Der Import läuft ohne Tarif-Zuweisung …“ sehen, und der Import schlug fehl. Die Anmeldung bei eegFaktura gehörte dann noch zum vorherigen Konto. Jetzt wird sie automatisch erneuert, wenn sie nicht zum angemeldeten Konto passt, und beim Abmelden gelöscht.
 
-## 2026-11-24
+_24. November 2026_
 
 **Elektronisches SEPA-Mandat: neuer Wortlaut**
 
@@ -97,7 +101,7 @@ Der Satz im SEPA-Mandat-PDF, der die elektronische Zustimmung festhält, ist kü
 
 Unabhängig davon ein Tipp: Prüf, ob der Gläubigername deiner EEG in den eegFaktura-Stammdaten mit dem Namen übereinstimmt, den deine Bank zur Creditor-ID hinterlegt hat.
 
-## 2026-11-22
+_22. November 2026_
 
 **Neu: Zusatzinformation pro Antrag**
 
@@ -111,7 +115,7 @@ Auch diese beiden Mails an die EEG können interne Hinweise enthalten, etwa zur 
 
 Im Antrag findest du unter **Herunterladen** jetzt immer die **Beitrittserklärung** — in jedem Status (auch vor der Genehmigung) und auch dann, wenn deine EEG den Vorstands-Genehmigungs-Workflow nicht nutzt. Das PDF wird bei jedem Download aus den aktuellen Antragsdaten erzeugt. Solange noch keine Mitgliedsnummer vergeben ist, fehlt diese Zeile im PDF. Bisher gab es die Beitrittserklärung nur bei Status *Aktiviert* mit Vorstands-Workflow. Die Mail an den Vorstand und das Hochladen nach eegFaktura bleiben unverändert.
 
-## 2026-11-17
+_17. November 2026_
 
 **Mails zum Weiterleiten an das Mitglied: Antworten geht an die EEG**
 
@@ -121,19 +125,19 @@ Die Mails **Beitrittserklärung zur Unterzeichnung** (Vorstands-Freigabe) und **
 
 Im Dialog **Bearbeiten** eines Antrags kannst du jetzt bei jedem Zählpunkt den **Anlagennamen** eintragen oder korrigieren. Bisher ging das nur im Beitrittsformular. Der Anlagenname wird beim Import als Anlagenbezeichnung nach eegFaktura übernommen.
 
-## 2026-11-14
+_14. November 2026_
 
 **Fehler „Request Header Or Cookie Too Large“ behoben**
 
 Wer im Admin-Bereich angemeldet war, sah auf manchen Browsern (vor allem Safari) beim Öffnen der Beitrittsseite die Meldung „400 Bad Request – Request Header Or Cookie Too Large“. Die Anmeldung speichert jetzt weniger Daten im Browser, damit der Fehler nicht mehr entsteht. Wer ihn bereits sieht, muss einmal die gespeicherten Websitedaten löschen, denn auch Abmelden scheitert dann an derselben Meldung. In Safari: Einstellungen → Datenschutz → Websitedaten verwalten → „eegfaktura“ suchen → Entfernen. Danach neu anmelden. Alternativ funktioniert ein privates Fenster sofort.
 
-## 2026-11-12
+_12. November 2026_
 
 **Beitrittsdatum kommt beim Import nach eegFaktura**
 
 Das vom Mitglied angegebene Beitrittsdatum (**Aktiv am**) wird beim Import jetzt nach eegFaktura übernommen: als **Aktiv am** des Mitglieds und für alle Zählpunkte. Die Anmeldung beim Netzbetreiber wird damit zu diesem Datum angefordert, zum Beispiel zum 01. des Monats. Bisher stand dort immer der Tag des Imports. Bei schon importierten Mitgliedern bitte das Datum in eegFaktura korrigieren.
 
-## 2026-11-10
+_10. November 2026_
 
 **Abweichende Zählpunkt-Adresse im Bearbeiten-Dialog**
 
@@ -147,7 +151,7 @@ Hat ein Unternehmen, ein Verein oder eine Gemeinde eine abweichende Rechnungs-E-
 
 Unter dem ersten Zählpunkt steht jetzt: „Weitere Zählpunkte? Unten hinzufügen und bei „Richtung“ Verbraucher oder Erzeuger korrekt wählen.“
 
-## 2026-11-08
+_8. November 2026_
 
 **Neu: Frage zur Teilnahme an einer weiteren Energiegemeinschaft**
 
@@ -161,9 +165,11 @@ Felder mit Info-Symbol (z. B. Zählpunkt, Faktor, Anlagenname, Titel, Kontowortl
 
 Das Menü **Nach eegFaktura hochladen ▾** im Antrag und die Schalter für den automatischen Upload (Einstellungen, Alle Optionen) stehen jetzt jeder EEG zur Verfügung — nicht mehr nur in der Pro-Edition. Bisher waren sie bei vielen EEGs nicht zu sehen. Ein Wechsel der Edition schaltet die Schalter auch nicht mehr aus.
 
-## 2026-11-07
+_7. November 2026_
 
 **Dokumente bei Aktivierung automatisch nach eegFaktura hochladen (Pro)**
+
+*Inzwischen für alle EEGs verfügbar (8. November 2026).*
 
 In den EEG-Einstellungen (Alle Optionen) legst du jetzt pro Dokument fest, ob es beim Wechsel auf „Aktiviert" automatisch beim Mitglied in eegFaktura abgelegt wird: SEPA-Mandat, Beitrittsbestätigung und — bei Vorstands-Genehmigung — die unsignierte Beitrittserklärung. Alle Schalter sind standardmäßig aus. Der Upload läuft im Hintergrund, bremst Aktivierung und E-Mails nicht und steht im Antrag unter **Dokumente in eegFaktura** mit dem Auslöser „automatisch". Bereits hochgeladene Dokumente werden nicht ein zweites Mal hochgeladen. Bei einer Aktivierung ohne Import wird nicht automatisch hochgeladen — dort lädst du die Dokumente bitte manuell hoch und bestätigst das Mitglied im Dialog. Die vom Vorstand unterschriebene Beitrittserklärung ergänzt du weiterhin selbst in eegFaktura — willst du dort nur die signierte Fassung, lass ihren Schalter aus. Verfügbar in der Pro-Edition; beim Wechsel auf Standard werden die Schalter ausgeschaltet.
 
@@ -183,19 +189,23 @@ Im Registrierungsformular ist der Button **„Zählpunkt hinzufügen"** jetzt fa
 
 Die Eingangsbestätigung an das Mitglied führt jetzt jedes Rechtsdokument (z. B. Datenschutzerklärung, Satzung, ALB, Informationsblatt) mit **Link und sichtbarer Adresse** auf. So hat das Mitglied die Dokumente in seinem Postfach jederzeit wieder zur Hand, und die Übergabe ist dort dokumentiert — auch wenn die Mail ausgedruckt wird. Dokumente mit **„Nur zur Information"** heißen in der Mail jetzt korrekt **„Zur Kenntnis genommen am …"** statt „Zugestimmt am …". Es gilt der Link, der beim Absenden gespeichert wurde. Du musst dafür nichts einstellen.
 
-## 2026-10-25
+## Oktober 2026
+
+_25. Oktober 2026_
 
 **Abweichende Zählpunkt-Adresse wird jetzt nach eegFaktura übernommen**
 
 Hat ein Mitglied für einen Zählpunkt eine eigene, von der Mitgliedsadresse abweichende Adresse angegeben, landet diese Adresse beim Import jetzt auch in eegFaktura am Zählpunkt. Bisher wurde dort immer die Adresse des Mitglieds eingetragen. Zählpunkte ohne eigene Adresse übernehmen wie bisher die Mitgliedsadresse. Bereits importierte Mitglieder werden nicht nachträglich geändert — falls nötig, die Zählpunkt-Adresse bitte direkt in eegFaktura korrigieren.
 
-## 2026-07-14
+## Juli 2026
+
+_14. Juli 2026_
 
 **„Aktivierung zurücksetzen" führt nicht mehr in eine Sackgasse**
 
 Wenn du bei einem aktivierten Mitglied **Aktivierung zurücksetzen** klickst, landet der Antrag jetzt wieder im Status **„Bereit zur Aktivierung"** (vorher „Importiert"). Das ist wichtig, weil du ihn von dort aus **erneut aktivieren** kannst — entweder manuell über **„Als aktiv markieren"** oder automatisch über die Core-Prüfung. Bisher blieb ein zurückgesetzter Antrag in „Importiert" stecken und ließ sich weder manuell noch automatisch wieder aktivieren. Falls du den Antrag ganz zurücknehmen willst, steht dir dort weiterhin **„Auf Prüfung zurücksetzen"** zur Verfügung.
 
-## 2026-07-12
+_12. Juli 2026_
 
 **Aktivierungs-Kriterium „Variante B" ist genauer geworden**
 
@@ -205,7 +215,7 @@ Nutzt deine EEG das Aktivierungs-Kriterium **Variante B**, werden Mitglieder jet
 
 Bisher wurde das SEPA-Lastschriftmandat nur per E-Mail an das Mitglied geschickt. Ab sofort kannst du es — wie die Beitrittsbestätigung — jederzeit in der Antrags-Detailansicht über **Herunterladen ▾ → SEPA-Mandat** abrufen. Das Dokument wird unverändert erzeugt, ohne dass eine Mail versendet wird. Gibt es für den Antrag kein Mandat (kein SEPA gewählt) oder fehlen EEG-Stammdaten wie die Gläubiger-ID, bekommst du einen kurzen Hinweis, was noch ergänzt werden muss.
 
-## 2026-07-01
+_1. Juli 2026_
 
 **Mitglieder können ihren Antrag nach einer Rückfrage selbst korrigieren**
 
@@ -215,7 +225,9 @@ Stellt eine EEG eine Rückfrage („Info anfordern"), enthält die E-Mail an das
 
 Reicht ein Mitglied seinen Antrag nach deiner Rückfrage erneut ein, bekommst du jetzt eine **E-Mail-Benachrichtigung** – genau wie bei einem neuen Antrag. Das Mitglied erhält dabei ebenfalls wieder eine Bestätigung mit der Übersicht seiner Angaben. Du musst also nicht mehr selbst in der Liste nachsehen, ob schon jemand geantwortet hat.
 
-## 2026-06-20
+## Juni 2026
+
+_20. Juni 2026_
 
 **Plattform buchen schaltet sofort frei**
 
@@ -245,7 +257,7 @@ Der Gerichtsstand in den AGB (§ 11) ist jetzt **Linz**.
 
 Das Handbuch wurde durchgesehen und auf den aktuellen Stand gebracht — u. a.: Plattform-Buchung schaltet die EEG sofort frei und ist Voraussetzung für die Mitgliederregistrierung, die Rücksetz-Aktionen *Aktivierung zurücksetzen* und *Auf Prüfung zurücksetzen*, die korrekte Reihenfolge der Felder im Registrierungsformular sowie die Feldbezeichnung *Kontowortlaut*.
 
-## 2026-06-18
+_18. Juni 2026_
 
 **Datenweiterleitung: Haushalts-Felder wählbar**
 
@@ -255,7 +267,7 @@ Im Spalten-Picker der Datenweiterleitung gibt es jetzt die Kategorie **„Hausha
 
 In den EEG-Einstellungen gibt es einen neuen Schalter **„Beitrittsbestätigung an die EEG senden"**. Ist er aktiv, bekommt nicht das Mitglied die Beitrittsbestätigung beim Aktivieren, sondern die EEG-Kontakt-E-Mail erhält das fertige Beitrittsbestätigungs-PDF mit der Bitte, es ans Mitglied weiterzuleiten. So kann der Vorstand eine persönliche Grußnachricht ergänzen, bevor er die Bestätigung selbst verschickt. Der Schalter lässt sich nur einschalten, wenn in eegFaktura eine Kontakt-E-Mail hinterlegt und synchronisiert ist. Standardmäßig ist er aus — dann bekommt das Mitglied die Beitrittsbestätigung wie bisher direkt.
 
-## 2026-06-14
+_14. Juni 2026_
 
 **Datenweiterleitung: Export pro Zählpunkt**
 
@@ -271,7 +283,7 @@ Der Import einer Konfiguration von einer EEG auf eine andere brach in manchen F�
 
 Bei einem eigenen Farbschema wurden manche Hinweistexte schwarz statt in der gewählten Farbe dargestellt. Die Farben werden jetzt auch für helle Designs korrekt berechnet.
 
-## 2026-06-12
+_12. Juni 2026_
 
 **Neuer Tab „Rechnungen" in den Einstellungen**
 
@@ -285,17 +297,19 @@ Sobald in deiner EEG das erste Mitglied vollständig aktiviert ist, läuft eine 
 
 **Edition Standard / Pro im erweiterten Modus**
 
+*Inzwischen geändert: Die Edition wechselt der Plattform-Betreiber (9. Dezember 2026).*
+
 Im erweiterten Modus findest du in den Stammdaten-Einstellungen einen Switch zwischen den Editionen Standard und Pro. Wichtig: **bestehende Aktivierungen behalten ihren ursprünglichen Tarif**, auch wenn du switchst. Nur neue Mitglieder-Aktivierungen ab dem Switch-Zeitpunkt tragen die neue Edition. Pro → Standard ist nur möglich, wenn keine Pro-only-Features mehr aktiv sind (Datenweiterleitung, eigener Brand-Theme, …). Der Dialog zeigt dir die Sperren mit Direktlinks.
 
 **SEPA-Mandate-Aktivierung beim Produktiv-Start**
+
+*Inzwischen geändert: Statt der Test-Lastschrift unterschreibst du ein SEPA-Lastschriftmandat (9. Dezember 2026).*
 
 Sobald die Plattform-Abrechnung für deine EEG live geschaltet wird, kommt einmalig eine EUR 0,01-Test-Lastschrift von Mollie Payments B.V. auf dein EEG-Konto. Das ist die SEPA-Mandate-Validierung und **kein Fehler** — die Lastschrift wird wieder gutgeschrieben. Danach werden die regulären Quartals-Rechnungen automatisch eingezogen.
 
 Eine ausführliche Beschreibung findest du im User-Guide unter „Einstellungen → Tab Rechnungen".
 
----
-
-## 2026-06-11
+_11. Juni 2026_
 
 **EEG-Logo größer und rechts im Anmeldeformular-Kopf**
 
@@ -321,9 +335,7 @@ Zusätzlich werden auf der Mitglied-werden-Seite das **EEG-Logo** (aus eegFaktur
 
 Bestehende EEGs verändern sich nicht — sie behalten das Standard-Theme so lange, bis im Editor aktiv eine Vorlage gewählt oder eine Farbe gesetzt wird.
 
----
-
-## 2026-06-10
+_10. Juni 2026_
 
 **Antrag ablehnen ohne Mail an den Beitrittswerber**
 
@@ -351,6 +363,8 @@ Im Bankverbindungs-Block des Public-Formulars saßen IBAN-Eingabefeld und Kontow
 
 **Neue Statusaktion „Aktivierung zurücksetzen"**
 
+*Inzwischen geändert: Der Antrag landet in „Bereit zur Aktivierung“ statt in „Importiert“ (14. Juli 2026).*
+
 Im Status *Aktiviert* gibt es jetzt im Status-Block den Button „Aktivierung zurücksetzen". Damit kannst du einen Antrag zurück auf *Importiert* bringen — z. B. weil ein Mitglied versehentlich aktiviert wurde (manueller Klick oder Auto-Aktivierungs-Check trotz fehlender Core-Aktivität). Beim Reset wird ein gelber Warn-Banner eingeblendet, der dich daran erinnert, dass das Mitglied im eegFaktura-Core noch vorhanden sein kann und du dort separat den Status prüfen / korrigieren musst. Pflicht-Begründung von mindestens 10 Zeichen — landet im Statusverlauf mit dem Präfix `[reset-activation]`. Mitgliedsnummer und Core-Verknüpfung bleiben erhalten — es wird nur die Aktivierung selbst zurückgenommen.
 
 **Neue Statusaktion „Auf Prüfung zurücksetzen"**
@@ -361,9 +375,7 @@ Im Status *Importiert* steht neben dem bestehenden Button „Import zurücksetze
 
 > **Warntext bei „Import zurücksetzen" aktualisiert:** Der bisherige Hinweis „Anträge im Status 'Aktiviert' können nicht zurückgesetzt werden" passt nicht mehr — der Dialog verweist jetzt auf die neue Aktion „Aktivierung zurücksetzen" als ersten Schritt, falls du bei einem aktivierten Antrag gestartet bist.
 
----
-
-## 2026-06-09
+_9. Juni 2026_
 
 **Neues Toggle „Mitglied für Umstellung auf B2B vorbereiten"**
 
@@ -379,9 +391,7 @@ Der frühere Marker-Status für B2B-Anträge zwischen Import und Aktivierung ent
 
 Direkter Einzugsart-B2B-Pfad bleibt für Sonderfälle weiterhin im Bearbeiten-Dialog wählbar (z. B. wenn die Hausbank-Aktivierung schon erledigt ist und das Mitglied direkt B2B in den Core soll). Existierende Anträge werden mit dem Update automatisch auf das neue Modell (Core + Toggle=Ja) umgestellt.
 
----
-
-## 2026-06-08
+_8. Juni 2026_
 
 **Behoben: SEPA-Mandat-Mail bat trotz Audit-Trail um Unterschrift**
 
@@ -417,6 +427,8 @@ Ab jetzt bleibt die Anzeige nach Tab-Wechsel synchron mit dem gespeicherten Stan
 
 **Firmenlastschrift-Anträge werden im Faktura-Core zunächst als Basislastschrift angelegt**
 
+*Inzwischen geändert: Firmenlastschrift-Anträge gehen als Firmenlastschrift nach eegFaktura, der Status „Auf Bank-Bestätigung warten“ ist entfallen (9. Juni 2026).*
+
 Wenn ein Antrag mit Einzugsart *Firmenlastschrift (B2B)* importiert wird, legt das System ihn im eegFaktura-Core jetzt zunächst als *Basislastschrift (CORE)* an — nicht als B2B. Hintergrund: die B2B-Aktivierung verlangt eine separate Mandatsvereinbarung zwischen Mitglied und dessen Hausbank, die in der Praxis Tage bis Wochen dauert. Eine sofortige B2B-Abbuchung würde ohne Bank-Aktivierung abgelehnt; der CORE-Pfad überbrückt die Klärungs-Phase risikolos.
 
 Die EEG-Kontaktperson bekommt in der Aktivierungs-Mail (Auto-Modus und Vorstands-Modus) einen gelben Hinweis-Block: *„Hinweis B2B-SEPA-Mandat — Der Antrag wurde mit Einzugsart Firmenlastschrift (B2B) angelegt, aber zur Sicherheit im eegFaktura-Core zunächst als Basislastschrift (CORE) importiert. Bitte vereinbaren Sie die Firmenlastschrift-Aktivierung eigenständig mit der Hausbank des Mitglieds. Sobald die Bank die B2B-Aktivierung bestätigt hat, ändern Sie den SEPA-Typ im eegFaktura-Core manuell auf B2B."*
@@ -450,9 +462,7 @@ EEGs, die bisher mit reiner Online-Zustimmung gearbeitet haben (ohne PDF-Versand
 
 Das Feld „Kontoinhaber:in" im Mitglieder-Formular heißt jetzt **„Kontowortlaut"** und hat einen erklärenden Hinweis-Text: bitte den exakten Wortlaut aus dem Konto-/Bankauszug eintragen — bei gemeinsamen Konten beide Namen. Hintergrund: bei gemeinsamen Haushaltskonten haben Mitglieder bisher oft nur den eigenen Namen eingetragen, was dazu führte, dass die Bank die SEPA-Lastschrift abgelehnt hat (Kontowortlaut stimmt nicht mit dem Konto überein).
 
----
-
-## 2026-06-07
+_7. Juni 2026_
 
 **Elektronisches SEPA-Mandat als Opt-in pro EEG (CORE + B2B getrennt)**
 
@@ -467,9 +477,7 @@ Hintergrund: Die Rechtsbewertung der elektronischen Willenserklärung (formfreie
 
 **Was sich für Bestandsanträge ändert:** Beim erneuten Senden eines Mandats („SEPA-Mandat erneut senden" im Antragsdetail) oder bei der automatischen Mandat-Generierung beim Aktivieren übernimmt das System immer den aktuellen Stand der Toggles. Bereits an Mitglieder versandte PDFs bleiben unverändert.
 
-Details und Erklärungen: siehe [Admin-Einstellungen → SEPA-Lastschriftmandat → Elektronisches SEPA-Mandat statt Datum/Unterschrift](06-admin-settings.md).
-
----
+Details und Erklärungen: siehe [Admin-Einstellungen → SEPA-Lastschriftmandat → Welche Toggle-Kombination ergibt was?](06-admin-settings.md#welche-toggle-kombination-ergibt-was).
 
 **SEPA-Firmenlastschrift-PDF mit elektronischem Audit-Trail**
 
@@ -498,9 +506,7 @@ Neuer Toggle „Beitrittserklärung vom Vorstand genehmigen lassen, statt Beitri
 
 **Hinweis:** Wenn der Toggle aktiv ist, muss die EEG-Kontakt-Mail gepflegt sein. Fehlt sie, bricht der Aktivierungs-Übergang ab — der Antrag bleibt im vorherigen Status, du siehst die Fehlermeldung direkt.
 
----
-
-## 2026-06-01
+_1. Juni 2026_
 
 **Stammdaten aktivierter Mitglieder mit eegFaktura abgleichen**
 
@@ -515,11 +521,11 @@ Beide Knöpfe sind unabhängig voneinander. Der Admin entscheidet selbst, ob nac
 
 Der „Bearbeiten"-Knopf erschien bislang in jedem Status — Klicks in z. B. `Aktiviert` führten dann beim Speichern zu einem 409-Fehler. Jetzt wird der Knopf nur noch in den Status angezeigt, in denen Bearbeiten technisch erlaubt ist (`Eingereicht`, `In Bearbeitung`, `Rückfrage`, `Genehmigt`, `Import fehlgeschlagen`). In `Aktiviert` übernehmen die beiden neuen Stammdaten-Abgleich-Knöpfe (siehe oben) die Datenaktualisierung.
 
-→ [Statusverwaltung — Aktiviert: Stammdaten abgleichen + Mandat erneut senden](05-admin-status.md#activated--endzustand)
+→ [Statusverwaltung — Aktiviert: Stammdaten abgleichen + Mandat erneut senden](05-admin-status.md#activated-endzustand)
 
----
+## Mai 2026
 
-## 2026-05-31
+_31. Mai 2026_
 
 **Automatischer Abgleich mit eegFaktura**
 
@@ -532,8 +538,6 @@ Damit schließt sich die Lücke, wenn du Onboarding-Daten nicht über den Import
 Der bisherige Bestätigungs-Dialog vor dem ersten „Excel herunterladen" und der automatische Vermerk „An eegFaktura übergeben am …" beim Excel-Download sind entfernt. Hintergrund: der automatische Abgleich (siehe oben) deckt zuverlässig auf, wenn Onboarding-Daten tatsächlich im Kernsystem landen. Der Vermerk beim Excel-Download produzierte zu oft False-Positives (Backup-Download, „mal sehen wie das aussieht"). Der Excel-Download ist jetzt wieder ein gewöhnlicher Download ohne Bestätigung; der „An eegFaktura übergeben am …"-Vermerk im Detail-Header wird nur noch beim echten Import oder beim automatischen Abgleich gesetzt.
 
 → [Admin-Einstellungen — Automatischer Abgleich mit eegFaktura](06-admin-settings.md#automatischer-abgleich-mit-eegfaktura)
-
----
 
 **Neuer Umschalter „Einfache Ansicht" / „Alle Optionen" für die Einstellungsseite**
 
@@ -550,9 +554,7 @@ In der Einfachen Ansicht zeigt der Formular-Felder-Editor nur die drei im Catalo
 
 → [Admin-Einstellungen — Einfache Ansicht oder Alle Optionen](06-admin-settings.md#einfache-ansicht-oder-alle-optionen)
 
----
-
-## 2026-05-30
+_30. Mai 2026_
 
 **Vereinfachung: „Admin-Vorgabe"-Feldstatus bekommt kein Wert-Eingabefeld mehr**
 
@@ -584,6 +586,8 @@ Auf Tester-Nachfrage „Wofür ist Member-Onboarding eigentlich gedacht?" steht 
 
 **Geplant: Basic-/Advanced-Modus für Einstellungen**
 
+*Umgesetzt als „Einfache Ansicht“ / „Alle Optionen“ (31. Mai 2026).*
+
 Pilot-Rückmeldung: Die Menge an Konfigurations-Optionen überfordert kleine EEGs, die im Wesentlichen „Antragsdaten erfassen + an eegFaktura übergeben" wollen. Geplant ist daher ein **Toggle „Basic / Erweitert"** am Seitenkopf der Einstellungen: Basic zeigt nur die für den 80%-Use-Case relevanten Optionen (Registrierung aktiv, Stammdaten, einfaches SEPA, Einleitungstext, häufigste Formular-Felder, Rechtsdokumente, Datenweiterleitung), Erweitert blendet alles ein (heutiges Verhalten). Default für neue EEGs: Basic; bestehende EEGs behalten Advanced. Sobald implementiert, spiegelt sich die Klassifizierung auch in dieser Doku wider (z. B. Sektionen mit „(Erweitert)"-Marker, neuer Abschnitt „Welcher Modus passt zu mir?").
 
 **Doku-Schärfung: SEPA-Toggle-Kombinationen klarer erklärt**
@@ -598,9 +602,7 @@ Aus einer Tester-Runde kamen konkrete Erfahrungswerte, wann das Vollmachts-Feld 
 
 → [Admin-Einstellungen — Spezielle konfigurierbare Felder](06-admin-settings.md#spezielle-konfigurierbare-felder)
 
----
-
-## 2026-05-29
+_29. Mai 2026_
 
 **Feature: Excel-Download zählt jetzt auch als Übergabe an eegFaktura** *(am 2026-05-31 wieder zurückgenommen, siehe oben)*
 
@@ -612,9 +614,7 @@ Nach einem „Import zurücksetzen" landet ein Antrag wieder auf „Genehmigt". 
 
 → [Antrag ablehnen](05-admin-status.md)
 
----
-
-## 2026-05-28
+_28. Mai 2026_
 
 **Bug-Fix: SEPA-Mandatsreferenz + Mandatsdatum landen jetzt im Core**
 
@@ -632,9 +632,7 @@ Mitglieder, die online der SEPA-Lastschrift zugestimmt hatten (ohne dass die EEG
 
 → [Beitrittsbestätigung](07-emails-and-pdfs.md)
 
----
-
-## 2026-05-27
+_27. Mai 2026_
 
 **Bug-Fix: Konfigurations-Import zeigt jetzt sofort die übernommenen Werte**
 
@@ -656,9 +654,7 @@ Wenn die EEG kein zusätzliches SEPA-Mandat-PDF im Onboarding einbindet, der Ant
 
 → [Anträge verwalten](04-admin-applications.md)
 
----
-
-## 2026-05-26
+_26. Mai 2026_
 
 **Bug-Fix: Admin-Detail zeigt jetzt auch die Zusatzangaben**
 
@@ -676,9 +672,7 @@ Sobald ein Mitglied in den Status „importiert" oder „aktiviert" wechselte, v
 
 → [Anträge verwalten — Antrags-Detail](04-admin-applications.md)
 
----
-
-## 2026-05-25
+_25. Mai 2026_
 
 **Bug-Fix: EEG-Name in Stammdaten zeigt die Klar-Bezeichnung**
 
@@ -701,9 +695,7 @@ Behoben:
 
 → Bereits importierte Mitglieder sind nicht betroffen; der Fix wirkt nur auf Neu-Importe. Bestehende Einträge ohne Tarif/Netzbetreiber im Core bleiben unverändert und müssen weiterhin manuell nachgezogen werden (oder per `/reset-import` → erneuter Import).
 
----
-
-## 2026-05-24
+_24. Mai 2026_
 
 **Saubere Erfassung: „Umsatzsteuerpflichtig?"-Checkbox bei Unternehmen + Vereinen**
 
@@ -737,9 +729,7 @@ Beim Import zeigt eine **Diff-Vorschau** pro Sektion was sich ändert (hinzugef�
 
 Wenn eine EEG das Feld **Geburtsdatum** als Pflichtfeld konfiguriert hatte, scheiterten Vereins- und Unternehmens-Anträge mit „Geburtsdatum ist erforderlich" — obwohl das Feld im Formular für diese Typen gar nicht angezeigt wird. Behoben: der Pflicht-Check gilt jetzt nur noch für natürliche Personen (Privatperson, Landwirt). Analoge Korrektur für UID-Nummer (nur für Unternehmen, Gemeinde, Verein verlangt).
 
----
-
-## 2026-05-23
+_23. Mai 2026_
 
 **Neue Funktion: Datenweiterleitung an externe Systeme**
 
@@ -755,9 +745,7 @@ Jobs laufen asynchron im Hintergrund — eine Übersicht aller Läufe inkl. Down
 → [Admin-Einstellungen — Datenweiterleitung](06-admin-settings.md#datenweiterleitung)
 → [Anträge verwalten — Massenaktionen](04-admin-applications.md#massenaktionen)
 
----
-
-## 2026-05-21
+_21. Mai 2026_
 
 **Ansprechperson für Organisationen**
 
@@ -790,19 +778,17 @@ Beide nur sichtbar wenn die Netzbetreiber-Vollmacht aktiviert ist (Badge `+Vollm
 - „Titel" umbenannt in „Titel vor" (Symmetrie zu „Titel nach")
 - Hilfetexte für „Titel vor" und „Titel nach"
 
----
-
-## 2026-05-20
+_20. Mai 2026_
 
 **Mitglieder-Registrierung: UID-Nummer für Vereine jetzt optional**
 
 Bisher wurde die UID-Nummer bei Vereinen vom Validator als Pflichtfeld behandelt — fachlich falsch, da nicht jeder Verein eine UID hat. Das Feld ist jetzt optional und kann leer gelassen werden.
 
----
-
-## 2026-05-19
+_19. Mai 2026_
 
 **Aktivierungs-Modus pro EEG konfigurierbar**
+
+*Inzwischen geändert: Variante B aktiviert erst, wenn mindestens ein Zählpunkt beim Netzbetreiber aktiv ist (12. Juli 2026).*
 
 Steuert, wann ein Antrag automatisch von „Bereit zur Aktivierung" auf „Aktiviert" wechselt. Zwei Varianten:
 
@@ -825,9 +811,7 @@ Pro EEG steuerst du jetzt ob der **Teilnahmefaktor (%)** im Mitgliedsformular si
 
 → [Admin-Einstellungen — Formular-Felder](06-admin-settings.md#formular-felder-zahlpunktfelder)
 
----
-
-## 2026-05-18
+_18. Mai 2026_
 
 **SEPA-Mandat-Datum auf Übermittlungstag vorbefüllt**
 
@@ -852,9 +836,7 @@ Bisher war der Bankname fest sichtbar im Bankverbindungs-Block. Jetzt steuerst d
 
 Bisher Pflichtfeld bei `memberType=company`, jetzt durchgehend optional (auch wenn EEG-Feld-Config sie als „Pflicht" markiert hat).
 
----
-
-## 2026-05-17
+_17. Mai 2026_
 
 **Erzeugungsform + Batterie-Felder**
 
@@ -868,6 +850,8 @@ Erzeuger-Zählpunkte fragen jetzt die **Erzeugungsform** (PV / Wasser / Wind / B
 Die früheren Application-Level-Felder „Verbrauch Vorjahr/Prognose", „Einspeisung Prognose" und „PV-Leistung (kWp)" werden jetzt **pro Zählpunkt** abgefragt — direkt im jeweiligen Zählpunkt-Block des Formulars. Zusätzlich neu: **Einspeiselimit (kW)** für Anschlüsse mit begrenzter Einspeise-Leistung.
 
 **B2B-SEPA-Firmenlastschrift mit Mandatsreferenz beim Import**
+
+*Der Status „Warte auf Bank-Bestätigung“ ist inzwischen entfallen (9. Juni 2026).*
 
 Für Unternehmens-Anträge mit B2B-SEPA-Mandat kommt das Mandat-PDF jetzt erst beim Import mit der zugewiesenen **Mitgliedsnummer als Mandatsreferenz** (notwendig damit das Mandat digital signiert werden kann — ein nachträglich modifiziertes Mandat hätte eine ungültige Signatur). Bis dahin wartet der Antrag im Status **„Warte auf Bank-Bestätigung"** auf die Rückmeldung des Mitglieds.
 

@@ -30,7 +30,7 @@ Die erfassten Antragsdaten lassen sich auf zwei Wegen an Folgesysteme übergeben
 1. **Direkter Import in eegFaktura** — der Standard-Pfad. Ein Klick auf „In eegFaktura importieren" im Antrag erzeugt den Teilnehmer im Core inklusive Zählpunkten, Bankverbindung und SEPA-Mandat.
 2. **Plugin-basierte Datenweiterleitung** an beliebige andere Systeme. Heute ist als erstes Plugin der **Excel-/CSV-Export** verfügbar — mit frei konfigurierbarem Spalten-Mapping pro Zielsystem. Künftige Plugins (z. B. CRM-Anbindungen wie HubSpot oder Zoho) folgen demselben Muster: konfigurieren → Antrag auswählen → Plugin-Aktion auslösen.
 
-Details: [Admin-Einstellungen — Datenweiterleitung](06-admin-settings.md).
+Details: [Admin-Einstellungen — Datenweiterleitung](06-admin-settings.md#datenweiterleitung).
 
 ## Wie funktioniert der Prozess?
 
