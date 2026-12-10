@@ -10,6 +10,16 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-142: Admin-Einstellungen thematisch in Tabs
+
+- Sechs Tabs nach Themen statt zehn Tabs je Editor: **Allgemein**, **Formular**, **Antrag & Dokumente**\*, **Aktivierung**\*, **Daten & Schnittstellen**, **Rechnungen** (\* nur „Alle Optionen“; ein ausgeblendeter aktiver Tab springt auf Allgemein). Jeder Bereich mit h3-Überschrift (`SettingsGroup`, jetzt mit Einleitungssatz).
+- `AdminEEGSettingsEditor` bekommt `part` und wird je Tab einmal eingesetzt; Core-Abgleich und Logo lädt nur „Allgemein“. Speichern weiter über `PUT /api/admin/settings/eeg` mit allen Feldern.
+- Tab-, EEG- und Ansichtswechsel speichern einen wartenden Auto-Save des Einstellungsformulars und der Formular-Felder sofort (laufendes Speichern wird abgewartet); der Verwerfen-Dialog kommt nur noch, wenn danach etwas ungespeichert ist, und nennt die Bereiche. Dirty-Registry jetzt je Bereich (`SettingsArea`) mit `flushAll`.
+- Fehlt eine Pflichtangabe in einem anderen Tab, nennt die Auto-Save-Anzeige diesen Tab.
+- Datenschutz-Schalter (`showCentralPolicy`) im gemeinsamen Formular-Stand statt eigenem PUT mit Mount-Snapshot im Rechtsdokumente-Editor (hätte im selben Tab gespeicherte Schalter zurückgesetzt).
+- Hinweis-Banner der einfachen Ansicht erkennt zusätzlich „Beitrittsbestätigung an die EEG“ und einen eigenen Erinnerungstext.
+- Ersetzt die Gruppen-Überschriften aus dem Eintrag darunter. User-Guide `06-admin-settings.md` nach Tabs gegliedert, Screenshot-Generator und drei Playwright-Tests angepasst.
+
 ### Admin-Einstellungen: Gruppen-Überschriften unter „Alle Optionen“
 
 - Der Tab „Stammdaten“ zeigt die erweiterten Einstellungen in fünf Gruppen mit Überschrift (Registrierung, SEPA-Mandat, Beitrittsdokumente, Aktivierung, Erscheinungsbild). Neue Komponente `SettingsGroup` (gleicher Stil wie der Erscheinungsbild-Abschnitt); die Auto-Upload-Schalter sind als `DocumentUploadSection` aus `ActivationDocumentsSection` herausgelöst und stehen unter „Aktivierung“. Felder, Speichern und Validierung unverändert. Die thematische Neuaufteilung der Tabs folgt als eigenes Feature.

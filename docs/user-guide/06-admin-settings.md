@@ -1,6 +1,20 @@
 # Admin-Einstellungen
 
-Die Einstellungsseite ist über **Einstellungen** im Admin-Bereich erreichbar. Sie enthält alle EEG-spezifischen Konfigurationen.
+Die Einstellungsseite ist über **Einstellungen** im Admin-Bereich erreichbar. Sie enthält alle EEG-spezifischen Konfigurationen, verteilt auf diese Tabs:
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Die Aufteilung in diese Tabs ist noch nicht in der Produktiv-Umgebung verfügbar. Dort heißen die Tabs noch „Stammdaten & SEPA“, „Einleitungstext“, „Formular-Felder“, „Mehrfachteilnahme“, „Erinnerung“, „Rechtsdokumente“, „Externe API“, „Datenweiterleitung“, „Rechnungen“ und „Import / Export“; die Abschnitte dieser Seite gelten dort sinngemäß.
+
+| Tab | Inhalt |
+|---|---|
+| [Allgemein](#tab-allgemein) | Mitgliederregistrierung aktiv, EEG-Stammdaten aus eegFaktura, Erscheinungsbild der Online-Registrierung *(Alle Optionen)* |
+| [Formular](#tab-formular) | Einleitungstext, Formular-Felder, Mehrfachteilnahme, Zählpunkt-Prefixes und Genossenschaftsanteile *(Alle Optionen)*, Rechtsdokumente mit dem Datenschutz-Schalter |
+| [Antrag & Dokumente](#tab-antrag-dokumente-alle-optionen) *(Alle Optionen)* | E-Mail-Bestätigung, SEPA-Mandat, Beitrittsdokumente |
+| [Aktivierung](#tab-aktivierung-alle-optionen) *(Alle Optionen)* | Aktivierungs-Kriterium, Dokumente nach eegFaktura hochladen, Erinnerung zur Datenfreigabe |
+| [Daten & Schnittstellen](#tab-daten-schnittstellen) | Datenweiterleitung, Externe API, Konfiguration Import / Export |
+| [Rechnungen](#tab-rechnungen) | Abrechnungs-Rechnungen der Plattform an deine EEG |
+
+Beim Öffnen der Seite ist **Allgemein** aktiv. Über den Tabs steht die Karte [Vertrag & Onboarding-Status](#vertrag-onboarding-status-plattform-buchen).
 
 ## EEG auswählen
 
@@ -16,7 +30,7 @@ Direkt neben der EEG-Auswahl gibt es einen Umschalter **Einfache Ansicht / Alle 
 
 ![Umschalter Einfache Ansicht / Alle Optionen](images/admin-settings-view-mode.png)
 
-- **Einfache Ansicht** blendet erweiterte Optionen aus, die nur ein Bruchteil der EEGs braucht (SEPA-B2B, Mandat-Timing, Genossenschaftsanteile, Zählpunkt-Prefixes, E-Mail-Bestätigung, Aktivierungs-Kriterium und alle nicht-standardmäßig sichtbaren Formular-Felder). Die hinterlegten Werte bleiben in der Datenbank — sie sind nur nicht editierbar, solange du in der Einfachen Ansicht bist.
+- **Einfache Ansicht** blendet erweiterte Optionen aus, die nur ein Bruchteil der EEGs braucht (SEPA-B2B, Mandat-Timing, Genossenschaftsanteile, Zählpunkt-Prefixes, E-Mail-Bestätigung, Aktivierungs-Kriterium und alle nicht-standardmäßig sichtbaren Formular-Felder). Die Tabs **Antrag & Dokumente** und **Aktivierung** gibt es nur unter Alle Optionen. Die hinterlegten Werte bleiben in der Datenbank — sie sind nur nicht editierbar, solange du in der Einfachen Ansicht bist.
 - **Alle Optionen** zeigt die komplette Konfiguration wie bisher. Bestehende EEGs starten mit Alle Optionen (rückwärts-kompatibel), neu angelegte EEGs starten mit der Einfachen Ansicht.
 
 In dieser Doku sind erweiterte Abschnitte mit **„(Alle Optionen)"** im Header markiert.
@@ -48,16 +62,17 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 
 ## Speichern, Auto-Speichern, Tab-Wechsel-Schutz
 
-Die Einstellungsseite besteht aus mehreren Tabs. Welcher Tab wie speichert, ist bewusst pro Tab passend zur Bedienlogik gewählt:
+Die Tabs bestehen aus mehreren Bereichen. Wie ein Bereich speichert, ist bewusst passend zur Bedienlogik gewählt:
 
-| Tab | Speichern-Verhalten |
+| Bereich | Speichern-Verhalten |
 |---|---|
-| **Stammdaten & SEPA** | **Auto-Speichern** mit Wartetext-Hinweis. Jede Änderung wird nach ca. einer halben Sekunde Tipp-Pause automatisch persistiert; oben in der Karte zeigt ein Status-Indikator „Speichert…" / „Gespeichert". Wenn ein Schalter eine Folge-Eingabe verlangt (z. B. Genossenschaftsanteile aktivieren, ohne Anteilswert anzugeben), wartet der Auto-Save freundlich, bis du fertig bist — direkt unter dem Schalter erscheint ein gelber Hinweis-Banner, der zeigt, was noch fehlt. |
-| **Einleitungstext** | Expliziter **„Speichern"**-Button. Im Hintergrund läuft zusätzlich alle 30 Sekunden ein **Auto-Speichern als Sicherheitsnetz**, damit ein Browser-Crash dich nicht den ganzen Text kostet. |
-| **Formular-Felder** | **Auto-Speichern.** Jede Toggle-Änderung wird automatisch persistiert; oben in der Karte zeigt ein Status-Indikator „Speichert…" / „Gespeichert". Es gibt keinen Speichern-Button mehr. |
-| **Rechtsdokumente, Externe API, Datenweiterleitung, Import/Export** | Jede Aktion (Hinzufügen, Bearbeiten, Löschen, Schlüssel-Generieren …) wird **sofort** persistiert. Kein Sammel-Save nötig. |
+| **Einstellungen** — alle Schalter und Felder in den Tabs Allgemein, Antrag & Dokumente und Aktivierung sowie Zählpunkt-Prefixes, Genossenschaftsanteile und der Datenschutz-Schalter im Tab Formular | **Auto-Speichern** mit Wartetext-Hinweis. Jede Änderung wird nach ca. einer halben Sekunde Tipp-Pause automatisch persistiert; oben im Tab bzw. über dem Block zeigt ein Status-Indikator „Speichert…" / „Gespeichert". Wenn ein Schalter eine Folge-Eingabe verlangt (z. B. Genossenschaftsanteile aktivieren, ohne Anteilswert anzugeben), wartet der Auto-Save freundlich, bis du fertig bist — direkt unter dem Schalter erscheint ein gelber Hinweis-Banner, der zeigt, was noch fehlt. |
+| **Einleitungstext** (Tab Formular) | Expliziter **„Speichern"**-Button. Im Hintergrund läuft zusätzlich alle 30 Sekunden ein **Auto-Speichern als Sicherheitsnetz**, damit ein Browser-Crash dich nicht den ganzen Text kostet. |
+| **Formular-Felder** (Tab Formular) | **Auto-Speichern.** Jede Toggle-Änderung wird automatisch persistiert; oben in der Karte zeigt ein Status-Indikator „Speichert…" / „Gespeichert". Es gibt keinen Speichern-Button mehr. |
+| **Mehrfachteilnahme** (Tab Formular), **Erinnerung zur Datenfreigabe** (Tab Aktivierung) | Nur über den **„Speichern"**-Button, ohne Auto-Speichern. |
+| **Liste der Rechtsdokumente, Externe API, Datenweiterleitung, Import/Export** | Jede Aktion (Hinzufügen, Bearbeiten, Löschen, Schlüssel-Generieren …) wird **sofort** persistiert. Kein Sammel-Save nötig. |
 
-**Hinweis-Banner bei Stammdaten & SEPA — wann erscheint er?**
+**Hinweis-Banner bei den Einstellungen — wann erscheint er?**
 
 Drei Schalter haben Pflicht-Folge-Eingaben:
 
@@ -71,30 +86,13 @@ Wenn du einen dieser Schalter einschaltest, ohne die Folge-Felder auszufüllen, 
 > - Pflichtanteile je Standort (aktuell leer)
 > - Anteilswert in Euro (aktuell leer)
 
-Sobald du die fehlenden Werte einträgst, verschwindet der Banner und der Auto-Save speichert. Du bekommst keinen roten Fehler-Toast wie früher beim klassischen Save-Button — der Editor wartet einfach freundlich, bis dein Stand sauber konfigurierbar ist.
+Sobald du die fehlenden Werte einträgst, verschwindet der Banner und der Auto-Save speichert. Weil alle Einstellungen gemeinsam gespeichert werden, blockiert eine fehlende Angabe auch Änderungen in anderen Tabs. Dann steht unter der Status-Anzeige, in welchem Tab die Angabe fehlt (z. B. *„Speichern blockiert: Es fehlt eine Angabe im Tab „Antrag & Dokumente““*). Du bekommst keinen roten Fehler-Toast wie früher beim klassischen Save-Button — der Editor wartet einfach freundlich, bis dein Stand sauber konfigurierbar ist.
 
 **Wenn du einen Schalter wieder ausschaltest**, blendet der Editor die Sub-Felder vollständig aus und setzt deren Werte zurück. Die DB-Spalten werden beim nächsten Auto-Save geleert. Wenn du den Schalter später erneut einschaltest, startest du sauber bei null.
 
-**Schutz vor Datenverlust:** Wenn du den Tab oder die EEG wechselst, während es in **Stammdaten**, **Einleitungstext** oder **Formular-Felder** ungespeicherte Änderungen gibt, erscheint ein Confirm-Dialog („Hier bleiben" / „Verwerfen und wechseln"). Tabs mit ungespeicherten Änderungen tragen außerdem ein orangenes Punkt-Symbol im Tab-Header. Beim Schließen des Browser-Tabs oder beim Refresh warnt zusätzlich der Browser selbst.
+**Schutz vor Datenverlust:** Wechselst du den Tab, die EEG oder die Ansicht, werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert — du musst die halbe Sekunde nicht abwarten. Ist danach noch etwas ungespeichert (Speichern blockiert oder fehlgeschlagen, oder ungespeicherte Änderungen in Einleitungstext, Mehrfachteilnahme oder Erinnerung), erscheint ein Confirm-Dialog („Hier bleiben" / „Verwerfen und wechseln"), der die betroffenen Bereiche nennt. „Verwerfen" setzt alle zurück. Der aktuelle Tab trägt bei ungespeicherten Änderungen außerdem ein orangenes Punkt-Symbol. Beim Schließen des Browser-Tabs oder beim Refresh warnt zusätzlich der Browser selbst.
 
-## EEG-Stammdaten & SEPA-Mandat
-
-In diesem Abschnitt steuerst du die öffentliche Registrierung und hinterlegst die Stammdaten für das SEPA-Lastschriftmandat.
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Gruppen-Überschriften sind noch nicht in der Produktiv-Umgebung verfügbar; dort stehen die Einstellungen ohne Überschriften untereinander.
-
-Unter *Alle Optionen* stehen die weiteren Einstellungen in diesen Gruppen mit eigener Überschrift (die Abschnitte dieser Seite folgen noch der früheren Reihenfolge):
-
-- **Registrierung:** E-Mail-Adresse bestätigen, Genossenschaftsanteile, Zählpunkt-Prefixes
-- **SEPA-Mandat:** alle Einstellungen zum SEPA-Lastschriftmandat
-- **Beitrittsdokumente:** Beitrittserklärung vom Mitglied unterschreiben lassen (mit Vertragstext), Vorstands-Genehmigung, Beitrittsbestätigung an die EEG
-- **Aktivierung:** Aktivierungs-Kriterium, Dokumente nach eegFaktura hochladen
-- **Erscheinungsbild der Online-Registrierung**
-
-![EEG-Einstellungen](images/admin-settings-eeg.png)
-
-### Vertrag & Onboarding-Status (Plattform buchen)
+## Vertrag & Onboarding-Status (Plattform buchen)
 
 Ganz oben auf der Einstellungs-Seite steht die Karte **„Vertrag & Onboarding-Status"**. Sie zeigt, ob deine EEG die Plattform bereits gebucht hat, und ist die Voraussetzung dafür, die Mitgliederregistrierung scharfzuschalten.
 
@@ -103,7 +101,15 @@ Ganz oben auf der Einstellungs-Seite steht die Karte **„Vertrag & Onboarding-S
 - **Plattform buchen:** Mit der Bestätigung von **AGB** und **AVV** (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG **sofort frei** — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem AVV-Beleg.
 - **Status-Anzeige:** Die Karte zeigt den aktuellen Vertragsstatus (z. B. *noch nicht gebucht*, *aktiv* oder *ausgesetzt*).
 
-> Hintergrund: Der AVV regelt die Verarbeitung der Mitglieder-Daten in deinem Auftrag. Erst wenn er vorliegt, dürfen über das öffentliche Formular personenbezogene Daten erfasst werden — deshalb hängt die Registrierung an der Buchung (siehe nächster Abschnitt).
+> Hintergrund: Der AVV regelt die Verarbeitung der Mitglieder-Daten in deinem Auftrag. Erst wenn er vorliegt, dürfen über das öffentliche Formular personenbezogene Daten erfasst werden — deshalb hängt die Registrierung an der Buchung (siehe [Mitgliederregistrierung aktiv](#mitgliederregistrierung-aktiv)).
+
+---
+
+## Tab „Allgemein“
+
+Öffentliche Registrierung ein- und ausschalten, EEG-Stammdaten aus eegFaktura und das Erscheinungsbild der Online-Registrierung.
+
+![Tab Allgemein](images/admin-settings-eeg.png)
 
 ### Mitgliederregistrierung aktiv
 
@@ -137,6 +143,274 @@ Neun Werte werden direkt aus eegFaktura übernommen und sind in der Onboarding-O
 - **Grau — „eegFaktura nicht erreichbar"**: temporärer Ausfall des Core-Systems. Onboarding nutzt weiter den zuletzt gesyncten Stand.
 
 **Erstmaliger Sync nach Inbetriebnahme:** klicke einmal „Aus eegFaktura aktualisieren", damit die Stammdaten in die Onboarding-Datenbank kopiert werden. Bis dahin sind die Felder leer und die Hinweis-Box weist dich darauf hin.
+
+### Erscheinungsbild der Online-Registrierung *(Alle Optionen)*
+
+> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+![Erscheinungsbild der Online-Registrierung](images/admin-settings-eeg-brand.png)
+
+Die öffentliche Mitglied-werden-Seite (`/register/<RC-Nummer>`) lässt sich pro EEG farblich an die eigene Marke anpassen. Der Editor liefert eine **Vorlagen-Listbox** mit 16 vorgefertigten Farb-Kombinationen als schnellen Einstieg und acht einzelne **Color-Picker**, mit denen du das Ergebnis punktgenau anpassen kannst.
+
+#### Vorlage wählen
+
+Die Listbox am oberen Rand des Editors enthält 22 Vorlagen aus drei etablierten Design-Systemen. Ein Klick lädt komplettes Farbschema und Schriftart in die Felder darunter — überschreibt also bisherige Einstellungen. Eigene Anpassungen, die du danach machst, bleiben erhalten.
+
+| Set | Vorlagen |
+|---|---|
+| **shadcn/ui** | Red, Orange, Yellow, Green, Blue, Violet — jeweils in Hell und Dunkel |
+| **IBM Carbon** | Blue, Teal, Magenta — jeweils in Hell und Dunkel |
+| **Dark-Mode-Klassiker** | Teal (Standard), Leaf, Sun, Slatey |
+
+Die shadcn-Themes sind auf das Card-auf-Background-Layout dieses Formulars zugeschnitten — anders als z. B. Material 3, das mit Elevation/Schatten arbeitet, trennt shadcn die Card-Schicht durch einen leicht verschobenen Hintergrund-Ton sichtbar vom Body. Die Dark-Mode-Klassiker sind die bisherigen vier Presets — sie sind als Vorlage weiterhin verfügbar, der frühere getrennte „Preset"-Tab ist entfallen.
+
+Alle 22 Vorlagen sind auf WCAG-AA-konformen Kontrast in den drei kritischen Paaren (Hauptfarbe / Text-auf-Hauptfarbe, Akzent / Text-auf-Akzent, Text / Hintergrund) konstruiert und werden bei jedem Build automatisch gegen den Kontrast-Validator gegengeprüft.
+
+#### Acht Farbfelder + Schriftart
+
+| Feld | Wirkt auf |
+|---|---|
+| **Hauptfarbe** | Button-Hintergrund, Akzent-Strich im Kopf |
+| **Text auf Hauptfarbe** | Schrift auf Buttons |
+| **Akzent** | Highlights, Hover-Zustände |
+| **Text auf Akzent** | Schrift auf Akzent-Flächen |
+| **Hintergrund** | Seiten-Hintergrund |
+| **Text** | Standard-Textfarbe |
+| **Karten-Hintergrund** | Formularkarten und Boxen |
+| **Text auf Karten** | Schrift in Formularen |
+
+Jedes Feld lässt sich entweder über den Color-Picker (Klick auf das farbige Vorschau-Quadrat) oder per direkter HEX-Eingabe ändern. Weitere neun abgeleitete Werte (Rahmen, Focus-Ring, gedämpfte Töne) berechnet das System automatisch aus deinen acht Farben.
+
+Die **Schriftart**-Auswahl steht direkt darunter: Sans-Serif (Standard Inter), Serif (Georgia), Monospace (SF Mono) oder System-UI (native Schrift des Endgeräts).
+
+#### Live-Vorschau und Kontrast-Check
+
+Eine **Live-Vorschau** unterhalb der Felder zeigt sofort, wie die Mitglied-werden-Seite aussehen wird, sobald du eine Farbe änderst. Daneben prüft ein **Kontrast-Panel** die drei kritischen WCAG-AA-Paare:
+
+- Hauptfarbe gegen Text auf Hauptfarbe
+- Akzent gegen Text auf Akzent
+- Text gegen Hintergrund
+
+Liegt ein Paar unter dem Mindest-Verhältnis 4,5:1, blockiert ein Sicherheitsfilter das Speichern — die Mitglied-werden-Seite würde sonst Texte zeigen, die schwer oder gar nicht lesbar sind. Du siehst direkt im Panel, welches Paar Probleme macht und welches Kontrast-Verhältnis aktuell erreicht wird. Die Live-Vorschau rendert weiter, damit du sehen kannst, was du gerade kombinierst.
+
+#### Header und Footer
+
+Zusätzlich zu den Farben werden auf der Mitglied-werden-Seite eingebunden:
+
+- **EEG-Logo**: das aus eegFaktura synchronisierte Logo erscheint oben links im Kopf — neben dem EEG-Namen aus der Stammdaten-Synchronisation. Ohne Logo bleibt das Standard-Blitz-Icon.
+- **EEG-Name**: ersetzt im Kopf den Schriftzug „eegFaktura".
+- **Footer**: zeigt dezent „Powered by eegFaktura", sobald die EEG ein eigenes Branding gesetzt hat.
+
+#### Wo wirkt das Branding nicht?
+
+- Die separate E-Mail-Bestätigungs-Seite (`/confirm-email`) zeigt weiter das Standard-Theme — sie erreicht das Mitglied über einen Link mit Token statt über eine RC-Nummer und kennt deshalb die EEG nicht.
+- Der Admin-Bereich (`/admin/…`) bleibt einheitlich türkis.
+- E-Mail-Templates sind heute nicht gebrandet.
+
+#### Beispiel
+
+Muster-EEG öffnet den Editor, wählt aus der Vorlagen-Listbox **Waldgrün**. Alle acht Felder + Schriftart werden gefüllt; Vorschau zeigt sofort die grüne Optik. Muster-EEG passt nur die **Hauptfarbe** auf ein dunkleres Markengrün `#1c3a28` an, „Text auf Hauptfarbe" wechselt automatisch dazu auf Weiß `#ffffff` — Kontrast-Panel meldet 12,4:1 ✓. Alle Änderungen werden automatisch gespeichert. Nach einem Reload der Mitglied-werden-Seite ist das neue Branding live.
+
+---
+
+## Tab „Formular“
+
+Alles, was das Beitrittsformular betrifft: Einleitungstext, Felder, Mehrfachteilnahme, Zählpunkt-Prefixes, Genossenschaftsanteile und Rechtsdokumente.
+
+### Einleitungstext
+
+![Einleitungstext](images/admin-settings-intro.png)
+
+Der Einleitungstext wird oberhalb des Registrierungsformulars angezeigt. Er kann genutzt werden, um Interessenten zu begrüßen oder Hinweise zur Registrierung zu geben.
+
+Unterstützte Formatierungen: **Fett**, *Kursiv*, Listen und Links. Wenn das Feld leer bleibt, wird ein Standardtext angezeigt.
+
+Klicke auf **Speichern**, um den Text zu übernehmen.
+
+### Formular-Felder & Zählpunktfelder
+
+![Formular-Felder](images/admin-settings-fields.png)
+
+Hier legst du fest, welche optionalen Felder im Registrierungsformular angezeigt werden.
+
+> **Sichtbarkeit nach Ansicht:** In der **Einfachen Ansicht** siehst du nur die drei Felder, die im Catalog als „Optional" voreingestellt sind — *Telefon*, *Geburtsdatum* (Application-Scope) und *Teilnahmefaktor* (Zählpunkt-Scope). Alle übrigen Felder bleiben verborgen, ihre hinterlegten Werte (falls schon konfiguriert) bleiben aktiv. Wechsle auf **Alle Optionen**, um die volle Liste (~27 Felder) zu sehen und zu pflegen.
+
+Für jedes Feld stehen vier Zustände zur Verfügung:
+
+| Zustand | Beschreibung |
+|---------|--------------|
+| **Ausgeblendet** | Das Feld ist im Registrierungsformular nicht sichtbar. |
+| **Optional** | Das Feld wird angezeigt, muss aber nicht ausgefüllt werden. |
+| **Verpflichtend** | Das Feld muss vom Mitglied ausgefüllt werden. |
+| **Admin-Vorgabe** | Das Feld wird **nicht** im Mitglieder-Formular angezeigt. Im Admin-Bereich kannst du es pro Antrag im **Bearbeiten**-Dialog eintragen — z. B. wenn du als EEG-Admin ein Feld führst, das das Mitglied nicht selbst pflegen soll, aber pro Antrag unterschiedlich sein kann. |
+
+#### Typabhängige Sichtbarkeit (Badges)
+
+Neben einigen Feldern stehen farbige **Badges**, die dir sofort zeigen, **unter welcher Bedingung** das Feld im Formular wirklich greift — auch wenn du es hier auf **Verpflichtend** stellst:
+
+- **`[Verbraucher]`** *(blau)* — wird nur angezeigt, wenn der Zählpunkt CONSUMPTION ist bzw. der Antrag mindestens einen Verbraucher-Zählpunkt enthält (Application-Scope). Felder: Wärmepumpe, E-Auto, Anzahl E-Fahrzeuge, Jahres-Kilometer, Warmwasser elektrisch, Personen im Haushalt, Verbrauch Vorjahr, Verbrauch Prognose.
+- **`[Einspeisung]`** *(amber)* — wird nur bei Erzeuger-Zählpunkten angezeigt. Felder: Einspeise-Prognose (alle Erzeugungsformen).
+- **`[PV]`** *(orange, zusätzlich)* — gilt zusätzlich zu `[Einspeisung]` für Felder, die nur bei Erzeugungsform „PV" sinnvoll sind. Felder: Größe Batterie (kWh), Hersteller Wechselrichter, PV-Leistung (kWp), Einspeiselimit (kW).
+- **`[+E-Auto]`** *(lila, zusätzlich)* — gilt zusätzlich zu `[Verbraucher]` für Felder, die nur greifen, wenn das Mitglied „E-Auto vorhanden" mit Ja beantwortet hat. Felder: Anzahl E-Fahrzeuge, Jahres-Kilometer.
+- **`[+Speicher]`** *(grün, zusätzlich)* — gilt zusätzlich zu `[Einspeisung] [PV]` für Felder, die im Mitgliedsformular hinter dem Master-Toggle „Batteriespeicher vorhanden" gruppiert sind. Felder: Größe Batterie (kWh), Hersteller Wechselrichter, Speichersteuerung im Sinne der EEG vorstellbar?. Hinweis: Die Pflicht-Validierung der Speichersteuerungs-Frage greift zusätzlich nur dann, wenn das Mitglied tatsächlich Batterie-Daten gesetzt hat.
+
+Neben jedem Feld mit Badge steht ein kleines **Info-Icon** — Klick/Hover zeigt die exakte Bedingung in Worten. Die Badges sind Single Source of Truth: ändert sich die Bedingung im Code, ändert sich auch die Badge ohne separate Pflege.
+
+#### Antragsteller-Felder (Application-Scope)
+
+![Antragsteller-Felder](images/admin-settings-fields-applicant.png)
+
+Felder, die einmal pro Antrag erfasst werden. Badges zeigen typabhängige Sichtbarkeit (siehe oben).
+
+#### Zählpunkt-Felder (Zählpunkt-Scope)
+
+![Zählpunkt-Felder](images/admin-settings-fields-metering.png)
+
+Felder, die pro Zählpunkt im Mitgliedsformular erscheinen — bei mehreren Zählpunkten entsprechend mehrfach.
+
+#### Spezielle konfigurierbare Felder
+
+- **Netzbetreiber-Vollmacht** *(Application-Scope)* — das Mitglied erteilt der EEG die Vollmacht, in seinem Namen mit dem Netzbetreiber zu agieren (notwendig z. B. bei Netz OÖ). Der Volltext der Vollmacht ist **fest im Code** und kann hier nicht editiert werden — du steuerst lediglich, ob die Checkbox überhaupt erscheinen soll. Default: `Ausgeblendet`. Bei `Verpflichtend` muss das Mitglied das Häkchen aktiv setzen, sonst wird der Antrag nicht submitted.
+  - **Praxis-Hinweis Netz OÖ** — wenn beim Online-Portal der Netz OÖ ein Onboarding-Schritt klemmt, geht ein Kontakt der EEG mit dem Netzbetreiber meist schneller als der des Mitglieds. Die Netz OÖ verlangt für ein solches Handeln im Mitglieds-Auftrag die unterschriebene Vollmacht — Toggle daher auf `Verpflichtend` oder zumindest `Optional`.
+  - **Praxis-Hinweis Salzburg Netz** — kein Vollmachts-Workflow; Salzburg Netz arbeitet stattdessen mit **Kundennummer + Vertragskontonummer**, die das Mitglied selbst aus seinem Portal-/Rechnungs-Dokument heraussucht. In diesen Fällen bringt die Vollmacht keinen Mehrwert — Toggle kann auf `Ausgeblendet` bleiben. Die beiden Nummern sind heute nicht eigenständig im Formular abgefragt; sie kommen üblicherweise über die normale Netzbetreiber-Kommunikation des Mitglieds.
+  - **Faustregel** — vor dem Aktivieren beim jeweiligen Netzbetreiber kurz nachfragen, ob er die Vollmacht akzeptiert bzw. überhaupt benötigt. Manche Netzbetreiber fordern statt der Vollmacht spezifische Mitglieds-Daten (Kunden-/Vertragsnummer, Zähler-Inventarnummer); diese können als konfigurierbare Felder hinterlegt werden (siehe [Netzbetreiber-Info-PDF](07-emails-and-pdfs.md)).
+- **Größe Batterie (kWh) / Hersteller Wechselrichter** *(Zählpunkt-Scope)* — sammeln Speicher- und WR-Daten für PV-Erzeuger-Zählpunkte, um die EEG-Bewirtschaftung zu optimieren. Im Mitgliedsformular gruppiert hinter dem Master-Toggle „Batteriespeicher vorhanden". Default: `Ausgeblendet`.
+- **Speichersteuerung im Sinne der EEG vorstellbar?** *(Zählpunkt-Scope, nur PV)* — Mitglied-Einverständnis, dass die EEG den Heimspeicher gemeinsam mit anderen Speichern der Mitglieder steuern darf. Sichtbar im Mitgliedsformular nur, wenn das Mitglied den Master-Toggle „Batteriespeicher vorhanden" aktiviert hat. Default: `Ausgeblendet`. Auf `Verpflichtend` setzen, wenn ohne Einverständnis kein Antrag möglich sein soll (greift jedoch nur, wenn das Mitglied tatsächlich einen Speicher angegeben hat — sonst wird die Frage gar nicht erst gestellt).
+- **Verbrauch Vorjahr / Verbrauch Prognose** *(Zählpunkt-Scope)* — Energiewerte pro Verbraucher-Zählpunkt. Default: `Ausgeblendet`.
+- **Einspeise-Prognose** *(Zählpunkt-Scope)* — jährliche Einspeise-Prognose pro Erzeuger-Zählpunkt (alle Erzeugungsformen). Default: `Ausgeblendet`.
+- **PV-Leistung (kWp)** *(Zählpunkt-Scope, nur PV)* — installierte Spitzenleistung pro PV-Zählpunkt. Default: `Ausgeblendet`.
+- **Einspeiselimit (kW)** *(Zählpunkt-Scope, nur PV)* — maximal zulässige Einspeiseleistung, wenn der Netzanschluss begrenzt ist. Mitglied wählt zuerst Ja/Nein und gibt bei Ja den Wert in kW ein. Default: `Ausgeblendet`.
+- **Bankname** *(Application-Scope, ab 2026-05-18 konfigurierbar)* — bisher fix im Bankverbindungsblock angezeigt. Seit 2026-05-31 Default `Ausgeblendet` (zuvor `Optional`) — Bankname ist für die meisten EEGs nicht zentral, IBAN reicht. Auf `Optional` setzen wenn du das Feld im Mitgliederformular anzeigen willst; auf `Verpflichtend`, wenn der Bankname explizit gefordert ist (z. B. weil die EEG bei Auslandsüberweisungen die Bank kennen will). Bestehende EEGs mit explizitem Eintrag bleiben unverändert.
+- **Teilnahmefaktor (%)** *(Zählpunkt-Scope, ab 2026-05-19 konfigurierbar)* — bisher fix sichtbar im Mitgliedsformular, vorbelegt mit 100 %. Default `Optional` (bewahrt heutiges Verhalten — Mitglied sieht das Feld und kann den Wert ändern). Bei `Ausgeblendet` oder `Admin-Vorbefüllung` ist das Feld im Formular weg und der Wert wird serverseitig automatisch auf **100 %** gesetzt. Bei `Verpflichtend` bleibt das Feld sichtbar und mit 100 % vorbelegt — der Default macht den Wert technisch nie leer, das Pflicht-Häkchen erinnert das Mitglied nur, hinzuschauen. **In allen Modi** zeigen Beitrittsbestätigungs-PDF, Mail und Excel-Export den Teilnahmefaktor unverändert — der Toggle steuert nur die Public-Form-Sichtbarkeit, nicht die Render-Pfade.
+
+#### Zusatzinformation
+
+Mit dem Feld **Zusatzinformation** *(nur in der Ansicht „Alle Optionen“)* können neue Mitglieder im Beitrittsformular selbst einen Text zu individuellen Absprachen eintragen, etwa zu Teilnahmefaktor, Depot oder Besicherung. Standard ist **Ausgeblendet** — für deine EEG ändert sich nichts, bis du das Feld umstellst.
+
+![So erscheint das Feld Zusatzinformation im Beitrittsformular](images/register-form-zusatzinformation.png)
+
+- **Optional** oder **Verpflichtend:** Das Formular zeigt als letzten Abschnitt direkt vor den Einwilligungen ein mehrzeiliges Textfeld (höchstens 2000 Zeichen). Bei „Verpflichtend“ lässt sich der Antrag ohne Text nicht einreichen.
+- **Ausgeblendet** oder **Admin-Vorgabe:** Das Feld erscheint nicht im Formular. Beide Zustände wirken hier gleich, denn im Dialog **Bearbeiten** eines Antrags kannst du die Zusatzinformation immer pflegen. Ein schon gespeicherter Text bleibt erhalten, auch wenn das Mitglied den Antrag nach einer Rückfrage korrigiert.
+
+Ist der Text befüllt, erscheint er unabhängig von dieser Einstellung auf Beitrittsbestätigung und Beitrittserklärung, in den Mails zum Antrag und im Daten-Export (Spalte **Zusatzinformation**). Nach eegFaktura wird er nicht übertragen. Anträge über die externe API kennen das Feld nicht; dort gilt auch „Verpflichtend“ nicht.
+
+Klicke auf **Konfiguration speichern**, um die Änderungen zu übernehmen.
+
+### Mehrfachteilnahme
+
+Viele EEGs arbeiten mit einer Bürgerenergiegemeinschaft (BEG) oder einer anderen Energiegemeinschaft zusammen. Im Bereich **Mehrfachteilnahme** kannst du neue Mitglieder beim Beitritt fragen, ob sie zusätzlich dort teilnehmen möchten. Der Bereich ist in beiden Ansichten sichtbar (einfache Ansicht und Alle Optionen).
+
+![Bereich Mehrfachteilnahme](images/admin-settings-mehrfachteilnahme.png)
+
+- **Schalter** „Frage zur Mehrfachteilnahme im Beitrittsformular anzeigen" — Standard ist aus. Ist er an, erscheint im Beitrittsformular direkt nach den Zählpunkten ein eigener Abschnitt, und das Mitglied muss **Ja** oder **Nein** wählen.
+- **Überschrift** — einzeilig, höchstens 200 Zeichen. Darf leer bleiben; dann zeigt das Formular keine Überschrift.
+- **Erklärungstext** — derselbe Editor wie beim Einleitungstext (Fett, Kursiv, Listen, Links). Hier ist Platz für die Beschreibung der Partner-Gemeinschaft, einen Link zu ihr und Hinweise, etwa zum Teilnahmefaktor. Links öffnen im Formular in einem neuen Tab.
+- **Frage** — einzeilig, höchstens 300 Zeichen. Pflicht, solange der Schalter an ist.
+
+Beim ersten Einschalten stehen in Überschrift und Frage neutrale Vorgabetexte („Teilnahme an einer weiteren Energiegemeinschaft" bzw. „Möchtest du zusätzlich an einer weiteren Energiegemeinschaft teilnehmen?"). Passe sie an deine Partner-Gemeinschaft an, z. B. „Möchtest du zusätzlich bei der Muster-BEG teilnehmen?". Klicke auf **Speichern** — dieser Bereich speichert nur über den Button, ohne Auto-Speichern. Ungespeicherte Änderungen zeigt das orange Punkt-Symbol am Tab **Formular**, und beim Tab- oder EEG-Wechsel fragt der Confirm-Dialog nach. Fehlt bei eingeschaltetem Schalter die Frage, wird nicht gespeichert und das Feld zeigt den Fehler.
+
+Wo die Antwort danach steht:
+
+- im Antrag (Detailansicht und Bearbeiten, siehe [Anträge verwalten](04-admin-applications.md#mehrfachteilnahme)),
+- in der Mail „Neuer Antrag" an die EEG und in der Eingangsbestätigung an das Mitglied,
+- in der Beitrittsbestätigung und der Beitrittserklärung (PDF),
+- im Daten-Export und in der Datenweiterleitung als Spalte **Mehrfachteilnahme** (Ja, Nein oder leer).
+
+Die Antwort wird **nicht** nach eegFaktura übertragen. Mitglieder, die Ja gewählt haben, legst du in der zweiten Gemeinschaft selbst an — zum Beispiel mit einem Werkzeug, das den Export liest.
+
+Schaltest du die Frage später aus, bleiben bereits gespeicherte Antworten erhalten und sichtbar. Neue Anträge bekommen dann keine Antwort. Beim Einschalten bleiben ältere Anträge auf „keine Angabe".
+
+### Zählpunkt-Prefixes *(Alle Optionen)*
+
+> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+![Zählpunkt-Prefixes](images/admin-settings-eeg-mp-prefix.png)
+
+Mitglieder müssen heute eine 33-stellige Zählpunktnummer eintippen. Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + Postleitzahl-Bereich kommen, kannst du hier den festen Anfang vorgeben — das Mitglied tippt dann nur noch die individuellen letzten Stellen.
+
+- **Verbraucher-Prefix**: Vorbelegung für Verbraucher-Zählpunkte (CONSUMPTION).
+- **Einspeisungs-Prefix**: Vorbelegung für Einspeise-Zählpunkte (PRODUCTION).
+- Beide sind unabhängig. Wenn nur eine Richtung konfiguriert ist, fällt die andere automatisch auf das reine „AT"-Pattern zurück (Mitglied tippt alle 31 Stellen nach „AT").
+
+**Format**: muss mit `AT` beginnen, max 33 Stellen, danach Ziffern und Großbuchstaben (offizielle E-Control-Spec: Stellen 3–13 numerisch für Netzbetreibernummer + PLZ, Stellen 14–33 alphanumerisch für die Zählpunkt-Kennung). Whitespace, Punkte und Bindestriche werden beim Speichern automatisch entfernt — du kannst den Prefix also bequem mit Leerzeichen eintippen.
+
+**Live-Vorschau** unter jedem Input zeigt, wie viele Stellen das Mitglied im Formular noch selbst eintippen muss („AT + 31 Stellen frei" bei leerem Feld, sonst „[Prefix] + N Stelle(n) vom Mitglied").
+
+**Effekt im Mitgliedsformular**:
+- Beim Wechsel der Zählpunkt-Richtung wird der passende Prefix automatisch in das Zählpunkt-Feld eingetragen.
+- Der Prefix-Teil ist gelockt — das Mitglied kann ihn weder überschreiben noch backspacen.
+- Beim Verlassen des Eingabefelds werden fehlende Stellen zwischen Prefix und Mitglieds-Eingabe mit führenden Nullen aufgefüllt (z. B. tippt das Mitglied `12345` und bekommt nach dem Klick weg `[Prefix]000000000012345`).
+- Backend prüft beim Submit zusätzlich, dass jeder Zählpunkt mit dem konfigurierten Prefix der jeweiligen Richtung beginnt (defense-in-depth).
+
+### Genossenschaftsanteile *(Alle Optionen)*
+
+> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+![Genossenschaftsanteile](images/admin-settings-eeg-cooperative.png)
+
+Nur relevant für EEGs, deren Rechtsträger eine Genossenschaft ist:
+
+- **Genossenschaftsanteile erfassen**: Wenn aktiv, sehen neue Mitglieder im Registrierungsformular einen eigenen Block „Genossenschaftsanteile" mit Eingabefeld für die Anzahl gezeichneter Anteile und Live-Berechnung des Gesamtbetrags.
+- **Pflichtanteile je Standort**: Mindestanzahl, die ein Mitglied zeichnen muss (z.B. 1, 3). Das Eingabefeld im Formular ist mit diesem Wert vorbefüllt und akzeptiert keine kleineren Werte; das Mitglied kann freiwillig mehr zeichnen.
+- **Genossenschaftsanteilswert**: Preis pro Anteil in Euro (z.B. 100,00). Wird im Formular als Live-Multiplikator verwendet und in der Beitrittsbestätigung als eigene Sektion „GENOSSENSCHAFTSANTEILE" mit Anzahl × Wert = Gesamtbetrag ausgewiesen.
+
+Beide Wert-Felder sind nur sichtbar, wenn der Toggle aktiv ist. Änderungen wirken **prospektiv** — bestehende Anträge bleiben unverändert, auch wenn das Pflichtmaß später angehoben wird. Falls ein Antrag dadurch unter dem aktuellen Pflichtmaß liegt, zeigt das Antrags-Detail einen orangen Hinweis, der Antrag bleibt aber unverändert.
+
+Die Anteilsinformation wird **nicht** an eegFaktura übertragen — sie ist reine Onboarding-Erfassung als Buchhaltungs-Beleg.
+
+### Rechtsdokumente
+
+![Rechtsdokumente](images/admin-settings-legal.png)
+
+Hier verwaltest du EEG-spezifische Dokumente (z.B. Satzung, Nutzungsbedingungen). Jedes Dokument wird auf eine von zwei Arten behandelt. In der Eingangsbestätigung an das Mitglied erscheint jedes Dokument mit Link, der Adresse und dem passenden Vermerk:
+
+| Modus | Anzeige im Formular | Was wird protokolliert |
+|---|---|---|
+| **Mitglied muss zustimmen** | Checkbox direkt im Formular. Ohne Häkchen kann der Antrag nicht abgesendet werden. | „Zugestimmt am …" mit Zeitstempel im Antrag und im Beitrittsbestätigungs-PDF. |
+| **Nur zur Information** | Das Dokument erscheint als Link im Block „Zur Information", kein Häkchen. | „Kenntnis genommen am …" mit Zeitstempel — die Kenntnisnahme erfolgt implizit mit dem Absenden des Antrags. |
+
+Die Auswahl ist binär — ein „optional anhakbar" gibt es nicht mehr.
+
+#### Standard-Datenschutzerklärung anzeigen
+
+Direkt über der Liste der Dokumente steht der Schalter **Standard-Datenschutzerklärung im Registrierungsformular anzeigen** (Standard: an). Schalte ihn aus, wenn deine EEG eine eigene Datenschutzerklärung als Dokument in der Liste darunter hinterlegt hat. Der Schalter wird wie die anderen Einstellungen automatisch gespeichert.
+
+#### Dokument hinzufügen
+
+![Dokument hinzufügen — Dialog](images/admin-settings-legal-add.png)
+
+1. Klicke auf **Dokument hinzufügen**.
+2. Gib einen Titel und die URL des Dokuments ein.
+3. Wähle über den Schalter **„Mitglied muss zustimmen"** vs **„Nur zur Information"** — der Hinweistext unter dem Schalter erklärt das Verhalten.
+4. Klicke auf **Hinzufügen**.
+
+> **Tipp: Links mit Versionsnummer verwenden.** Gespeichert wird beim Absenden der Link zum Dokument, nicht das Dokument selbst. Verwende daher Links mit Versionsnummer oder Datum (z. B. `…/alb-2026-10.pdf`) und lade eine geänderte Fassung unter einem **neuen** Link hoch, statt die Datei unter derselben Adresse zu ersetzen. So bleibt nachvollziehbar, welche Fassung ein Mitglied bestätigt hat.
+>
+> **Beispiel ALB und Informationsblatt:** Seit 1. 10. 2026 müssen die Allgemeinen Lieferbedingungen und ein Informationsblatt neuen Mitgliedern nachweislich vor Vertragsabschluss zur Verfügung gestellt werden (§ 69 Abs 1 Z 2 ElWG — ob deine EEG darunter fällt, hängt u. a. von der Anlagengröße ab). Lege dafür einfach zwei eigene Dokumente mit **„Mitglied muss zustimmen"** an. Sind ALB und AGB bei euch getrennte Dokumente, legst du beide separat an. Die Eingangsbestätigung an das Mitglied führt jedes Dokument mit Link und sichtbarer Adresse auf — so ist die Übergabe auch im Postfach des Mitglieds dokumentiert.
+
+#### Dokument bearbeiten oder löschen
+
+Über die Symbole in der Dokumentenliste kannst du bestehende Einträge bearbeiten oder entfernen.
+
+> **Hinweis:** Die zentrale Datenschutzerklärung (für alle EEGs gemeinsam) wird über die Servereinstellungen konfiguriert, nicht hier.
+
+---
+
+## Tab „Antrag & Dokumente“ *(Alle Optionen)*
+
+Was beim und nach dem Absenden eines Antrags passiert: E-Mail-Bestätigung, SEPA-Mandat und die Beitrittsdokumente.
+
+### E-Mail-Adresse bestätigen *(Alle Optionen)*
+
+> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+![E-Mail-Adresse bestätigen](images/admin-settings-eeg-email-confirm.png)
+
+- **E-Mail-Adresse bestätigen**: Wenn aktiv, erhält das neue Mitglied in der Bestätigungs-Mail einen Button „E-Mail-Adresse bestätigen". Erst nach dem Klick wechselt der Antrag in den Status **„E-Mail bestätigt"** und ist für deine Bearbeitung freigegeben. Solange die Bestätigung aussteht, siehst du den Antrag mit dem Status „Eingereicht" und einer Warnung in der Detail-Ansicht.
+
+Empfehlung: aktivieren, wenn du regelmäßig Müll-Anträge oder Tippfehler bei der E-Mail-Adresse erlebst. Vor dem ersten Lauf prüfen, dass die SMTP-Konfiguration stabil ist — sonst können Mitglieder nicht klicken.
+
+Falls eine Bestätigungs-Mail im Spam-Ordner landet: in der Antragsdetail-Seite über **„Bestätigungs-Link erneut senden"** kann der Link erneut versendet werden (mit neuem Token; alter Link wird ungültig). Anträge, die 30 Tage lang nicht bestätigt werden, werden automatisch abgelehnt.
 
 ### SEPA-Lastschriftmandat
 
@@ -300,9 +574,33 @@ Standardmäßig bekommt das Mitglied beim Aktivieren die Beitrittsbestätigung a
 
 **Toggle aus (Standard):** Verhalten wie bisher — das Mitglied bekommt die Beitrittsbestätigung direkt als PDF-Anhang, die EEG-Kontaktperson eine Kopie.
 
-**Nur mit hinterlegter Kontakt-E-Mail aktivierbar:** Der Schalter lässt sich nur einschalten, wenn in eegFaktura eine Kontakt-E-Mail hinterlegt **und** synchronisiert ist (sonst gäbe es keinen Empfänger zum Weiterleiten). Fehlt sie, ist der Toggle gesperrt und ein Hinweis weist dich darauf hin — pflege die Adresse zuerst in eegFaktura und klicke „Aus eegFaktura aktualisieren".
+**Nur mit hinterlegter Kontakt-E-Mail aktivierbar:** Der Schalter lässt sich nur einschalten, wenn in eegFaktura eine Kontakt-E-Mail hinterlegt **und** synchronisiert ist (sonst gäbe es keinen Empfänger zum Weiterleiten). Fehlt sie, ist der Toggle gesperrt und ein Hinweis weist dich darauf hin — pflege die Adresse zuerst in eegFaktura und klicke im Tab **Allgemein** „Aus eegFaktura aktualisieren".
 
 > Dieser Schalter ist unabhängig vom **Vorstands-Genehmigungs-Workflow** weiter oben. Dort geht eine *Beitrittserklärung* (Dokument zum Unterschreiben) an die EEG; hier geht die fertige *Beitrittsbestätigung* zum Weiterleiten an die EEG. Beide lassen sich getrennt voneinander ein- und ausschalten.
+
+---
+
+## Tab „Aktivierung“ *(Alle Optionen)*
+
+Wann ein Mitglied als aktiviert gilt, welche Dokumente dabei nach eegFaktura gehen, und der Text der Erinnerung zur Datenfreigabe.
+
+### Aktivierungs-Kriterium *(Alle Optionen)*
+
+> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+![Aktivierungs-Kriterium](images/admin-settings-eeg-activation.png)
+
+Steuert, wann eine Anwendung von **„Bereit zur Aktivierung"** auf **„Aktiviert"** wechselt. Beim Übergang auf „Aktiviert" wird automatisch die volle Beitrittsbestätigungs-Mail mit PDF an das Mitglied versandt (und eine Kopie an den EEG-Contact).
+
+Zwei Optionen:
+
+- **Variante A — „Mitglied wurde laut eegFaktura in die EEG aufgenommen"** (Default, rückwärtskompatibel):
+  Der Teilnehmer im eegFaktura-Core hat den Status `ACTIVE`. Klassisches Verhalten — empfohlen für EEGs, die die formale Aufnahme erst nach Abschluss der Netzbetreiber-Anmeldung sehen wollen.
+
+- **Variante B — „Für die Mitgliedschaft ist die Online-Registrierung gestartet"**:
+  Mindestens ein Zählpunkt im Core hat den `processState` ACTIVE — sprich die Online-Registrierung beim Netzbetreiber ist für diesen Zählpunkt abgeschlossen. Damit aktivierst du Mitglieder, sobald der erste Zählpunkt angemeldet ist, ohne auf die Aufnahme des Teilnehmers in eegFaktura zu warten.
+
+Der Wechsel selbst wird in beiden Fällen entweder **per Antrag manuell** ausgelöst (Button „Als aktiv markieren") oder über den Batch-Button **„Aktivierung im Core prüfen"** in der Antragsübersicht — der nimmt das hier gewählte Kriterium dann automatisch für deine ganze EEG.
 
 ### Dokumente bei Aktivierung automatisch nach eegFaktura hochladen *(Alle Optionen)*
 
@@ -322,185 +620,9 @@ Ist der Plattform-Vertrag der EEG ausgesetzt, wird nicht automatisch hochgeladen
 
 Die Schalter findest du unter **Alle Optionen**; in der einfachen Ansicht sind sie nicht zu sehen.
 
-### Genossenschaftsanteile *(Alle Optionen)*
+### Erinnerung zur Datenfreigabe *(Alle Optionen)*
 
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
-
-![Genossenschaftsanteile](images/admin-settings-eeg-cooperative.png)
-
-Nur relevant für EEGs, deren Rechtsträger eine Genossenschaft ist:
-
-- **Genossenschaftsanteile erfassen**: Wenn aktiv, sehen neue Mitglieder im Registrierungsformular einen eigenen Block „Genossenschaftsanteile" mit Eingabefeld für die Anzahl gezeichneter Anteile und Live-Berechnung des Gesamtbetrags.
-- **Pflichtanteile je Standort**: Mindestanzahl, die ein Mitglied zeichnen muss (z.B. 1, 3). Das Eingabefeld im Formular ist mit diesem Wert vorbefüllt und akzeptiert keine kleineren Werte; das Mitglied kann freiwillig mehr zeichnen.
-- **Genossenschaftsanteilswert**: Preis pro Anteil in Euro (z.B. 100,00). Wird im Formular als Live-Multiplikator verwendet und in der Beitrittsbestätigung als eigene Sektion „GENOSSENSCHAFTSANTEILE" mit Anzahl × Wert = Gesamtbetrag ausgewiesen.
-
-Beide Wert-Felder sind nur sichtbar, wenn der Toggle aktiv ist. Änderungen wirken **prospektiv** — bestehende Anträge bleiben unverändert, auch wenn das Pflichtmaß später angehoben wird. Falls ein Antrag dadurch unter dem aktuellen Pflichtmaß liegt, zeigt das Antrags-Detail einen orangen Hinweis, der Antrag bleibt aber unverändert.
-
-Die Anteilsinformation wird **nicht** an eegFaktura übertragen — sie ist reine Onboarding-Erfassung als Buchhaltungs-Beleg.
-
-### Zählpunkt-Prefixes *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
-
-![Zählpunkt-Prefixes](images/admin-settings-eeg-mp-prefix.png)
-
-Mitglieder müssen heute eine 33-stellige Zählpunktnummer eintippen. Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + Postleitzahl-Bereich kommen, kannst du hier den festen Anfang vorgeben — das Mitglied tippt dann nur noch die individuellen letzten Stellen.
-
-- **Verbraucher-Prefix**: Vorbelegung für Verbraucher-Zählpunkte (CONSUMPTION).
-- **Einspeisungs-Prefix**: Vorbelegung für Einspeise-Zählpunkte (PRODUCTION).
-- Beide sind unabhängig. Wenn nur eine Richtung konfiguriert ist, fällt die andere automatisch auf das reine „AT"-Pattern zurück (Mitglied tippt alle 31 Stellen nach „AT").
-
-**Format**: muss mit `AT` beginnen, max 33 Stellen, danach Ziffern und Großbuchstaben (offizielle E-Control-Spec: Stellen 3–13 numerisch für Netzbetreibernummer + PLZ, Stellen 14–33 alphanumerisch für die Zählpunkt-Kennung). Whitespace, Punkte und Bindestriche werden beim Speichern automatisch entfernt — du kannst den Prefix also bequem mit Leerzeichen eintippen.
-
-**Live-Vorschau** unter jedem Input zeigt, wie viele Stellen das Mitglied im Formular noch selbst eintippen muss („AT + 31 Stellen frei" bei leerem Feld, sonst „[Prefix] + N Stelle(n) vom Mitglied").
-
-**Effekt im Mitgliedsformular**:
-- Beim Wechsel der Zählpunkt-Richtung wird der passende Prefix automatisch in das Zählpunkt-Feld eingetragen.
-- Der Prefix-Teil ist gelockt — das Mitglied kann ihn weder überschreiben noch backspacen.
-- Beim Verlassen des Eingabefelds werden fehlende Stellen zwischen Prefix und Mitglieds-Eingabe mit führenden Nullen aufgefüllt (z. B. tippt das Mitglied `12345` und bekommt nach dem Klick weg `[Prefix]000000000012345`).
-- Backend prüft beim Submit zusätzlich, dass jeder Zählpunkt mit dem konfigurierten Prefix der jeweiligen Richtung beginnt (defense-in-depth).
-
-### Aktivierungs-Kriterium *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
-
-![Aktivierungs-Kriterium](images/admin-settings-eeg-activation.png)
-
-Steuert, wann eine Anwendung von **„Bereit zur Aktivierung"** auf **„Aktiviert"** wechselt. Beim Übergang auf „Aktiviert" wird automatisch die volle Beitrittsbestätigungs-Mail mit PDF an das Mitglied versandt (und eine Kopie an den EEG-Contact).
-
-Zwei Optionen:
-
-- **Variante A — „Mitglied wurde laut eegFaktura in die EEG aufgenommen"** (Default, rückwärtskompatibel):
-  Der Teilnehmer im eegFaktura-Core hat den Status `ACTIVE`. Klassisches Verhalten — empfohlen für EEGs, die die formale Aufnahme erst nach Abschluss der Netzbetreiber-Anmeldung sehen wollen.
-
-- **Variante B — „Für die Mitgliedschaft ist die Online-Registrierung gestartet"**:
-  Mindestens ein Zählpunkt im Core hat den `processState` in PENDING / APPROVED / ACTIVE — sprich der Netzbetreiber hat auf die EDA-Online-Registrierung mindestens geantwortet. Damit aktivierst du Mitglieder bereits, sobald die Anmeldung beim Netzbetreiber **läuft**, ohne den Abschluss abzuwarten.
-
-Der Wechsel selbst wird in beiden Fällen entweder **per Antrag manuell** ausgelöst (Button „Als aktiv markieren") oder über den Batch-Button **„Aktivierung im Core prüfen"** in der Antragsübersicht — der nimmt das hier gewählte Kriterium dann automatisch für deine ganze EEG.
-
-### E-Mail-Adresse bestätigen *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
-
-![E-Mail-Adresse bestätigen](images/admin-settings-eeg-email-confirm.png)
-
-- **E-Mail-Adresse bestätigen**: Wenn aktiv, erhält das neue Mitglied in der Bestätigungs-Mail einen Button „E-Mail-Adresse bestätigen". Erst nach dem Klick wechselt der Antrag in den Status **„E-Mail bestätigt"** und ist für deine Bearbeitung freigegeben. Solange die Bestätigung aussteht, siehst du den Antrag mit dem Status „Eingereicht" und einer Warnung in der Detail-Ansicht.
-
-Empfehlung: aktivieren, wenn du regelmäßig Müll-Anträge oder Tippfehler bei der E-Mail-Adresse erlebst. Vor dem ersten Lauf prüfen, dass die SMTP-Konfiguration stabil ist — sonst können Mitglieder nicht klicken.
-
-Falls eine Bestätigungs-Mail im Spam-Ordner landet: in der Antragsdetail-Seite über **„Bestätigungs-Link erneut senden"** kann der Link erneut versendet werden (mit neuem Token; alter Link wird ungültig). Anträge, die 30 Tage lang nicht bestätigt werden, werden automatisch abgelehnt.
-
-### Erscheinungsbild der Online-Registrierung *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
-
-![Erscheinungsbild der Online-Registrierung](images/admin-settings-eeg-brand.png)
-
-Die öffentliche Mitglied-werden-Seite (`/register/<RC-Nummer>`) lässt sich pro EEG farblich an die eigene Marke anpassen. Der Editor liefert eine **Vorlagen-Listbox** mit 16 vorgefertigten Farb-Kombinationen als schnellen Einstieg und acht einzelne **Color-Picker**, mit denen du das Ergebnis punktgenau anpassen kannst.
-
-#### Vorlage wählen
-
-Die Listbox am oberen Rand des Editors enthält 22 Vorlagen aus drei etablierten Design-Systemen. Ein Klick lädt komplettes Farbschema und Schriftart in die Felder darunter — überschreibt also bisherige Einstellungen. Eigene Anpassungen, die du danach machst, bleiben erhalten.
-
-| Set | Vorlagen |
-|---|---|
-| **shadcn/ui** | Red, Orange, Yellow, Green, Blue, Violet — jeweils in Hell und Dunkel |
-| **IBM Carbon** | Blue, Teal, Magenta — jeweils in Hell und Dunkel |
-| **Dark-Mode-Klassiker** | Teal (Standard), Leaf, Sun, Slatey |
-
-Die shadcn-Themes sind auf das Card-auf-Background-Layout dieses Formulars zugeschnitten — anders als z. B. Material 3, das mit Elevation/Schatten arbeitet, trennt shadcn die Card-Schicht durch einen leicht verschobenen Hintergrund-Ton sichtbar vom Body. Die Dark-Mode-Klassiker sind die bisherigen vier Presets — sie sind als Vorlage weiterhin verfügbar, der frühere getrennte „Preset"-Tab ist entfallen.
-
-Alle 22 Vorlagen sind auf WCAG-AA-konformen Kontrast in den drei kritischen Paaren (Hauptfarbe / Text-auf-Hauptfarbe, Akzent / Text-auf-Akzent, Text / Hintergrund) konstruiert und werden bei jedem Build automatisch gegen den Kontrast-Validator gegengeprüft.
-
-#### Acht Farbfelder + Schriftart
-
-| Feld | Wirkt auf |
-|---|---|
-| **Hauptfarbe** | Button-Hintergrund, Akzent-Strich im Kopf |
-| **Text auf Hauptfarbe** | Schrift auf Buttons |
-| **Akzent** | Highlights, Hover-Zustände |
-| **Text auf Akzent** | Schrift auf Akzent-Flächen |
-| **Hintergrund** | Seiten-Hintergrund |
-| **Text** | Standard-Textfarbe |
-| **Karten-Hintergrund** | Formularkarten und Boxen |
-| **Text auf Karten** | Schrift in Formularen |
-
-Jedes Feld lässt sich entweder über den Color-Picker (Klick auf das farbige Vorschau-Quadrat) oder per direkter HEX-Eingabe ändern. Weitere neun abgeleitete Werte (Rahmen, Focus-Ring, gedämpfte Töne) berechnet das System automatisch aus deinen acht Farben.
-
-Die **Schriftart**-Auswahl steht direkt darunter: Sans-Serif (Standard Inter), Serif (Georgia), Monospace (SF Mono) oder System-UI (native Schrift des Endgeräts).
-
-#### Live-Vorschau und Kontrast-Check
-
-Eine **Live-Vorschau** unterhalb der Felder zeigt sofort, wie die Mitglied-werden-Seite aussehen wird, sobald du eine Farbe änderst. Daneben prüft ein **Kontrast-Panel** die drei kritischen WCAG-AA-Paare:
-
-- Hauptfarbe gegen Text auf Hauptfarbe
-- Akzent gegen Text auf Akzent
-- Text gegen Hintergrund
-
-Liegt ein Paar unter dem Mindest-Verhältnis 4,5:1, blockiert ein Sicherheitsfilter das Speichern — die Mitglied-werden-Seite würde sonst Texte zeigen, die schwer oder gar nicht lesbar sind. Du siehst direkt im Panel, welches Paar Probleme macht und welches Kontrast-Verhältnis aktuell erreicht wird. Die Live-Vorschau rendert weiter, damit du sehen kannst, was du gerade kombinierst.
-
-#### Header und Footer
-
-Zusätzlich zu den Farben werden auf der Mitglied-werden-Seite eingebunden:
-
-- **EEG-Logo**: das aus eegFaktura synchronisierte Logo erscheint oben links im Kopf — neben dem EEG-Namen aus der Stammdaten-Synchronisation. Ohne Logo bleibt das Standard-Blitz-Icon.
-- **EEG-Name**: ersetzt im Kopf den Schriftzug „eegFaktura".
-- **Footer**: zeigt dezent „Powered by eegFaktura", sobald die EEG ein eigenes Branding gesetzt hat.
-
-#### Wo wirkt das Branding nicht?
-
-- Die separate E-Mail-Bestätigungs-Seite (`/confirm-email`) zeigt weiter das Standard-Theme — sie erreicht das Mitglied über einen Link mit Token statt über eine RC-Nummer und kennt deshalb die EEG nicht.
-- Der Admin-Bereich (`/admin/…`) bleibt einheitlich türkis.
-- E-Mail-Templates sind heute nicht gebrandet.
-
-#### Beispiel
-
-Muster-EEG öffnet den Editor, wählt aus der Vorlagen-Listbox **Waldgrün**. Alle acht Felder + Schriftart werden gefüllt; Vorschau zeigt sofort die grüne Optik. Muster-EEG passt nur die **Hauptfarbe** auf ein dunkleres Markengrün `#1c3a28` an, „Text auf Hauptfarbe" wechselt automatisch dazu auf Weiß `#ffffff` — Kontrast-Panel meldet 12,4:1 ✓. Alle Änderungen werden automatisch gespeichert. Nach einem Reload der Mitglied-werden-Seite ist das neue Branding live.
-
----
-
-## Einleitungstext
-
-![Einleitungstext](images/admin-settings-intro.png)
-
-Der Einleitungstext wird oberhalb des Registrierungsformulars angezeigt. Er kann genutzt werden, um Interessenten zu begrüßen oder Hinweise zur Registrierung zu geben.
-
-Unterstützte Formatierungen: **Fett**, *Kursiv*, Listen und Links. Wenn das Feld leer bleibt, wird ein Standardtext angezeigt.
-
-Klicke auf **Speichern**, um den Text zu übernehmen.
-
----
-
-## Mehrfachteilnahme
-
-Viele EEGs arbeiten mit einer Bürgerenergiegemeinschaft (BEG) oder einer anderen Energiegemeinschaft zusammen. Im Tab **Mehrfachteilnahme** kannst du neue Mitglieder beim Beitritt fragen, ob sie zusätzlich dort teilnehmen möchten. Der Tab ist in beiden Ansichten sichtbar (einfache Ansicht und Alle Optionen).
-
-![Tab Mehrfachteilnahme](images/admin-settings-mehrfachteilnahme.png)
-
-- **Schalter** „Frage zur Mehrfachteilnahme im Beitrittsformular anzeigen" — Standard ist aus. Ist er an, erscheint im Beitrittsformular direkt nach den Zählpunkten ein eigener Abschnitt, und das Mitglied muss **Ja** oder **Nein** wählen.
-- **Überschrift** — einzeilig, höchstens 200 Zeichen. Darf leer bleiben; dann zeigt das Formular keine Überschrift.
-- **Erklärungstext** — derselbe Editor wie beim Einleitungstext (Fett, Kursiv, Listen, Links). Hier ist Platz für die Beschreibung der Partner-Gemeinschaft, einen Link zu ihr und Hinweise, etwa zum Teilnahmefaktor. Links öffnen im Formular in einem neuen Tab.
-- **Frage** — einzeilig, höchstens 300 Zeichen. Pflicht, solange der Schalter an ist.
-
-Beim ersten Einschalten stehen in Überschrift und Frage neutrale Vorgabetexte („Teilnahme an einer weiteren Energiegemeinschaft" bzw. „Möchtest du zusätzlich an einer weiteren Energiegemeinschaft teilnehmen?"). Passe sie an deine Partner-Gemeinschaft an, z. B. „Möchtest du zusätzlich bei der Muster-BEG teilnehmen?". Klicke auf **Speichern** — dieser Tab speichert nur über den Button, ohne Auto-Speichern. Ungespeicherte Änderungen zeigt das orange Punkt-Symbol im Tab, und beim Tab- oder EEG-Wechsel fragt der Confirm-Dialog nach. Fehlt bei eingeschaltetem Schalter die Frage, wird nicht gespeichert und das Feld zeigt den Fehler.
-
-Wo die Antwort danach steht:
-
-- im Antrag (Detailansicht und Bearbeiten, siehe [Anträge verwalten](04-admin-applications.md#mehrfachteilnahme)),
-- in der Mail „Neuer Antrag" an die EEG und in der Eingangsbestätigung an das Mitglied,
-- in der Beitrittsbestätigung und der Beitrittserklärung (PDF),
-- im Daten-Export und in der Datenweiterleitung als Spalte **Mehrfachteilnahme** (Ja, Nein oder leer).
-
-Die Antwort wird **nicht** nach eegFaktura übertragen. Mitglieder, die Ja gewählt haben, legst du in der zweiten Gemeinschaft selbst an — zum Beispiel mit einem Werkzeug, das den Export liest.
-
-Schaltest du die Frage später aus, bleiben bereits gespeicherte Antworten erhalten und sichtbar. Neue Anträge bekommen dann keine Antwort. Beim Einschalten bleiben ältere Anträge auf „keine Angabe".
-
----
-
-
-## Erinnerung zur Datenfreigabe *(Alle Optionen)*
-
-Im Tab **Erinnerung** legst du den Text der [Erinnerung zur Datenfreigabe](04-admin-applications.md#erinnerung-zur-datenfreigabe) fest. Der Tab erscheint nur unter **Alle Optionen**.
+Im Bereich **Erinnerung zur Datenfreigabe** legst du den Text der [Erinnerung zur Datenfreigabe](04-admin-applications.md#erinnerung-zur-datenfreigabe) fest.
 
 ![Einstellung „Erinnerung zur Datenfreigabe“ mit leerem Editor](images/admin-settings-consent-reminder.png)
 
@@ -509,7 +631,7 @@ Im Tab **Erinnerung** legst du den Text der [Erinnerung zur Datenfreigabe](04-ad
 - **Vorschau** — zeigt die Mail mit Beispieldaten und dem Text im Editor, auch ungespeichert.
 - **Du oder Sie** — Firmen und Gemeinden bekommen wie bei allen Onboarding-Mails die Sie-Anrede, alle anderen die Du-Form. Dein Text gilt für beide; formuliere ihn deshalb am besten ohne direkte Anrede (z. B. „Bitte die Freigabe im Portal des Netzbetreibers erteilen …“).
 - **Konfiguration importieren** — der Import übernimmt den Text aus der Datei; enthält die Datei keinen Text, gilt danach der Standardtext.
-- **Speichern** — speichert nur über den Button, wie beim Tab Mehrfachteilnahme.
+- **Speichern** — speichert nur über den Button, wie die Mehrfachteilnahme.
 
 ![Vorschau der Erinnerung mit dem Standardtext](images/admin-settings-consent-reminder-preview.png)
 
@@ -517,112 +639,70 @@ Tipp: Habt ihr in eegFaktura die Mail zur Freigabe-Aufforderung angepasst, etwa 
 
 ---
 
-## Formular-Felder & Zählpunktfelder
+## Tab „Daten & Schnittstellen“
 
-![Formular-Felder](images/admin-settings-fields.png)
+Daten an andere Systeme weitergeben, die externe Registrierungs-API und die Konfiguration als Datei sichern oder übertragen.
 
-Hier legst du fest, welche optionalen Felder im Registrierungsformular angezeigt werden.
+### Datenweiterleitung
 
-> **Sichtbarkeit nach Ansicht:** In der **Einfachen Ansicht** siehst du nur die drei Felder, die im Catalog als „Optional" voreingestellt sind — *Telefon*, *Geburtsdatum* (Application-Scope) und *Teilnahmefaktor* (Zählpunkt-Scope). Alle übrigen Felder bleiben verborgen, ihre hinterlegten Werte (falls schon konfiguriert) bleiben aktiv. Wechsle auf **Alle Optionen**, um die volle Liste (~27 Felder) zu sehen und zu pflegen.
+![Datenweiterleitung](images/admin-settings-datenweiterleitung.png)
 
-Für jedes Feld stehen vier Zustände zur Verfügung:
+Asynchrone Weitergabe von Antragsdaten an externe Systeme. Aktuell verfügbar:
 
-| Zustand | Beschreibung |
-|---------|--------------|
-| **Ausgeblendet** | Das Feld ist im Registrierungsformular nicht sichtbar. |
-| **Optional** | Das Feld wird angezeigt, muss aber nicht ausgefüllt werden. |
-| **Verpflichtend** | Das Feld muss vom Mitglied ausgefüllt werden. |
-| **Admin-Vorgabe** | Das Feld wird **nicht** im Mitglieder-Formular angezeigt. Im Admin-Bereich kannst du es pro Antrag im **Bearbeiten**-Dialog eintragen — z. B. wenn du als EEG-Admin ein Feld führst, das das Mitglied nicht selbst pflegen soll, aber pro Antrag unterschiedlich sein kann. |
+- **Excel/CSV-Export** — generiert eine Datei mit konfigurierbarem Feldsatz; pro-EEG anpassbar (welche Felder enthalten sind, in welcher Reihenfolge, mit welcher Spaltenüberschrift).
+- Weitere Plugins (Zoho, HubSpot, …) lassen sich später als zusätzliche Implementierungen ergänzen — der Mechanismus dahinter ist generisch.
 
-### Typabhängige Sichtbarkeit (Badges)
+#### Daten weiterleiten
 
-Neben einigen Feldern stehen farbige **Badges**, die dir sofort zeigen, **unter welcher Bedingung** das Feld im Formular wirklich greift — auch wenn du es hier auf **Verpflichtend** stellst:
+Aus der **Antragsliste**:
+1. Mehrere Anträge per Checkbox auswählen
+2. Bulk-Aktion **Datenweiterleitung** klicken → Plugin wählen → Job läuft im Hintergrund
 
-- **`[Verbraucher]`** *(blau)* — wird nur angezeigt, wenn der Zählpunkt CONSUMPTION ist bzw. der Antrag mindestens einen Verbraucher-Zählpunkt enthält (Application-Scope). Felder: Wärmepumpe, E-Auto, Anzahl E-Fahrzeuge, Jahres-Kilometer, Warmwasser elektrisch, Personen im Haushalt, Verbrauch Vorjahr, Verbrauch Prognose.
-- **`[Einspeisung]`** *(amber)* — wird nur bei Erzeuger-Zählpunkten angezeigt. Felder: Einspeise-Prognose (alle Erzeugungsformen).
-- **`[PV]`** *(orange, zusätzlich)* — gilt zusätzlich zu `[Einspeisung]` für Felder, die nur bei Erzeugungsform „PV" sinnvoll sind. Felder: Größe Batterie (kWh), Hersteller Wechselrichter, PV-Leistung (kWp), Einspeiselimit (kW).
-- **`[+E-Auto]`** *(lila, zusätzlich)* — gilt zusätzlich zu `[Verbraucher]` für Felder, die nur greifen, wenn das Mitglied „E-Auto vorhanden" mit Ja beantwortet hat. Felder: Anzahl E-Fahrzeuge, Jahres-Kilometer.
-- **`[+Speicher]`** *(grün, zusätzlich)* — gilt zusätzlich zu `[Einspeisung] [PV]` für Felder, die im Mitgliedsformular hinter dem Master-Toggle „Batteriespeicher vorhanden" gruppiert sind. Felder: Größe Batterie (kWh), Hersteller Wechselrichter, Speichersteuerung im Sinne der EEG vorstellbar?. Hinweis: Die Pflicht-Validierung der Speichersteuerungs-Frage greift zusätzlich nur dann, wenn das Mitglied tatsächlich Batterie-Daten gesetzt hat.
+Aus dem **Antragsdetail**:
+- Schaltfläche **Datenweiterleitung** in der Aktionsleiste — leitet den einzelnen Antrag weiter.
 
-Neben jedem Feld mit Badge steht ein kleines **Info-Icon** — Klick/Hover zeigt die exakte Bedingung in Worten. Die Badges sind Single Source of Truth: ändert sich die Bedingung im Code, ändert sich auch die Badge ohne separate Pflege.
+#### Welche Felder gibt es
 
-### Antragsteller-Felder (Application-Scope)
+Die Spalten-Auswahl im Editor enthält drei Arten von Feldern:
 
-![Antragsteller-Felder](images/admin-settings-fields-applicant.png)
+- **Stammdaten und Zählpunkt-Daten** — werden vom Mitglied im Public-Form eingegeben (z. B. Name, Adresse, IBAN, Zählpunkt-Bezeichnung).
+- **Form-Felder mit Sichtbarkeits-Schalter** — werden nur befüllt, wenn das EEG das Feld unter **Einstellungen → Formular-Felder** auf *Optional*, *Pflicht* oder *Nur Admin* gestellt hat. Steht das Feld auf *Ausgeblendet*, sieht das Mitglied es nicht im Formular und der Wert bleibt leer. Beispiele: Beitrittsdatum, Personen im Haushalt, Wärmepumpe, E-Auto-Details, Genossenschaftsanteile.
+- **System-Zeitstempel** — werden automatisch vom System gesetzt, wenn der Antrag den entsprechenden Status erreicht. Diese Werte sind immer befüllt, sobald der Status durchlaufen wurde.
+- **Zusammengesetzte Felder** — einzelne Felder sind **kein eigenes Datenfeld**, sondern werden zur Export-Zeit aus mehreren Werten gebildet. Das wichtigste ist **Name**: es liefert automatisch den *Firmennamen* bei Organisationen (Unternehmen, Verein, Gemeinde) und sonst *Vorname + Nachname*. So musst du nicht Vor- und Nachname getrennt wählen und im Zielsystem zusammensetzen. Im Editor sind solche Felder mit dem Zusatz **„· automatisch"** gekennzeichnet und zeigen beim Auswählen einen kurzen Erklär-Hinweis.
 
-Felder, die einmal pro Antrag erfasst werden. Badges zeigen typabhängige Sichtbarkeit (siehe oben).
+Die wichtigsten zeitbezogenen Felder im Vergleich:
 
-### Zählpunkt-Felder (Zählpunkt-Scope)
-
-![Zählpunkt-Felder](images/admin-settings-fields-metering.png)
-
-Felder, die pro Zählpunkt im Mitgliedsformular erscheinen — bei mehreren Zählpunkten entsprechend mehrfach.
-
-### Spezielle konfigurierbare Felder
-
-- **Netzbetreiber-Vollmacht** *(Application-Scope)* — das Mitglied erteilt der EEG die Vollmacht, in seinem Namen mit dem Netzbetreiber zu agieren (notwendig z. B. bei Netz OÖ). Der Volltext der Vollmacht ist **fest im Code** und kann hier nicht editiert werden — du steuerst lediglich, ob die Checkbox überhaupt erscheinen soll. Default: `Ausgeblendet`. Bei `Verpflichtend` muss das Mitglied das Häkchen aktiv setzen, sonst wird der Antrag nicht submitted.
-  - **Praxis-Hinweis Netz OÖ** — wenn beim Online-Portal der Netz OÖ ein Onboarding-Schritt klemmt, geht ein Kontakt der EEG mit dem Netzbetreiber meist schneller als der des Mitglieds. Die Netz OÖ verlangt für ein solches Handeln im Mitglieds-Auftrag die unterschriebene Vollmacht — Toggle daher auf `Verpflichtend` oder zumindest `Optional`.
-  - **Praxis-Hinweis Salzburg Netz** — kein Vollmachts-Workflow; Salzburg Netz arbeitet stattdessen mit **Kundennummer + Vertragskontonummer**, die das Mitglied selbst aus seinem Portal-/Rechnungs-Dokument heraussucht. In diesen Fällen bringt die Vollmacht keinen Mehrwert — Toggle kann auf `Ausgeblendet` bleiben. Die beiden Nummern sind heute nicht eigenständig im Formular abgefragt; sie kommen üblicherweise über die normale Netzbetreiber-Kommunikation des Mitglieds.
-  - **Faustregel** — vor dem Aktivieren beim jeweiligen Netzbetreiber kurz nachfragen, ob er die Vollmacht akzeptiert bzw. überhaupt benötigt. Manche Netzbetreiber fordern statt der Vollmacht spezifische Mitglieds-Daten (Kunden-/Vertragsnummer, Zähler-Inventarnummer); diese können als konfigurierbare Felder hinterlegt werden (siehe [Netzbetreiber-Info-PDF](07-emails-and-pdfs.md)).
-- **Größe Batterie (kWh) / Hersteller Wechselrichter** *(Zählpunkt-Scope)* — sammeln Speicher- und WR-Daten für PV-Erzeuger-Zählpunkte, um die EEG-Bewirtschaftung zu optimieren. Im Mitgliedsformular gruppiert hinter dem Master-Toggle „Batteriespeicher vorhanden". Default: `Ausgeblendet`.
-- **Speichersteuerung im Sinne der EEG vorstellbar?** *(Zählpunkt-Scope, nur PV)* — Mitglied-Einverständnis, dass die EEG den Heimspeicher gemeinsam mit anderen Speichern der Mitglieder steuern darf. Sichtbar im Mitgliedsformular nur, wenn das Mitglied den Master-Toggle „Batteriespeicher vorhanden" aktiviert hat. Default: `Ausgeblendet`. Auf `Verpflichtend` setzen, wenn ohne Einverständnis kein Antrag möglich sein soll (greift jedoch nur, wenn das Mitglied tatsächlich einen Speicher angegeben hat — sonst wird die Frage gar nicht erst gestellt).
-- **Verbrauch Vorjahr / Verbrauch Prognose** *(Zählpunkt-Scope)* — Energiewerte pro Verbraucher-Zählpunkt. Default: `Ausgeblendet`.
-- **Einspeise-Prognose** *(Zählpunkt-Scope)* — jährliche Einspeise-Prognose pro Erzeuger-Zählpunkt (alle Erzeugungsformen). Default: `Ausgeblendet`.
-- **PV-Leistung (kWp)** *(Zählpunkt-Scope, nur PV)* — installierte Spitzenleistung pro PV-Zählpunkt. Default: `Ausgeblendet`.
-- **Einspeiselimit (kW)** *(Zählpunkt-Scope, nur PV)* — maximal zulässige Einspeiseleistung, wenn der Netzanschluss begrenzt ist. Mitglied wählt zuerst Ja/Nein und gibt bei Ja den Wert in kW ein. Default: `Ausgeblendet`.
-- **Bankname** *(Application-Scope, ab 2026-05-18 konfigurierbar)* — bisher fix im Bankverbindungsblock angezeigt. Seit 2026-05-31 Default `Ausgeblendet` (zuvor `Optional`) — Bankname ist für die meisten EEGs nicht zentral, IBAN reicht. Auf `Optional` setzen wenn du das Feld im Mitgliederformular anzeigen willst; auf `Verpflichtend`, wenn der Bankname explizit gefordert ist (z. B. weil die EEG bei Auslandsüberweisungen die Bank kennen will). Bestehende EEGs mit explizitem Eintrag bleiben unverändert.
-- **Teilnahmefaktor (%)** *(Zählpunkt-Scope, ab 2026-05-19 konfigurierbar)* — bisher fix sichtbar im Mitgliedsformular, vorbelegt mit 100 %. Default `Optional` (bewahrt heutiges Verhalten — Mitglied sieht das Feld und kann den Wert ändern). Bei `Ausgeblendet` oder `Admin-Vorbefüllung` ist das Feld im Formular weg und der Wert wird serverseitig automatisch auf **100 %** gesetzt. Bei `Verpflichtend` bleibt das Feld sichtbar und mit 100 % vorbelegt — der Default macht den Wert technisch nie leer, das Pflicht-Häkchen erinnert das Mitglied nur, hinzuschauen. **In allen Modi** zeigen Beitrittsbestätigungs-PDF, Mail und Excel-Export den Teilnahmefaktor unverändert — der Toggle steuert nur die Public-Form-Sichtbarkeit, nicht die Render-Pfade.
-
-### Zusatzinformation
-
-Mit dem Feld **Zusatzinformation** *(nur in der Ansicht „Alle Optionen“)* können neue Mitglieder im Beitrittsformular selbst einen Text zu individuellen Absprachen eintragen, etwa zu Teilnahmefaktor, Depot oder Besicherung. Standard ist **Ausgeblendet** — für deine EEG ändert sich nichts, bis du das Feld umstellst.
-
-![So erscheint das Feld Zusatzinformation im Beitrittsformular](images/register-form-zusatzinformation.png)
-
-- **Optional** oder **Verpflichtend:** Das Formular zeigt als letzten Abschnitt direkt vor den Einwilligungen ein mehrzeiliges Textfeld (höchstens 2000 Zeichen). Bei „Verpflichtend“ lässt sich der Antrag ohne Text nicht einreichen.
-- **Ausgeblendet** oder **Admin-Vorgabe:** Das Feld erscheint nicht im Formular. Beide Zustände wirken hier gleich, denn im Dialog **Bearbeiten** eines Antrags kannst du die Zusatzinformation immer pflegen. Ein schon gespeicherter Text bleibt erhalten, auch wenn das Mitglied den Antrag nach einer Rückfrage korrigiert.
-
-Ist der Text befüllt, erscheint er unabhängig von dieser Einstellung auf Beitrittsbestätigung und Beitrittserklärung, in den Mails zum Antrag und im Daten-Export (Spalte **Zusatzinformation**). Nach eegFaktura wird er nicht übertragen. Anträge über die externe API kennen das Feld nicht; dort gilt auch „Verpflichtend“ nicht.
-
-Klicke auf **Konfiguration speichern**, um die Änderungen zu übernehmen.
-
----
-
-## Rechtsdokumente
-
-![Rechtsdokumente](images/admin-settings-legal.png)
-
-Hier verwaltest du EEG-spezifische Dokumente (z.B. Satzung, Nutzungsbedingungen). Jedes Dokument wird auf eine von zwei Arten behandelt. In der Eingangsbestätigung an das Mitglied erscheint jedes Dokument mit Link, der Adresse und dem passenden Vermerk:
-
-| Modus | Anzeige im Formular | Was wird protokolliert |
+| Feld | Quelle | Wann befüllt |
 |---|---|---|
-| **Mitglied muss zustimmen** | Checkbox direkt im Formular. Ohne Häkchen kann der Antrag nicht abgesendet werden. | „Zugestimmt am …" mit Zeitstempel im Antrag und im Beitrittsbestätigungs-PDF. |
-| **Nur zur Information** | Das Dokument erscheint als Link im Block „Zur Information", kein Häkchen. | „Kenntnis genommen am …" mit Zeitstempel — die Kenntnisnahme erfolgt implizit mit dem Absenden des Antrags. |
+| **Beitrittsdatum** | Mitglied im Public-Form | Nur wenn das Feld unter *Formular-Felder* sichtbar ist *und* das Mitglied einen Wert einträgt |
+| **Importiert am** | System | Sobald der Antrag in das Zielsystem übergeben wurde |
+| **Aktiviert am** | System | Sobald der Antrag den Status *Aktiviert* erreicht |
+| **Eingereicht am** | System | Sobald das Mitglied den Antrag abschickt |
 
-Die Auswahl ist binär — ein „optional anhakbar" gibt es nicht mehr.
+> Wenn die Spalte **Beitrittsdatum** im Export leer bleibt, prüfe unter *Einstellungen → Formular-Felder*, ob das Feld auf *Ausgeblendet* steht. In dem Fall hat das Mitglied keinen Wert eintragen können. Wer als „Beitritt" eher das Datum der formellen Aktivierung im System meint, nimmt stattdessen **Aktiviert am**.
 
-### Dokument hinzufügen
+#### Zeilen-Modus: pro Mitglied oder pro Zählpunkt
 
-![Dokument hinzufügen — Dialog](images/admin-settings-legal-add.png)
+Im Editor wählst du oben den **Zeilen-Modus**. Er bestimmt, wie Mitglieder mit mehreren Zählpunkten in der Datei dargestellt werden:
 
-1. Klicke auf **Dokument hinzufügen**.
-2. Gib einen Titel und die URL des Dokuments ein.
-3. Wähle über den Schalter **„Mitglied muss zustimmen"** vs **„Nur zur Information"** — der Hinweistext unter dem Schalter erklärt das Verhalten.
-4. Klicke auf **Hinzufügen**.
+- **Eine Zeile pro Mitglied** (Standard) — jedes Mitglied ist genau eine Zeile. Zählpunkt-Felder (z. B. *Verbrauch Vorjahr*, *PV-Leistung*) zeigen **alle** Werte des Mitglieds in einer Zelle, getrennt mit einem senkrechten Strich `|` (Beispiel: `3000 | 1500`).
+- **Eine Zeile pro Zählpunkt** — jeder Zählpunkt wird eine **eigene** Zeile. Die Mitgliedsdaten (Name, Mitgliedsnummer, Adresse …) werden in jeder Zeile dieses Mitglieds wiederholt. So bekommst du **einen Einzelwert pro Zählpunkt** in jeder Spalte. Ein Mitglied ohne Zählpunkt erscheint mit einer Zeile und leeren Zählpunkt-Spalten.
 
-> **Tipp: Links mit Versionsnummer verwenden.** Gespeichert wird beim Absenden der Link zum Dokument, nicht das Dokument selbst. Verwende daher Links mit Versionsnummer oder Datum (z. B. `…/alb-2026-10.pdf`) und lade eine geänderte Fassung unter einem **neuen** Link hoch, statt die Datei unter derselben Adresse zu ersetzen. So bleibt nachvollziehbar, welche Fassung ein Mitglied bestätigt hat.
->
-> **Beispiel ALB und Informationsblatt:** Seit 1. 10. 2026 müssen die Allgemeinen Lieferbedingungen und ein Informationsblatt neuen Mitgliedern nachweislich vor Vertragsabschluss zur Verfügung gestellt werden (§ 69 Abs 1 Z 2 ElWG — ob deine EEG darunter fällt, hängt u. a. von der Anlagengröße ab). Lege dafür einfach zwei eigene Dokumente mit **„Mitglied muss zustimmen"** an. Sind ALB und AGB bei euch getrennte Dokumente, legst du beide separat an. Die Eingangsbestätigung an das Mitglied führt jedes Dokument mit Link und sichtbarer Adresse auf — so ist die Übergabe auch im Postfach des Mitglieds dokumentiert.
+In **beiden** Modi kannst du dieselben Zählpunkt-Felder als Spalten wählen — nur die Darstellung unterscheidet sich. Die Summen-Felder (z. B. *Jahresverbrauch (Summe)*) und die *Zählpunkte (Liste)*-Spalte gibt es nur im Modus *Eine Zeile pro Mitglied*; wechselst du auf *Eine Zeile pro Zählpunkt*, werden bereits gewählte Summen-Spalten automatisch entfernt (ein kurzer Hinweis zeigt, welche).
 
-### Dokument bearbeiten oder löschen
+> Die Zeilen werden nach **Mitgliedsnummer** sortiert; Mitglieder ohne Nummer stehen am Ende, alphabetisch nach Name. Im Zählpunkt-Modus sind die Zählpunkte eines Mitglieds nach Zählpunkt-Nummer geordnet — so bleibt die Datei über wiederholte Exporte vergleichbar.
 
-Über die Symbole in der Dokumentenliste kannst du bestehende Einträge bearbeiten oder entfernen.
+> **Hinweis zum Trennzeichen:** Mehrfach-Werte in einer Zelle (z. B. die Zählpunkt-Liste oder mehrere Zählpunkt-Werte im Mitglieds-Modus) werden mit `|` getrennt. Falls du dich auf das frühere Komma verlassen hast, passe deine Weiterverarbeitung im Zielsystem entsprechend an.
 
-> **Hinweis:** Die zentrale Datenschutzerklärung (für alle EEGs gemeinsam) wird über die Servereinstellungen konfiguriert, nicht hier.
+#### Job-Übersicht
 
----
+![Datenweiterleitung Jobs](images/admin-settings-datenweiterleitung-jobs.png)
 
-## Externe API
+Auf dieser Seite siehst du den Verlauf aller Jobs (Status, Anzahl Anträge, Zeitpunkt, Ergebnisdatei zum Download). Fehlerhafte Jobs erzeugen automatisch eine Benachrichtigungs-E-Mail an die EEG-Kontaktadresse.
+
+> **DSGVO-Hinweis:** Beim Hinzufügen sensibler Felder (IBAN, Geburtsdatum) zu einer Exportkonfiguration zeigt die UI eine Warnung. Die Verantwortung für die rechtmäßige Weiterverarbeitung liegt beim Empfänger-System.
+
+### Externe API
 
 ![Externe API](images/admin-settings-api.png)
 
@@ -632,7 +712,7 @@ Dieser Abschnitt zeigt den API-Key für die externe Registrierungs-API. Der Key 
 
 Über **Neuen Key generieren** kannst du den bestehenden Key ungültig machen und einen neuen ausstellen.
 
-### Nutzung der API
+#### Nutzung der API
 
 Die externe API erlaubt einen einzigen Endpunkt: das **Einreichen eines Antrags** im Namen einer EEG. Der API-Key identifiziert die EEG; eine `rcNumber` im Request-Body ist nicht nötig.
 
@@ -687,70 +767,7 @@ Bei Erfolg antwortet die API mit Status `201` und der eindeutigen `id` plus `ref
 
 **Neu seit Juni 2026:** Du kannst im Request-Body das optionale Feld `submitterIp` mitgeben (z.B. `"submitterIp": "203.0.113.42"`). Wenn dein Backend die End-User-IP aus dem ursprünglichen Browser-Request kennt, speichert die Plattform sie als Audit-Trail der elektronischen Zustimmung. Hat die EEG das elektronische Mandat für den Mandatstyp (Basis- oder Firmenlastschrift) aktiviert, bekommt das SEPA-Mandat-PDF dann den Audit-Block statt der Unterschriftslinie. Ohne dieses Feld wird das PDF im klassischen Format mit Datum/Unterschriftsfeld erstellt.
 
----
-
-## Datenweiterleitung
-
-![Datenweiterleitung](images/admin-settings-datenweiterleitung.png)
-
-Asynchrone Weitergabe von Antragsdaten an externe Systeme. Aktuell verfügbar:
-
-- **Excel/CSV-Export** — generiert eine Datei mit konfigurierbarem Feldsatz; pro-EEG anpassbar (welche Felder enthalten sind, in welcher Reihenfolge, mit welcher Spaltenüberschrift).
-- Weitere Plugins (Zoho, HubSpot, …) lassen sich später als zusätzliche Implementierungen ergänzen — der Mechanismus dahinter ist generisch.
-
-### Daten weiterleiten
-
-Aus der **Antragsliste**:
-1. Mehrere Anträge per Checkbox auswählen
-2. Bulk-Aktion **Datenweiterleitung** klicken → Plugin wählen → Job läuft im Hintergrund
-
-Aus dem **Antragsdetail**:
-- Schaltfläche **Datenweiterleitung** in der Aktionsleiste — leitet den einzelnen Antrag weiter.
-
-### Welche Felder gibt es
-
-Die Spalten-Auswahl im Editor enthält drei Arten von Feldern:
-
-- **Stammdaten und Zählpunkt-Daten** — werden vom Mitglied im Public-Form eingegeben (z. B. Name, Adresse, IBAN, Zählpunkt-Bezeichnung).
-- **Form-Felder mit Sichtbarkeits-Schalter** — werden nur befüllt, wenn das EEG das Feld unter **Einstellungen → Formular-Felder** auf *Optional*, *Pflicht* oder *Nur Admin* gestellt hat. Steht das Feld auf *Ausgeblendet*, sieht das Mitglied es nicht im Formular und der Wert bleibt leer. Beispiele: Beitrittsdatum, Personen im Haushalt, Wärmepumpe, E-Auto-Details, Genossenschaftsanteile.
-- **System-Zeitstempel** — werden automatisch vom System gesetzt, wenn der Antrag den entsprechenden Status erreicht. Diese Werte sind immer befüllt, sobald der Status durchlaufen wurde.
-- **Zusammengesetzte Felder** — einzelne Felder sind **kein eigenes Datenfeld**, sondern werden zur Export-Zeit aus mehreren Werten gebildet. Das wichtigste ist **Name**: es liefert automatisch den *Firmennamen* bei Organisationen (Unternehmen, Verein, Gemeinde) und sonst *Vorname + Nachname*. So musst du nicht Vor- und Nachname getrennt wählen und im Zielsystem zusammensetzen. Im Editor sind solche Felder mit dem Zusatz **„· automatisch"** gekennzeichnet und zeigen beim Auswählen einen kurzen Erklär-Hinweis.
-
-Die wichtigsten zeitbezogenen Felder im Vergleich:
-
-| Feld | Quelle | Wann befüllt |
-|---|---|---|
-| **Beitrittsdatum** | Mitglied im Public-Form | Nur wenn das Feld unter *Formular-Felder* sichtbar ist *und* das Mitglied einen Wert einträgt |
-| **Importiert am** | System | Sobald der Antrag in das Zielsystem übergeben wurde |
-| **Aktiviert am** | System | Sobald der Antrag den Status *Aktiviert* erreicht |
-| **Eingereicht am** | System | Sobald das Mitglied den Antrag abschickt |
-
-> Wenn die Spalte **Beitrittsdatum** im Export leer bleibt, prüfe unter *Einstellungen → Formular-Felder*, ob das Feld auf *Ausgeblendet* steht. In dem Fall hat das Mitglied keinen Wert eintragen können. Wer als „Beitritt" eher das Datum der formellen Aktivierung im System meint, nimmt stattdessen **Aktiviert am**.
-
-### Zeilen-Modus: pro Mitglied oder pro Zählpunkt
-
-Im Editor wählst du oben den **Zeilen-Modus**. Er bestimmt, wie Mitglieder mit mehreren Zählpunkten in der Datei dargestellt werden:
-
-- **Eine Zeile pro Mitglied** (Standard) — jedes Mitglied ist genau eine Zeile. Zählpunkt-Felder (z. B. *Verbrauch Vorjahr*, *PV-Leistung*) zeigen **alle** Werte des Mitglieds in einer Zelle, getrennt mit einem senkrechten Strich `|` (Beispiel: `3000 | 1500`).
-- **Eine Zeile pro Zählpunkt** — jeder Zählpunkt wird eine **eigene** Zeile. Die Mitgliedsdaten (Name, Mitgliedsnummer, Adresse …) werden in jeder Zeile dieses Mitglieds wiederholt. So bekommst du **einen Einzelwert pro Zählpunkt** in jeder Spalte. Ein Mitglied ohne Zählpunkt erscheint mit einer Zeile und leeren Zählpunkt-Spalten.
-
-In **beiden** Modi kannst du dieselben Zählpunkt-Felder als Spalten wählen — nur die Darstellung unterscheidet sich. Die Summen-Felder (z. B. *Jahresverbrauch (Summe)*) und die *Zählpunkte (Liste)*-Spalte gibt es nur im Modus *Eine Zeile pro Mitglied*; wechselst du auf *Eine Zeile pro Zählpunkt*, werden bereits gewählte Summen-Spalten automatisch entfernt (ein kurzer Hinweis zeigt, welche).
-
-> Die Zeilen werden nach **Mitgliedsnummer** sortiert; Mitglieder ohne Nummer stehen am Ende, alphabetisch nach Name. Im Zählpunkt-Modus sind die Zählpunkte eines Mitglieds nach Zählpunkt-Nummer geordnet — so bleibt die Datei über wiederholte Exporte vergleichbar.
-
-> **Hinweis zum Trennzeichen:** Mehrfach-Werte in einer Zelle (z. B. die Zählpunkt-Liste oder mehrere Zählpunkt-Werte im Mitglieds-Modus) werden mit `|` getrennt. Falls du dich auf das frühere Komma verlassen hast, passe deine Weiterverarbeitung im Zielsystem entsprechend an.
-
-### Job-Übersicht
-
-![Datenweiterleitung Jobs](images/admin-settings-datenweiterleitung-jobs.png)
-
-Auf dieser Seite siehst du den Verlauf aller Jobs (Status, Anzahl Anträge, Zeitpunkt, Ergebnisdatei zum Download). Fehlerhafte Jobs erzeugen automatisch eine Benachrichtigungs-E-Mail an die EEG-Kontaktadresse.
-
-> **DSGVO-Hinweis:** Beim Hinzufügen sensibler Felder (IBAN, Geburtsdatum) zu einer Exportkonfiguration zeigt die UI eine Warnung. Die Verantwortung für die rechtmäßige Weiterverarbeitung liegt beim Empfänger-System.
-
----
-
-## Konfiguration Import / Export
+### Konfiguration Import / Export
 
 ![Konfiguration Import/Export](images/admin-settings-import-export.png)
 
@@ -760,7 +777,7 @@ Sicherung und Übertragung der per-EEG-Konfiguration als versionierte JSON-Datei
 - vor einem riskanten Apply den Ist-Zustand zu sichern,
 - Konfigurations-Stände nachvollziehbar in Git zu halten.
 
-### Export
+#### Export
 
 ![Export-Bereich](images/admin-settings-import-export-export.png)
 
@@ -775,7 +792,7 @@ Vier Sektionen sind einzeln oder als **Komplett-Bundle** exportierbar:
 
 Dateiname enthält RC-Nummer und Zeitstempel — manuelle Versionierung in Git oder einem Backup-System ist damit unproblematisch.
 
-### Import mit Diff-Preview
+#### Import mit Diff-Preview
 
 ![Import-Bereich](images/admin-settings-import-export-import.png)
 
@@ -788,7 +805,7 @@ Dateiname enthält RC-Nummer und Zeitstempel — manuelle Versionierung in Git o
 
 ---
 
-## Tab "Rechnungen"
+## Tab „Rechnungen“
 
 In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update einen Tab **„Rechnungen"**. Hier siehst du als EEG-Admin die quartalsweisen Abrechnungs-Rechnungen, die der Plattform-Betreiber an deine EEG ausgestellt hat.
 

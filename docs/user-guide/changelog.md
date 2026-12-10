@@ -11,7 +11,18 @@
 !!! warning "Derzeit nur in der Test-Umgebung"
     Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
-Unter *Alle Optionen* stehen die Einstellungen im ersten Tab jetzt in Gruppen mit Überschrift: Registrierung, SEPA-Mandat, Beitrittsdokumente, Aktivierung und Erscheinungsbild. Die Schalter selbst und ihre Wirkung sind unverändert. Siehe [Admin-Einstellungen](06-admin-settings.md#eeg-stammdaten-sepa-mandat).
+Die Einstellungen sind jetzt nach Themen auf sechs Tabs verteilt statt auf zehn Tabs je Editor. Jeder Bereich in einem Tab hat eine eigene Überschrift. Die Schalter selbst und ihre Wirkung sind unverändert.
+
+| Bisher | Jetzt |
+|---|---|
+| Stammdaten & SEPA: Registrierung aktiv, Stammdaten, Erscheinungsbild | **Allgemein** |
+| Einleitungstext, Formular-Felder, Mehrfachteilnahme, Rechtsdokumente; aus Stammdaten & SEPA: Zählpunkt-Prefixes, Genossenschaftsanteile | **Formular** |
+| Stammdaten & SEPA: E-Mail-Bestätigung, SEPA-Mandat, Beitrittsdokumente | **Antrag & Dokumente** (nur Alle Optionen) |
+| Stammdaten & SEPA: Aktivierungs-Kriterium, Hochladen nach eegFaktura; Erinnerung | **Aktivierung** (nur Alle Optionen) |
+| Datenweiterleitung, Externe API, Import / Export | **Daten & Schnittstellen** |
+| Rechnungen | **Rechnungen** |
+
+Außerdem: Beim Wechsel von Tab, EEG oder Ansicht werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert, statt nach Verwerfen zu fragen. Blockiert eine fehlende Angabe das Speichern, nennt die Status-Anzeige den Tab, in dem sie fehlt. Der Schalter „Standard-Datenschutzerklärung im Registrierungsformular anzeigen“ steht direkt über der Liste der Rechtsdokumente und speichert automatisch. Der gelbe Hinweis in der einfachen Ansicht erscheint jetzt auch, wenn „Beitrittsbestätigung an die EEG senden“ aktiv ist oder ein eigener Text für die Erinnerung zur Datenfreigabe hinterlegt ist. Siehe [Admin-Einstellungen](06-admin-settings.md).
 
 ## 2026-12-09
 
@@ -543,7 +554,7 @@ In der Einfachen Ansicht zeigt der Formular-Felder-Editor nur die drei im Catalo
 
 **Default-Änderung:** Bankname-Feld ist seit dieser Version `Ausgeblendet` per Default (statt `Optional`) — IBAN reicht für die meisten EEGs. Bestehende EEGs mit eigenem Eintrag bleiben unverändert. Wer den Bankname zeigen will, stellt das Feld auf `Optional` oder `Verpflichtend` (in **Alle Optionen** zu finden).
 
-→ [Admin-Einstellungen — Einfache Ansicht oder Alle Optionen](06-admin-settings.md#einfache-ansicht-oder-alle-optionen-proj-67)
+→ [Admin-Einstellungen — Einfache Ansicht oder Alle Optionen](06-admin-settings.md#einfache-ansicht-oder-alle-optionen)
 
 ---
 
@@ -806,7 +817,7 @@ Steuert, wann ein Antrag automatisch von „Bereit zur Aktivierung" auf „Aktiv
 
 Beim Übergang auf „Aktiviert" wird die volle Beitrittsbestätigungs-Mail mit PDF versandt.
 
-→ [Admin-Einstellungen — Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium)
+→ [Admin-Einstellungen — Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium-alle-optionen)
 
 **Manueller Skip-Import — Ausnahmefall `approved → activated`**
 
@@ -832,7 +843,7 @@ Beide SEPA-Mandate (Basislastschrift CORE und B2B-Firmenlastschrift) zeigen im U
 
 Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + PLZ-Bereich kommen, kannst du in den Einstellungen einen **festen Prefix** pro Richtung (Verbraucher / Einspeisung) hinterlegen. Das Mitglied tippt dann nur noch die individuellen letzten Stellen — der Prefix ist gelockt und kann nicht überschrieben werden. Beim Verlassen des Eingabefelds werden fehlende Stellen automatisch mit führenden Nullen ergänzt.
 
-→ [Admin-Einstellungen — Zählpunkt-Prefixes](06-admin-settings.md#zahlpunkt-prefixes)
+→ [Admin-Einstellungen — Zählpunkt-Prefixes](06-admin-settings.md#zahlpunkt-prefixes-alle-optionen)
 → [Mitglieder-Registrierung — Zählpunkte](02-member-registration.md#schritt-6-zahlpunkte-angeben)
 
 **Zählpunkt-Format 2-6-5-20 in PDF + Mail**
