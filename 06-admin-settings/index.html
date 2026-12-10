@@ -1404,10 +1404,6 @@
 
 <h1 id="admin-einstellungen">Admin-Einstellungen<a class="headerlink" href="#admin-einstellungen" title="Permanent link">&para;</a></h1>
 <p>Die Einstellungsseite ist über <strong>Einstellungen</strong> im Admin-Bereich erreichbar. Sie enthält alle EEG-spezifischen Konfigurationen, verteilt auf diese Tabs:</p>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Die Aufteilung in diese Tabs ist noch nicht in der Produktiv-Umgebung verfügbar. Dort heißen die Tabs noch „Stammdaten &amp; SEPA“, „Einleitungstext“, „Formular-Felder“, „Mehrfachteilnahme“, „Erinnerung“, „Rechtsdokumente“, „Externe API“, „Datenweiterleitung“, „Rechnungen“ und „Import / Export“; die Abschnitte dieser Seite gelten dort sinngemäß.</p>
-</div>
 <table>
 <thead>
 <tr>
@@ -1975,10 +1971,6 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <p><strong>Beispiel — Max Mustermann hakt die SEPA-Checkbox nicht an:</strong> Im Antrags-Detail erscheint über der Bankverbindungs-Karte ein blauer Info-Streifen mit der Mitteilung „Kein SEPA-Lastschriftmandat erteilt — die Bankdaten sind erfasst, aber kein Lastschriftauftrag aktiv. Zahlungsmodalitäten direkt mit dem Mitglied vereinbaren." Die Bank-Informationen siehst du wie sonst auch, nur das Mandat-PDF entfällt.</p>
 <p><strong>Bestehende Mitglieder umstellen:</strong> Der Admin-Edit-Form für einen einzelnen Antrag erlaubt weiterhin manuell die <em>Einzugsart</em> zu ändern — das ist unabhängig von diesem Toggle. Der Toggle wirkt nur auf neue Submits über das öffentliche Formular.</p>
 <h3 id="beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen">Beitrittserklärung vom Mitglied unterschreiben lassen <em>(Alle Optionen)</em><a class="headerlink" href="#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen" title="Permanent link">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p>Für EEGs, die eine schriftliche Beitrittserklärung des Mitglieds brauchen — z. B. Genossenschaften. Das Mitglied unterschreibt die Beitrittserklärung (händisch oder mit ID Austria) und schickt sie an die EEG zurück.</p>
 <p><strong>Schalter aktiv:</strong> Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied (bei Organisationen: zeichnungsberechtigte Person) und geht als <strong>eigenes PDF in derselben Mail wie das SEPA-Mandat</strong> an das Mitglied:</p>
 <table>
@@ -2015,10 +2007,6 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <li>Nach eegFaktura hochgeladen wird die Beitrittserklärung weiterhin nur mit Vorstands-Genehmigung (siehe unten). Das unterschriebene Exemplar legst du selbst in eegFaktura ab.</li>
 </ul>
 <h4 id="vertragstext-der-beitrittserklarung">Vertragstext der Beitrittserklärung<a class="headerlink" href="#vertragstext-der-beitrittserklarung" title="Permanent link">&para;</a></h4>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p>Im Textfeld darunter trägst du eure eigenen Vereinbarungen ein — z. B. Preise, Vollmacht, Geltung von Satzung und Bezugsvereinbarung, Geschäftsanteil und Mitgliedsbeitrag. Der Text erscheint als Abschnitt <strong>Vereinbarungen</strong> auf jeder Beitrittserklärung und Beitrittsbestätigung, auf der Beitrittserklärung direkt über der Unterschrift des Mitglieds. Er gilt für alle Mitglieder der EEG; Absprachen mit einzelnen Mitgliedern gehören in die <a href="#zusatzinformation">Zusatzinformation</a> des Antrags.</p>
 <ul>
 <li>Reiner Text mit Zeilenumbrüchen und Absätzen, höchstens 5.000 Zeichen. Ein leeres Feld bedeutet: kein Abschnitt.</li>
