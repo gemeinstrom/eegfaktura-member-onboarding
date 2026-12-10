@@ -118,7 +118,7 @@ Der Toggle ganz oben steuert, ob der öffentliche Registrierungslink für deine 
 
 **Erst Plattform buchen:** Der Toggle lässt sich nur einschalten, wenn deine EEG die Plattform gebucht hat (AGB + AVV, siehe oben). Ist noch nicht gebucht, ist der Schalter **ausgegraut** mit dem Hinweis *„erst Plattform buchen"*. Neue EEGs starten standardmäßig als **inaktiv**. Aktiviere die Registrierung erst, wenn die Plattform gebucht und alle Einstellungen konfiguriert sind.
 
-### EEG-Stammdaten & Logo — aus eegFaktura
+### Stammdaten
 
 Neun Werte werden direkt aus eegFaktura übernommen und sind in der Onboarding-Oberfläche **schreibgeschützt** (kleines Schloss-Symbol). Änderungen erfolgen ausschließlich in eegFaktura selbst, danach hier per „Aus eegFaktura aktualisieren" synchronisieren.
 
@@ -252,13 +252,13 @@ Neben einigen Feldern stehen farbige **Badges**, die dir sofort zeigen, **unter 
 
 Neben jedem Feld mit Badge steht ein kleines **Info-Icon** — Klick/Hover zeigt die exakte Bedingung in Worten. Die Badges sind Single Source of Truth: ändert sich die Bedingung im Code, ändert sich auch die Badge ohne separate Pflege.
 
-#### Antragsteller-Felder (Application-Scope)
+#### Antragsteller-Felder
 
 ![Antragsteller-Felder](images/admin-settings-fields-applicant.png)
 
 Felder, die einmal pro Antrag erfasst werden. Badges zeigen typabhängige Sichtbarkeit (siehe oben).
 
-#### Zählpunkt-Felder (Zählpunkt-Scope)
+#### Zählpunkt-Felder
 
 ![Zählpunkt-Felder](images/admin-settings-fields-metering.png)
 
@@ -314,9 +314,11 @@ Die Antwort wird **nicht** nach eegFaktura übertragen. Mitglieder, die Ja gewä
 
 Schaltest du die Frage später aus, bleiben bereits gespeicherte Antworten erhalten und sichtbar. Neue Anträge bekommen dann keine Antwort. Beim Einschalten bleiben ältere Anträge auf „keine Angabe".
 
-### Zählpunkt-Prefixes *(Alle Optionen)*
+### Weitere Formular-Optionen *(Alle Optionen)*
 
 > Diese Sektion ist nur in **Alle Optionen** sichtbar.
+
+#### Zählpunkt-Prefixes
 
 ![Zählpunkt-Prefixes](images/admin-settings-eeg-mp-prefix.png)
 
@@ -336,9 +338,7 @@ Mitglieder müssen heute eine 33-stellige Zählpunktnummer eintippen. Wenn die Z
 - Beim Verlassen des Eingabefelds werden fehlende Stellen zwischen Prefix und Mitglieds-Eingabe mit führenden Nullen aufgefüllt (z. B. tippt das Mitglied `12345` und bekommt nach dem Klick weg `[Prefix]000000000012345`).
 - Backend prüft beim Submit zusätzlich, dass jeder Zählpunkt mit dem konfigurierten Prefix der jeweiligen Richtung beginnt (defense-in-depth).
 
-### Genossenschaftsanteile *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+#### Genossenschaftsanteile
 
 ![Genossenschaftsanteile](images/admin-settings-eeg-cooperative.png)
 
@@ -394,9 +394,7 @@ Direkt über der Liste der Dokumente steht der Schalter **Standard-Datenschutzer
 
 Was beim und nach dem Absenden eines Antrags passiert: E-Mail-Bestätigung, SEPA-Mandat und die Beitrittsdokumente.
 
-### E-Mail-Adresse bestätigen *(Alle Optionen)*
-
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+### E-Mail-Bestätigung
 
 ![E-Mail-Adresse bestätigen](images/admin-settings-eeg-email-confirm.png)
 
@@ -406,7 +404,7 @@ Empfehlung: aktivieren, wenn du regelmäßig Müll-Anträge oder Tippfehler bei 
 
 Falls eine Bestätigungs-Mail im Spam-Ordner landet: in der Antragsdetail-Seite über **„Bestätigungs-Link erneut senden"** kann der Link erneut versendet werden (mit neuem Token; alter Link wird ungültig). Anträge, die 30 Tage lang nicht bestätigt werden, werden automatisch abgelehnt.
 
-### SEPA-Lastschriftmandat
+### SEPA-Mandat
 
 ![SEPA-Lastschriftmandat](images/admin-settings-eeg-sepa.png)
 
@@ -485,7 +483,7 @@ Sobald die Hausbank des Mitglieds die B2B-Registrierung bestätigt hat, geht der
 
 **Bestand:** Ältere Anträge, die ursprünglich mit Einzugsart B2B erstellt wurden, wurden auf *Einzugsart=CORE + Vorbereitungs-Toggle=an* umgestellt — sie verhalten sich jetzt wie Weg 2. Laufende B2B-Lastschriften mit aktivem Mandat im Core wurden nicht angetastet.
 
-### SEPA-Feld für ausgewählte Mitgliedstypen auf optional setzen *(Alle Optionen)*
+#### SEPA-Feld für ausgewählte Mitgliedstypen auf optional setzen
 
 Manche EEGs erzwingen SEPA-Lastschrift nicht für alle Mitglieder — typische Fälle sind Privatmitglieder, die per Dauerauftrag oder Überweisung zahlen möchten, oder Vereine mit eigener Buchhaltung, die nicht per Lastschrift gezogen werden wollen. Mit diesem Toggle kannst du das SEPA-Einwilligungs-Feld im Mitgliederformular für ausgewählte Mitgliedstypen **optional** statt verpflichtend machen.
 
@@ -507,7 +505,9 @@ So fällt es im Postfach sofort auf, dass für diesen Antrag ein abweichender Ab
 
 **Bestehende Mitglieder umstellen:** Der Admin-Edit-Form für einen einzelnen Antrag erlaubt weiterhin manuell die *Einzugsart* zu ändern — das ist unabhängig von diesem Toggle. Der Toggle wirkt nur auf neue Submits über das öffentliche Formular.
 
-### Beitrittserklärung vom Mitglied unterschreiben lassen *(Alle Optionen)*
+### Beitrittsdokumente
+
+#### Beitrittserklärung vom Mitglied unterschreiben lassen
 
 Für EEGs, die eine schriftliche Beitrittserklärung des Mitglieds brauchen — z. B. Genossenschaften. Das Mitglied unterschreibt die Beitrittserklärung (händisch oder mit ID Austria) und schickt sie an die EEG zurück.
 
@@ -533,7 +533,7 @@ Die Mail sagt, welche Dokumente angehängt sind und dass das Mitglied sie unters
 - Das SEPA-Mandat bleibt unverändert; es unterschreibt der Kontoinhaber.
 - Nach eegFaktura hochgeladen wird die Beitrittserklärung weiterhin nur mit Vorstands-Genehmigung (siehe unten). Das unterschriebene Exemplar legst du selbst in eegFaktura ab.
 
-#### Vertragstext der Beitrittserklärung
+##### Vertragstext der Beitrittserklärung
 
 Im Textfeld darunter trägst du eure eigenen Vereinbarungen ein — z. B. Preise, Vollmacht, Geltung von Satzung und Bezugsvereinbarung, Geschäftsanteil und Mitgliedsbeitrag. Der Text erscheint als Abschnitt **Vereinbarungen** auf jeder Beitrittserklärung und Beitrittsbestätigung, auf der Beitrittserklärung direkt über der Unterschrift des Mitglieds. Er gilt für alle Mitglieder der EEG; Absprachen mit einzelnen Mitgliedern gehören in die [Zusatzinformation](#zusatzinformation) des Antrags.
 
@@ -542,7 +542,7 @@ Im Textfeld darunter trägst du eure eigenen Vereinbarungen ein — z. B. Preise
 - Erlaubt sind die Zeichen, die das PDF darstellen kann: Umlaute, ß, €, „ “, ‚ ‘, –, …, • und Ähnliches. Zeichen wie ≥, ≤, ✓ oder Emojis werden nicht gespeichert; am Feld steht dann, welches Zeichen du ersetzen musst (z. B. „mind.“ statt „≥“).
 - Änderst du den Text später, zeigen schon verschickte PDFs den alten Stand; ein neuer Download zeigt den aktuellen.
 
-### Beitrittserklärung vom Vorstand genehmigen lassen *(Alle Optionen)*
+#### Beitrittserklärung vom Vorstand genehmigen lassen
 
 Manche EEGs wollen die Beitrittsbestätigung nicht automatisch ans Mitglied versenden lassen, sondern stattdessen vom Vorstand formell genehmigen lassen — z. B. weil die Statuten einen Aufnahmebeschluss erfordern oder die EEG den Beitrittsprozess mit einer unterschriebenen Bestätigung dokumentieren will.
 
@@ -554,7 +554,7 @@ Manche EEGs wollen die Beitrittsbestätigung nicht automatisch ans Mitglied vers
 
 **Beitrittserklärung herunterladen:** Im Antrags-Detail findest du im Dropdown **Herunterladen** den Eintrag *Beitrittserklärung* — in jedem Status und auch ohne Vorstands-Genehmigungs-Workflow. Damit kannst du das PDF jederzeit neu erzeugen — z. B. wenn der Vorstand das Dokument verlegt hat.
 
-### Beitrittsbestätigung an die EEG senden *(Alle Optionen)*
+#### Beitrittsbestätigung an die EEG senden
 
 Standardmäßig bekommt das Mitglied beim Aktivieren die Beitrittsbestätigung als PDF automatisch per Mail. Manche EEGs wollen die Bestätigung aber lieber selbst überreichen — z. B. um eine persönliche Grußnachricht oder Zusatzinfos zu ergänzen. Genau dafür ist dieser Schalter da.
 
@@ -572,9 +572,9 @@ Standardmäßig bekommt das Mitglied beim Aktivieren die Beitrittsbestätigung a
 
 Wann ein Mitglied als aktiviert gilt, welche Dokumente dabei nach eegFaktura gehen, und der Text der Erinnerung zur Datenfreigabe.
 
-### Aktivierungs-Kriterium *(Alle Optionen)*
+### Aktivierung
 
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+#### Aktivierungs-Kriterium
 
 ![Aktivierungs-Kriterium](images/admin-settings-eeg-activation.png)
 
@@ -590,7 +590,7 @@ Zwei Optionen:
 
 Der Wechsel selbst wird in beiden Fällen entweder **per Antrag manuell** ausgelöst (Button „Als aktiv markieren") oder über den Batch-Button **„Aktivierung im Core prüfen"** in der Antragsübersicht — der nimmt das hier gewählte Kriterium dann automatisch für deine ganze EEG.
 
-### Dokumente bei Aktivierung automatisch nach eegFaktura hochladen *(Alle Optionen)*
+#### Dokumente bei Aktivierung automatisch nach eegFaktura hochladen
 
 Mit drei Schaltern legst du fest, welche Dokumente beim Wechsel auf „Aktiviert" automatisch beim Mitglied in eegFaktura abgelegt werden — jedes Dokument einzeln:
 
@@ -608,7 +608,7 @@ Ist der Plattform-Vertrag der EEG ausgesetzt, wird nicht automatisch hochgeladen
 
 Die Schalter findest du unter **Alle Optionen**; in der einfachen Ansicht sind sie nicht zu sehen.
 
-### Erinnerung zur Datenfreigabe *(Alle Optionen)*
+### Erinnerung zur Datenfreigabe
 
 Im Bereich **Erinnerung zur Datenfreigabe** legst du den Text der [Erinnerung zur Datenfreigabe](04-admin-applications.md#erinnerung-zur-datenfreigabe) fest.
 
@@ -795,13 +795,15 @@ Dateiname enthält RC-Nummer und Zeitstempel — manuelle Versionierung in Git o
 
 ## Tab „Rechnungen“
 
-In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update einen Tab **„Rechnungen"**. Hier siehst du als EEG-Admin die quartalsweisen Abrechnungs-Rechnungen, die der Plattform-Betreiber an deine EEG ausgestellt hat.
+### Plattform-Abrechnungs-Rechnungen
+
+In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier siehst du als EEG-Admin die quartalsweisen Abrechnungs-Rechnungen, die der Plattform-Betreiber an deine EEG ausgestellt hat.
 
 ![Tab Rechnungen](images/admin-settings-rechnungen.png)
 
 > **Aktuell kostenlos:** Solange die Plattform-Nutzung kostenlos ist, erscheint oben im Tab ein Hinweis: *Die Nutzung ist derzeit kostenlos. Eine kostenpflichtige Nutzung ist geplant und wird rechtzeitig vorab angekündigt.* Die angezeigten Beträge sind eine **unverbindliche Vorschau** und werden aktuell nicht in Rechnung gestellt. Sobald für deine EEG echt abgerechnet wird, verschwindet der Hinweis automatisch.
 
-### Was du hier siehst
+#### Was du hier siehst
 
 | Spalte | Bedeutung |
 |---|---|
@@ -812,13 +814,13 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 | **Bezahlt** | Wann der Plattform-Betreiber die Zahlung über Mollie B.V. erhalten hat |
 | **Rechnungs-Nr.** | Externe Rechnungsnummer aus FreeFinance |
 
-### Was du tun kannst
+#### Was du tun kannst
 
 - **Lesen**: die Liste ist read-only. Status-Änderungen, Gutschriften und PDF-Versand laufen über den Plattform-Betreiber.
 - **PDF-Download** kommt in einer späteren Iteration. Heute landet die Rechnung direkt per Mail bei dir.
 - **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (Trial-Phase, keine Aktivierungen, oder Vorschau-Modus), siehst du „Noch keine Rechnungen erzeugt".
 
-### Was im Hintergrund passiert
+#### Was im Hintergrund passiert
 
 1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
@@ -826,13 +828,13 @@ In jeder EEG-Settings-Ansicht findest du seit dem Plattform-Abrechnungs-Update e
 4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit dem vorbereiteten **SEPA-Lastschriftmandat** im Anhang (PDF, Mandatsreferenz im Format *MO-RC-Nummer-Datum*). Trage Kontoinhaber, IBAN, Ort und Datum ein, lass es von einer zeichnungsberechtigten Person unterschreiben und schick es an die in der Mail genannte Adresse des Plattform-Betreibers zurück. Auf dem Mandat steht als Zahlungsempfänger der Zahlungsdienstleister Mollie, der im Auftrag des Plattform-Betreibers einzieht. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über den Zahlungsdienstleister Mollie automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
-### Edition wechseln
+#### Edition wechseln
 
 Den Wechsel zwischen den Editionen **Standard** und **Pro** stellst du nicht selbst ein — er läuft über den Plattform-Betreiber. Wichtig zu wissen:
 
 - **Bestehende Aktivierungen behalten ihren Tarif**: Nur **neue** Mitglieder-Aktivierungen ab dem Wechsel tragen die neue Edition. Alte Buchungen werden nicht rückwirkend teurer.
 - **Wirkungs-Zeitpunkt**: der Wechsel wirkt **sofort**; die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition berechnet.
 
-### Fragen?
+#### Fragen?
 
 Bei Rückfragen zur Plattform-Abrechnung wende dich an den Plattform-Betreiber. Die E-Mail-Adresse findest du am Ende jeder Rechnungs-E-Mail.

@@ -27,7 +27,7 @@ _9. Dezember 2026_
 
 **Beitrittserklärung vom Mitglied unterschreiben lassen**
 
-Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld **Vertragstext der Beitrittserklärung** für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe [Admin-Einstellungen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen).
+Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld **Vertragstext der Beitrittserklärung** für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe [Admin-Einstellungen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen).
 
 **Plattform-Abrechnung: SEPA-Mandat zum Unterschreiben im Anhang**
 
@@ -477,7 +477,7 @@ Hintergrund: Die Rechtsbewertung der elektronischen Willenserklärung (formfreie
 
 **Was sich für Bestandsanträge ändert:** Beim erneuten Senden eines Mandats („SEPA-Mandat erneut senden" im Antragsdetail) oder bei der automatischen Mandat-Generierung beim Aktivieren übernimmt das System immer den aktuellen Stand der Toggles. Bereits an Mitglieder versandte PDFs bleiben unverändert.
 
-Details und Erklärungen: siehe [Admin-Einstellungen → SEPA-Lastschriftmandat → Welche Toggle-Kombination ergibt was?](06-admin-settings.md#welche-toggle-kombination-ergibt-was).
+Details und Erklärungen: siehe [Admin-Einstellungen → SEPA-Mandat → Welche Toggle-Kombination ergibt was?](06-admin-settings.md#welche-toggle-kombination-ergibt-was).
 
 **SEPA-Firmenlastschrift-PDF mit elektronischem Audit-Trail**
 
@@ -797,7 +797,7 @@ Steuert, wann ein Antrag automatisch von „Bereit zur Aktivierung" auf „Aktiv
 
 Beim Übergang auf „Aktiviert" wird die volle Beitrittsbestätigungs-Mail mit PDF versandt.
 
-→ [Admin-Einstellungen — Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium-alle-optionen)
+→ [Admin-Einstellungen — Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium)
 
 **Manueller Skip-Import — Ausnahmefall `approved → activated`**
 
@@ -821,7 +821,7 @@ Beide SEPA-Mandate (Basislastschrift CORE und B2B-Firmenlastschrift) zeigen im U
 
 Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + PLZ-Bereich kommen, kannst du in den Einstellungen einen **festen Prefix** pro Richtung (Verbraucher / Einspeisung) hinterlegen. Das Mitglied tippt dann nur noch die individuellen letzten Stellen — der Prefix ist gelockt und kann nicht überschrieben werden. Beim Verlassen des Eingabefelds werden fehlende Stellen automatisch mit führenden Nullen ergänzt.
 
-→ [Admin-Einstellungen — Zählpunkt-Prefixes](06-admin-settings.md#zahlpunkt-prefixes-alle-optionen)
+→ [Admin-Einstellungen — Zählpunkt-Prefixes](06-admin-settings.md#zahlpunkt-prefixes)
 → [Mitglieder-Registrierung — Zählpunkte](02-member-registration.md#schritt-6-zahlpunkte-angeben)
 
 **Zählpunkt-Format 2-6-5-20 in PDF + Mail**

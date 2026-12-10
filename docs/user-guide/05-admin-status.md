@@ -214,7 +214,7 @@ Das Mitglied ist im eegFaktura-Core angelegt und wartet darauf, vom Core-Team ak
 - **Variante A** (Default, `participant_active`): der Teilnehmer im Core hat den Status `ACTIVE`.
 - **Variante B** (`any_meter_registration_started`): mindestens ein Zählpunkt im Core hat den `processState = ACTIVE` — die Netz-Registrierung ist beim Netzbetreiber abgeschlossen. Damit aktivieren EEGs erst, wenn das Mitglied wirklich aktiv ist, und **nicht** schon, wenn die EDA-Anmeldung nur läuft (früher genügten hier bereits PENDING/APPROVED; seit 07/2026 muss der Zählpunkt aktiv sein).
 
-Umschalten in den EEG-Einstellungen im Tab **Aktivierung** (Alle Optionen) unter [„Aktivierungs-Kriterium“](06-admin-settings.md#aktivierungs-kriterium-alle-optionen).
+Umschalten in den EEG-Einstellungen im Tab **Aktivierung** (Alle Optionen) unter [„Aktivierungs-Kriterium“](06-admin-settings.md#aktivierungs-kriterium).
 
 In beiden Fällen erhält das Mitglied beim Wechsel auf `activated` die **volle Beitrittsbestätigungs-Mail mit PDF**.
 
