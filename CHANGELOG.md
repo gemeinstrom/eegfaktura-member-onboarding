@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-142: doppelte Überschrift in den Einstellungen
+
+- Die Karten „Mehrfachteilnahme“ (Tab Formular) und „Erinnerung zur Datenfreigabe“ (Tab Aktivierung) zeigten ihren Titel ein zweites Mal unter der gleichnamigen Bereichs-Überschrift. Der Kartentitel entfällt; die Bereichs-Überschrift bleibt.
+
 ## 2026-12-10
 
 Deployed: Test und Prod, `sha-bce75c1` (v1.54.0; #217, #228, #237, #238). Migrationen 000101–000102 angewendet; Test-Hinweise im User-Guide entfernt.
