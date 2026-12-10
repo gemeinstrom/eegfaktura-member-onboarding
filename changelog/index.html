@@ -740,7 +740,7 @@
 <p>Außerdem: Beim Wechsel von Tab, EEG oder Ansicht werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert, statt nach Verwerfen zu fragen. Blockiert eine fehlende Angabe das Speichern, nennt die Status-Anzeige den Tab, in dem sie fehlt. Der Schalter „Standard-Datenschutzerklärung im Registrierungsformular anzeigen“ steht direkt über der Liste der Rechtsdokumente und speichert automatisch. Der gelbe Hinweis in der einfachen Ansicht erscheint jetzt auch, wenn „Beitrittsbestätigung an die EEG senden“ aktiv ist oder ein eigener Text für die Erinnerung zur Datenfreigabe hinterlegt ist. Siehe <a href="../06-admin-settings/">Admin-Einstellungen</a>.</p>
 <p><em>9. Dezember 2026</em></p>
 <p><strong>Beitrittserklärung vom Mitglied unterschreiben lassen</strong></p>
-<p>Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld <strong>Vertragstext der Beitrittserklärung</strong> für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe <a href="../06-admin-settings/#beitrittserklarung-vom-mitglied-unterschreiben-lassen-alle-optionen">Admin-Einstellungen</a>.</p>
+<p>Neuer Schalter in den Einstellungen (Alle Optionen): Die Beitrittserklärung bekommt eine Unterschriftszeile für das Mitglied und geht als eigenes PDF in derselben Mail wie das SEPA-Mandat an das Mitglied — mit der Eingangsbestätigung oder, bei „SEPA-Mandat erst beim Import“, mit der Mail beim Import. Dazu kommt das Feld <strong>Vertragstext der Beitrittserklärung</strong> für eure eigenen Vereinbarungen (Preise, Vollmacht, Geschäftsanteil …); der Text steht in jeder Beitrittserklärung und Beitrittsbestätigung. Siehe <a href="../06-admin-settings/#beitrittserklarung-vom-mitglied-unterschreiben-lassen">Admin-Einstellungen</a>.</p>
 <p><strong>Plattform-Abrechnung: SEPA-Mandat zum Unterschreiben im Anhang</strong></p>
 <p>Die Mail beim Live-Schalten der Plattform-Abrechnung enthält jetzt das vorbereitete SEPA-Lastschriftmandat als PDF. Du trägst Kontoinhaber, IBAN, Ort und Datum ein, unterschreibst und schickst es an den Plattform-Betreiber zurück.</p>
 <p><strong>Plattform-Abrechnung: SEPA-Mandat statt Test-Lastschrift</strong></p>
@@ -982,7 +982,7 @@
 <p>Mit diesen Toggles entscheidet die EEG selbst — und für CORE und B2B unabhängig voneinander —, ob das jeweilige Mandat-PDF mit dem elektronischen Audit-Trail-Block oder mit der klassischen Datum/Unterschrift-Zeile ausgestattet wird. <strong>Standard ist „aus" für beide</strong>: das PDF kommt klassisch mit Unterschriftslinie, das Mitglied unterschreibt physisch.</p>
 <p>Hintergrund: Die Rechtsbewertung der elektronischen Willenserklärung (formfreie Willenserklärung gem. § 76 (3) EIWOG 2010) wird derzeit geklärt. Bis dahin soll keine EEG unbemerkt in die neue Variante laufen — wer den Audit-Trail bereits jetzt nutzen will, schaltet ihn pro Mandat-Typ bewusst ein. Die Trennung CORE vs. B2B berücksichtigt, dass für Geschäftsleute (Firmenlastschrift) eine andere Sorgfalt gilt als für Verbraucher.</p>
 <p><strong>Was sich für Bestandsanträge ändert:</strong> Beim erneuten Senden eines Mandats („SEPA-Mandat erneut senden" im Antragsdetail) oder bei der automatischen Mandat-Generierung beim Aktivieren übernimmt das System immer den aktuellen Stand der Toggles. Bereits an Mitglieder versandte PDFs bleiben unverändert.</p>
-<p>Details und Erklärungen: siehe <a href="../06-admin-settings/#welche-toggle-kombination-ergibt-was">Admin-Einstellungen → SEPA-Lastschriftmandat → Welche Toggle-Kombination ergibt was?</a>.</p>
+<p>Details und Erklärungen: siehe <a href="../06-admin-settings/#welche-toggle-kombination-ergibt-was">Admin-Einstellungen → SEPA-Mandat → Welche Toggle-Kombination ergibt was?</a>.</p>
 <p><strong>SEPA-Firmenlastschrift-PDF mit elektronischem Audit-Trail</strong></p>
 <p>Bei SEPA-Firmenlastschrift-Mandaten (<code>einzugsart=b2b</code>) erscheint im PDF nicht mehr ein leeres Datums- und Unterschriftsfeld, sondern ein Audit-Trail-Text, der die elektronische Zustimmung deines Mitglieds rechtskonform dokumentiert:</p>
 <blockquote>
@@ -1177,7 +1177,7 @@
 <li><strong>Variante B:</strong> Mindestens ein Zählpunkt im Core hat eine laufende Netzbetreiber-Anmeldung. Aktiviert das Mitglied bereits sobald die EDA-Meldung beim Netzbetreiber gestartet ist, ohne den Abschluss abzuwarten.</li>
 </ul>
 <p>Beim Übergang auf „Aktiviert" wird die volle Beitrittsbestätigungs-Mail mit PDF versandt.</p>
-<p>→ <a href="../06-admin-settings/#aktivierungs-kriterium-alle-optionen">Admin-Einstellungen — Aktivierungs-Kriterium</a></p>
+<p>→ <a href="../06-admin-settings/#aktivierungs-kriterium">Admin-Einstellungen — Aktivierungs-Kriterium</a></p>
 <p><strong>Manueller Skip-Import — Ausnahmefall <code>approved → activated</code></strong></p>
 <p>Falls ein Mitglied im eegFaktura-Core bereits manuell angelegt/überschrieben wurde und der reguläre Import-Pfad übersprungen werden soll, gibt es jetzt im Detail-View den Button <strong>„Manuell aktivieren …"</strong> als Ausnahmefall.</p>
 <p>→ <a href="../05-admin-status/#ausnahmefall-approved-activated-manueller-skip-import">Statusverwaltung — Ausnahmefall: approved → activated</a></p>
@@ -1189,7 +1189,7 @@
 <p>Beide SEPA-Mandate (Basislastschrift CORE und B2B-Firmenlastschrift) zeigen im Unterschriftsfeld jetzt das <strong>Datum der Übermittlung</strong> vorbefüllt. Das Mitglied trägt nur noch Ort + Unterschrift ein. Das Datum wird im Antrags-Detail unter „Mandatsdatum" angezeigt und beim Faktura-Import als Mandate-Date mitgeführt.</p>
 <p><strong>Zählpunkt-Prefix pro EEG konfigurierbar</strong></p>
 <p>Wenn die Zählpunkte deiner EEG mehrheitlich vom selben Netzbetreiber + PLZ-Bereich kommen, kannst du in den Einstellungen einen <strong>festen Prefix</strong> pro Richtung (Verbraucher / Einspeisung) hinterlegen. Das Mitglied tippt dann nur noch die individuellen letzten Stellen — der Prefix ist gelockt und kann nicht überschrieben werden. Beim Verlassen des Eingabefelds werden fehlende Stellen automatisch mit führenden Nullen ergänzt.</p>
-<p>→ <a href="../06-admin-settings/#zahlpunkt-prefixes-alle-optionen">Admin-Einstellungen — Zählpunkt-Prefixes</a>
+<p>→ <a href="../06-admin-settings/#zahlpunkt-prefixes">Admin-Einstellungen — Zählpunkt-Prefixes</a>
 → <a href="../02-member-registration/#schritt-6-zahlpunkte-angeben">Mitglieder-Registrierung — Zählpunkte</a></p>
 <p><strong>Zählpunkt-Format 2-6-5-20 in PDF + Mail</strong></p>
 <p>Die Zählpunkt-Nummer wird jetzt überall in der offiziellen E-Control-Gruppierung <code>AT 003100 00000 12345678901234567890</code> angezeigt (PDFs, Bestätigungs-E-Mails, Admin-Detail-View).</p>

@@ -1072,7 +1072,7 @@ reguläre Import-Pfad übersprungen werden soll.</p>
 <p><strong>Welches EDA-Kriterium der Batch anwendet, ist pro EEG konfigurierbar:</strong>
 - <strong>Variante A</strong> (Default, <code>participant_active</code>): der Teilnehmer im Core hat den Status <code>ACTIVE</code>.
 - <strong>Variante B</strong> (<code>any_meter_registration_started</code>): mindestens ein Zählpunkt im Core hat den <code>processState = ACTIVE</code> — die Netz-Registrierung ist beim Netzbetreiber abgeschlossen. Damit aktivieren EEGs erst, wenn das Mitglied wirklich aktiv ist, und <strong>nicht</strong> schon, wenn die EDA-Anmeldung nur läuft (früher genügten hier bereits PENDING/APPROVED; seit 07/2026 muss der Zählpunkt aktiv sein).</p>
-<p>Umschalten in den EEG-Einstellungen im Tab <strong>Aktivierung</strong> (Alle Optionen) unter <a href="../06-admin-settings/#aktivierungs-kriterium-alle-optionen">„Aktivierungs-Kriterium“</a>.</p>
+<p>Umschalten in den EEG-Einstellungen im Tab <strong>Aktivierung</strong> (Alle Optionen) unter <a href="../06-admin-settings/#aktivierungs-kriterium">„Aktivierungs-Kriterium“</a>.</p>
 <p>In beiden Fällen erhält das Mitglied beim Wechsel auf <code>activated</code> die <strong>volle Beitrittsbestätigungs-Mail mit PDF</strong>.</p>
 <h3 id="activated-endzustand"><code>activated</code> — Endzustand<a class="headerlink" href="#activated-endzustand" title="Permanent link">&para;</a></h3>
 <p>Aktives Mitglied. Kein Reset, keine Rückwärts-Übergänge — die Daten-Pflege findet jetzt im eegFaktura-Kernsystem statt. Im Antrags-Detail stehen zwei Aktionen zur Verfügung, um die Onboarding-Kopie konsistent zu halten:</p>
