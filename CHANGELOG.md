@@ -10,6 +10,17 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-130: Editionen Standard/Pro — Frontend (PR2)
+
+Wird zusammen mit dem Backend-PR ausgerollt.
+
+- **Edition in den Einstellungen**: Kopfzeile mit Edition und „Auf Pro wechseln" / „Auf Standard wechseln". Upgrade-Dialog mit den Preisen aus der eigenen Abrechnung (sonst „laut Vertrag"); Downgrade-Dialog mit Vorschau (was zurückgesetzt wird, laufende Anträge) und Pflicht-Bestätigung.
+- **Pro-Abschnitte**: in Standard sichtbar, ausgegraut und gesperrt (Badge „Pro" + Info-Hinweis) — Erscheinungsbild, Formular-Optionen, Pro-Formularfelder, E-Mail-Bestätigung, SEPA, Beitrittsdokumente, Aktivierung, Erinnerungstext, API-Schlüssel, Datenweiterleitung. Alle sechs Tabs immer sichtbar.
+- **Ansicht „Standard / Alle Optionen" entfernt** (Frontend + Endpunkte `/settings/view-mode`); Spalte `settings_view_mode` bleibt unbenutzt in der DB. Konfig-Export schreibt `settingsViewMode` nicht mehr, alte Dateien werden weiter akzeptiert.
+- **Antrags-Detail**: Badge „Abgerechnet als …" bzw. „Aktuelle Edition der EEG"; „Erinnerung senden" und manueller Upload in Standard gesperrt. Der Sammel-Dialog „Erinnerung senden“ zeigt Anträge von Standard-EEGs als nicht auswählbar (Erinnerung nur in Pro). „Datenweiterleitung“ im Antrag ist in Standard gesperrt.
+- **Konfigurations-Import**: Vorschau zeigt verworfene Pro-Werte.
+- Alter Owner-Wechseldialog in der Abrechnung entfernt. User-Guide und Admin-Handbuch nachgezogen.
+
 ### PROJ-130: Editionen Standard/Pro — Backend (PR1)
 
 Wird zusammen mit dem Frontend-PR ausgerollt (die Prüfung ohne Oberfläche würde Auto-Save-Fehler erzeugen). Migration 000103.

@@ -6,6 +6,21 @@
 
 ## Dezember 2026
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Editionen Standard und Pro**
+
+Der Umschalter „Einfache Ansicht / Alle Optionen“ ist durch die **Edition** ersetzt. Oben auf der Einstellungsseite steht, ob deine EEG **Standard** oder **Pro** nutzt, und du kannst selbst wechseln:
+
+- **Standard** ist der einfache Ablauf: Formular, Prüfung, Import nach eegFaktura. **Pro** umfasst alles, was darüber hinausgeht, etwa eigenes Erscheinungsbild, Genossenschaftsanteile, die Tabs „Antrag & Dokumente“ und „Aktivierung“, Datenweiterleitung und externe API.
+- Alle Tabs sind in jeder Edition sichtbar. In Standard sind die Pro-Funktionen ausgegraut und mit **Pro** gekennzeichnet. Der gelbe Hinweis „erweiterte Einstellungen“ entfällt.
+- **Auf Pro wechseln** zeigt die Preise je aktiviertem Mitglied. **Auf Standard wechseln** ist endgültig: Der Dialog listet auf, was zurückgesetzt oder gelöscht wird, und verlangt eine Bestätigung.
+- Im Antrag steht, mit welcher Edition das Mitglied abgerechnet wird. **Nach eegFaktura hochladen** und **Erinnerung Datenfreigabe** sind Pro-Funktionen.
+- Ein Konfigurations-Import in eine EEG mit Standard übernimmt keine Pro-Einstellungen; die Vorschau zeigt sie unter „Pro – wird nicht übernommen“.
+
+Siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
+
 _12. Dezember 2026_
 
 **Schnelleinstieg für neue EEG-Admins**
@@ -558,7 +573,7 @@ In der Einfachen Ansicht zeigt der Formular-Felder-Editor nur die drei im Catalo
 
 **Default-Änderung:** Bankname-Feld ist seit dieser Version `Ausgeblendet` per Default (statt `Optional`) — IBAN reicht für die meisten EEGs. Bestehende EEGs mit eigenem Eintrag bleiben unverändert. Wer den Bankname zeigen will, stellt das Feld auf `Optional` oder `Verpflichtend` (in **Alle Optionen** zu finden).
 
-→ [Admin-Einstellungen — Einfache Ansicht oder Alle Optionen](06-admin-settings.md#einfache-ansicht-oder-alle-optionen)
+→ [Admin-Einstellungen — Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro) (der Umschalter wurde im Dezember 2026 durch die Editionen ersetzt)
 
 _30. Mai 2026_
 

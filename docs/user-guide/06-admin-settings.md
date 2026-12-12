@@ -4,11 +4,11 @@ Die Einstellungsseite ist über **Einstellungen** im Admin-Bereich erreichbar. S
 
 | Tab | Inhalt |
 |---|---|
-| [Allgemein](#tab-allgemein) | Mitgliederregistrierung aktiv, EEG-Stammdaten aus eegFaktura, Erscheinungsbild der Online-Registrierung *(Alle Optionen)* |
-| [Formular](#tab-formular) | Einleitungstext, Formular-Felder, Mehrfachteilnahme, Zählpunkt-Prefixes und Genossenschaftsanteile *(Alle Optionen)*, Rechtsdokumente mit dem Datenschutz-Schalter |
-| [Antrag & Dokumente](#tab-antrag-dokumente-alle-optionen) *(Alle Optionen)* | E-Mail-Bestätigung, SEPA-Mandat, Beitrittsdokumente |
-| [Aktivierung](#tab-aktivierung-alle-optionen) *(Alle Optionen)* | Aktivierungs-Kriterium, Dokumente nach eegFaktura hochladen, Erinnerung zur Datenfreigabe |
-| [Daten & Schnittstellen](#tab-daten-schnittstellen) | Datenweiterleitung, Externe API, Konfiguration Import / Export |
+| [Allgemein](#tab-allgemein) | Mitgliederregistrierung aktiv, EEG-Stammdaten aus eegFaktura, Erscheinungsbild der Online-Registrierung *(Pro)* |
+| [Formular](#tab-formular) | Einleitungstext, Formular-Felder, Mehrfachteilnahme, Zählpunkt-Prefixes und Genossenschaftsanteile *(Pro)*, Rechtsdokumente mit dem Datenschutz-Schalter |
+| [Antrag & Dokumente](#tab-antrag-dokumente-pro) *(Pro)* | E-Mail-Bestätigung, SEPA-Mandat, Beitrittsdokumente |
+| [Aktivierung](#tab-aktivierung-pro) *(Pro)* | Aktivierungs-Kriterium, Dokumente nach eegFaktura hochladen, Erinnerung zur Datenfreigabe |
+| [Daten & Schnittstellen](#tab-daten-schnittstellen) | Datenweiterleitung und Externe API *(Pro)*, Konfiguration Import / Export |
 | [Rechnungen](#tab-rechnungen) | Abrechnungs-Rechnungen der Plattform an deine EEG |
 
 Beim Öffnen der Seite ist **Allgemein** aktiv. Über den Tabs steht die Karte [Vertrag & Onboarding-Status](#vertrag-onboarding-status-plattform-buchen).
@@ -21,23 +21,42 @@ Die Liste zeigt — sobald die EEG-Stammdaten mindestens einmal über den Knopf 
 
 Dasselbe Format findest du auch im **Antrags-Filterpanel** (Filter „EEG") und im **Reassign-Dialog** (Ziel-EEG beim Umordnen eines Antrags). In der Antragsliste selbst zeigt die Spalte „EEG" nur die Kurzform, mit der Referenznummer als Tooltip beim Überfahren.
 
-## Einfache Ansicht oder Alle Optionen
+## Editionen Standard und Pro
 
-Direkt neben der EEG-Auswahl gibt es einen Umschalter **Einfache Ansicht / Alle Optionen**. Die Wahl wird pro EEG gespeichert.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
-![Umschalter Einfache Ansicht / Alle Optionen](images/admin-settings-view-mode.png)
+Jede EEG nutzt eine von zwei Editionen. Rechts neben der EEG-Auswahl steht die Edition der gewählten EEG und ein Knopf zum Wechseln.
 
-- **Einfache Ansicht** blendet erweiterte Optionen aus, die nur ein Bruchteil der EEGs braucht: Die Tabs **Antrag & Dokumente** und **Aktivierung** fehlen ganz, in den Tabs Allgemein und Formular fehlen Erscheinungsbild, Zählpunkt-Prefixes, Genossenschaftsanteile und alle nicht standardmäßig sichtbaren Formular-Felder. Die hinterlegten Werte bleiben in der Datenbank — sie sind nur nicht editierbar, solange du in der Einfachen Ansicht bist.
-- **Alle Optionen** zeigt die komplette Konfiguration wie bisher. Bestehende EEGs starten mit Alle Optionen (rückwärts-kompatibel), neu angelegte EEGs starten mit der Einfachen Ansicht.
+- **Standard** ist der einfache Ablauf: Neue Mitglieder registrieren sich über das Formular, du prüfst den Antrag und importierst ihn nach eegFaktura. Dazu gehören die Registrierung, die Stammdaten, der Einleitungstext, die Mehrfachteilnahme, die Rechtsdokumente, Konfiguration Import / Export, die Rechnungen und diese Formularfelder: Telefon, Geburtsdatum, Teilnahmefaktor, Bankname, Beitrittsdatum, Rechnungs-E-Mail, Anlagenname, Anlagennummer, Trafo, Netzbetreiber-Vollmacht und Kontaktperson (Name, E-Mail, Telefon).
+- **Pro** umfasst alles, was darüber hinausgeht: eigenes Erscheinungsbild, Zählpunkt-Prefixes, Genossenschaftsanteile, die übrigen Formularfelder (z. B. PV-Leistung, Wärmepumpe, Verbrauch Vorjahr), alle Einstellungen der Tabs **Antrag & Dokumente** und **Aktivierung**, die Datenweiterleitung, die externe API sowie im Antrag **Nach eegFaktura hochladen** und **Erinnerung Datenfreigabe**.
 
-In dieser Doku sind erweiterte Abschnitte mit **„(Alle Optionen)"** im Header markiert.
+Du siehst in jeder Edition alle Tabs. In Standard sind die Pro-Funktionen ausgegraut und mit **Pro** gekennzeichnet; du kannst sie lesen, aber nicht ändern. In dieser Doku tragen Pro-Abschnitte **„(Pro)“** in der Überschrift.
 
-### Welche Ansicht passt zu uns?
+Abgerechnet wird je aktiviertem Mitglied, die Preise stehen im Tab [Rechnungen](#tab-rechnungen). Bei der Aktivierung eines Mitglieds wird die dann gültige Edition festgehalten; der Antrag zeigt sie an. Wechseln kannst du die Edition deiner EEG selbst; der Plattform-Betreiber kann das ebenfalls.
 
-- **Einfache Ansicht wählen, wenn:** ihr eine kleine EEG seid, hauptsächlich Privatpersonen registriert, SEPA-Basislastschrift nutzt und keine speziellen Zählpunkt-Konventionen habt. Die ausgeblendeten Optionen brauchst du in 95 % der Fälle ohnehin nicht.
-- **Alle Optionen wählen, wenn:** ihr Genossenschaftsanteile verlangt, B2B-Mandate für Unternehmen braucht, mit einem einheitlichen Netzbetreiber-Prefix arbeitet, E-Mail-Bestätigung als Spam-Schutz aktivieren wollt oder das Aktivierungs-Kriterium feiner steuern müsst.
+### Auf Pro wechseln
 
-Wenn in der Einfachen Ansicht eine erweiterte Option **aktiv** ist (z. B. SEPA-B2B wurde früher mal eingeschaltet), erscheint ein **gelber Hinweis-Banner** über den Tabs mit Button „Alle Optionen anzeigen". Damit ist sichergestellt, dass keine versteckte Einstellung unbemerkt wirkt.
+Klicke **Auf Pro wechseln**. Der Dialog nennt die Preise je aktiviertem Mitglied für Standard und Pro; ist kein Preis hinterlegt, steht dort „laut Vertrag“. Nach dem Bestätigen sind alle Pro-Funktionen sofort bedienbar. Mitglieder, die ab jetzt aktiviert werden, werden als Pro abgerechnet; bereits aktivierte behalten ihre Edition.
+
+### Auf Standard wechseln
+
+Der Wechsel auf Standard ist **nicht rückgängig zu machen**. Klicke **Auf Standard wechseln**. Der Dialog listet auf, was bei deiner EEG zurückgesetzt oder gelöscht wird — nur das, was tatsächlich eingeschaltet ist:
+
+- alle Pro-Einstellungen gehen auf ihren Standardwert zurück, das Erscheinungsbild auf die Standard-Vorlage (eigene Farben werden verworfen),
+- Formularfelder außerhalb der Standard-Liste werden ausgeblendet,
+- der API-Schlüssel der externen API wird widerrufen — eine eigene Anbindung (z. B. ein Formular auf eurer Website) kann danach keine Anträge mehr einreichen,
+- die Konfigurationen der Datenweiterleitung werden gelöscht, bisherige Läufe und ihre Dateien bleiben lesbar; wartende Läufe werden abgebrochen.
+
+Darunter nennt der Dialog laufende Anträge, für die sich etwas ändert:
+
+- Anträge, die noch auf die **Bestätigung der E-Mail-Adresse** warten: Die Bestätigung entfällt, du kannst sie direkt prüfen. Schon verschickte Bestätigungslinks funktionieren weiter.
+- Anträge, die auf die **Aktivierung** warten, wenn das Aktivierungs-Kriterium „mindestens ein Zählpunkt aktiv“ eingestellt war: Ab der nächsten Aktivierungs-Prüfung gilt wieder das Standard-Kriterium.
+- **Offene Anträge**, die von einer zurückgesetzten Einstellung abhängen (z. B. SEPA-Mandat erst beim Import, Genossenschaftsanteile, Vorstands-Genehmigung): Sie laufen mit den Standard-Einstellungen weiter, beim Import entsteht dann zum Beispiel kein SEPA-Mandat mehr.
+
+Setze das Häkchen **Ich verstehe, dass das nicht rückgängig zu machen ist** und bestätige. Bereits aktivierte Mitglieder behalten ihre Edition. Wechselst du später wieder auf Pro, musst du die Pro-Funktionen neu einrichten.
+
+Hast du ungespeicherte Änderungen, werden sie vor dem Wechsel gespeichert; geht das nicht, fragt die Seite wie beim Tab-Wechsel nach.
 
 ## Automatischer Abgleich mit eegFaktura
 
@@ -86,7 +105,7 @@ Sobald du die fehlenden Werte einträgst, verschwindet der Banner und der Auto-S
 
 **Wenn du einen Schalter wieder ausschaltest**, blendet der Editor die Sub-Felder vollständig aus und setzt deren Werte zurück. Die DB-Spalten werden beim nächsten Auto-Save geleert. Wenn du den Schalter später erneut einschaltest, startest du sauber bei null.
 
-**Schutz vor Datenverlust:** Wechselst du den Tab, die EEG oder die Ansicht, werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert — du musst die halbe Sekunde nicht abwarten. Ist danach noch etwas ungespeichert (Speichern blockiert oder fehlgeschlagen, oder ungespeicherte Änderungen in Einleitungstext, Mehrfachteilnahme oder Erinnerung), erscheint ein Confirm-Dialog („Hier bleiben" / „Verwerfen und Tab wechseln“ bzw. „… EEG wechseln“ / „… Modus wechseln“), der die betroffenen Bereiche nennt. „Verwerfen" setzt alle zurück. Der aktuelle Tab trägt bei ungespeicherten Änderungen außerdem ein orangenes Punkt-Symbol. Beim Schließen des Browser-Tabs oder beim Refresh warnt zusätzlich der Browser selbst.
+**Schutz vor Datenverlust:** Wechselst du den Tab, die EEG oder die Edition, werden wartende Änderungen an den Einstellungen und Formular-Feldern sofort gespeichert — du musst die halbe Sekunde nicht abwarten. Ist danach noch etwas ungespeichert (Speichern blockiert oder fehlgeschlagen, oder ungespeicherte Änderungen in Einleitungstext, Mehrfachteilnahme oder Erinnerung), erscheint ein Confirm-Dialog („Hier bleiben" / „Verwerfen und Tab wechseln“ bzw. „… EEG wechseln“ / „… Edition wechseln“), der die betroffenen Bereiche nennt. „Verwerfen" setzt alle zurück. Der aktuelle Tab trägt bei ungespeicherten Änderungen außerdem ein orangenes Punkt-Symbol. Beim Schließen des Browser-Tabs oder beim Refresh warnt zusätzlich der Browser selbst.
 
 ## Vertrag & Onboarding-Status (Plattform buchen)
 
@@ -140,9 +159,12 @@ Neun Werte werden direkt aus eegFaktura übernommen und sind in der Onboarding-O
 
 **Erstmaliger Sync nach Inbetriebnahme:** klicke einmal „Aus eegFaktura aktualisieren", damit die Stammdaten in die Onboarding-Datenbank kopiert werden. Bis dahin sind die Felder leer und die Hinweis-Box weist dich darauf hin.
 
-### Erscheinungsbild der Online-Registrierung *(Alle Optionen)*
+### Erscheinungsbild der Online-Registrierung *(Pro)*
 
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Pro-Funktion: in Standard ausgegraut.
 
 ![Erscheinungsbild der Online-Registrierung](images/admin-settings-eeg-brand.png)
 
@@ -229,7 +251,10 @@ Klicke auf **Speichern**, um den Text zu übernehmen.
 
 Hier legst du fest, welche optionalen Felder im Registrierungsformular angezeigt werden.
 
-> **Sichtbarkeit nach Ansicht:** In der **Einfachen Ansicht** siehst du nur die drei Felder, die im Catalog als „Optional" voreingestellt sind — *Telefon*, *Geburtsdatum* (Application-Scope) und *Teilnahmefaktor* (Zählpunkt-Scope). Alle übrigen Felder bleiben verborgen, ihre hinterlegten Werte (falls schon konfiguriert) bleiben aktiv. Wechsle auf **Alle Optionen**, um die volle Liste (~27 Felder) zu sehen und zu pflegen.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> **Standard und Pro:** In Standard kannst du die Felder der [Standard-Liste](#editionen-standard-und-pro) einstellen (Telefon, Geburtsdatum, Teilnahmefaktor, Bankname, Beitrittsdatum, Rechnungs-E-Mail, Anlagenname, Anlagennummer, Trafo, Netzbetreiber-Vollmacht, Kontaktperson). Alle übrigen Felder stehen darunter ausgegraut im Pro-Bereich und bleiben im Formular ausgeblendet. In Pro siehst du die volle Liste in der gewohnten Reihenfolge.
 
 Für jedes Feld stehen vier Zustände zur Verfügung:
 
@@ -281,7 +306,7 @@ Felder, die pro Zählpunkt im Mitgliedsformular erscheinen — bei mehreren Zäh
 
 #### Zusatzinformation
 
-Mit dem Feld **Zusatzinformation** *(nur in der Ansicht „Alle Optionen“)* können neue Mitglieder im Beitrittsformular selbst einen Text zu individuellen Absprachen eintragen, etwa zu Teilnahmefaktor, Depot oder Besicherung. Standard ist **Ausgeblendet** — für deine EEG ändert sich nichts, bis du das Feld umstellst.
+Mit dem Feld **Zusatzinformation** *(Pro)* können neue Mitglieder im Beitrittsformular selbst einen Text zu individuellen Absprachen eintragen, etwa zu Teilnahmefaktor, Depot oder Besicherung. Standard ist **Ausgeblendet** — für deine EEG ändert sich nichts, bis du das Feld umstellst.
 
 ![So erscheint das Feld Zusatzinformation im Beitrittsformular](images/register-form-zusatzinformation.png)
 
@@ -292,7 +317,7 @@ Ist der Text befüllt, erscheint er unabhängig von dieser Einstellung auf Beitr
 
 ### Mehrfachteilnahme
 
-Viele EEGs arbeiten mit einer Bürgerenergiegemeinschaft (BEG) oder einer anderen Energiegemeinschaft zusammen. Im Bereich **Mehrfachteilnahme** kannst du neue Mitglieder beim Beitritt fragen, ob sie zusätzlich dort teilnehmen möchten. Der Bereich ist in beiden Ansichten sichtbar (einfache Ansicht und Alle Optionen).
+Viele EEGs arbeiten mit einer Bürgerenergiegemeinschaft (BEG) oder einer anderen Energiegemeinschaft zusammen. Im Bereich **Mehrfachteilnahme** kannst du neue Mitglieder beim Beitritt fragen, ob sie zusätzlich dort teilnehmen möchten. Der Bereich ist in beiden Editionen bedienbar (Standard und Pro).
 
 ![Bereich Mehrfachteilnahme](images/admin-settings-mehrfachteilnahme.png)
 
@@ -314,9 +339,12 @@ Die Antwort wird **nicht** nach eegFaktura übertragen. Mitglieder, die Ja gewä
 
 Schaltest du die Frage später aus, bleiben bereits gespeicherte Antworten erhalten und sichtbar. Neue Anträge bekommen dann keine Antwort. Beim Einschalten bleiben ältere Anträge auf „keine Angabe".
 
-### Weitere Formular-Optionen *(Alle Optionen)*
+### Weitere Formular-Optionen *(Pro)*
 
-> Diese Sektion ist nur in **Alle Optionen** sichtbar.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Pro-Funktion: in Standard ausgegraut.
 
 #### Zählpunkt-Prefixes
 
@@ -390,7 +418,12 @@ Direkt über der Liste der Dokumente steht der Schalter **Standard-Datenschutzer
 
 ---
 
-## Tab „Antrag & Dokumente“ *(Alle Optionen)*
+## Tab „Antrag & Dokumente“ *(Pro)*
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Alle Einstellungen dieses Tabs sind Pro-Funktionen; in Standard sind sie ausgegraut.
 
 Was beim und nach dem Absenden eines Antrags passiert: E-Mail-Bestätigung, SEPA-Mandat und die Beitrittsdokumente.
 
@@ -487,7 +520,7 @@ Sobald die Hausbank des Mitglieds die B2B-Registrierung bestätigt hat, geht der
 
 Manche EEGs erzwingen SEPA-Lastschrift nicht für alle Mitglieder — typische Fälle sind Privatmitglieder, die per Dauerauftrag oder Überweisung zahlen möchten, oder Vereine mit eigener Buchhaltung, die nicht per Lastschrift gezogen werden wollen. Mit diesem Toggle kannst du das SEPA-Einwilligungs-Feld im Mitgliederformular für ausgewählte Mitgliedstypen **optional** statt verpflichtend machen.
 
-**Toggle aktiv:** Im Modus *Alle Optionen* öffnet sich darunter eine Liste mit fünf Checkboxen — *Privatperson*, *Pauschalierter Landwirt*, *Verein*, *Gemeinde / öffentliche Körperschaft*, *Unternehmen*. Du wählst, für welche Mitgliedstypen die SEPA-Einwilligung im Formular optional sein soll. Mitglieder dieser Typen können den Antrag dann auch ohne Häkchen bei der SEPA-Lastschriftermächtigung einreichen — in dem Fall wird die *Einzugsart* auf „Kein SEPA" gesetzt und es wird kein Mandat-PDF erzeugt.
+**Toggle aktiv:** Darunter öffnet sich eine Liste mit fünf Checkboxen — *Privatperson*, *Pauschalierter Landwirt*, *Verein*, *Gemeinde / öffentliche Körperschaft*, *Unternehmen*. Du wählst, für welche Mitgliedstypen die SEPA-Einwilligung im Formular optional sein soll. Mitglieder dieser Typen können den Antrag dann auch ohne Häkchen bei der SEPA-Lastschriftermächtigung einreichen — in dem Fall wird die *Einzugsart* auf „Kein SEPA" gesetzt und es wird kein Mandat-PDF erzeugt.
 
 **Toggle aus (Standard):** Verhalten wie bisher — alle Mitglieder müssen der SEPA-Lastschrift im Formular zustimmen.
 
@@ -568,7 +601,12 @@ Standardmäßig bekommt das Mitglied beim Aktivieren die Beitrittsbestätigung a
 
 ---
 
-## Tab „Aktivierung“ *(Alle Optionen)*
+## Tab „Aktivierung“ *(Pro)*
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Alle Einstellungen dieses Tabs sind Pro-Funktionen; in Standard sind sie ausgegraut. Ohne Pro gilt das Aktivierungs-Kriterium „Mitglied wurde laut eegFaktura in die EEG aufgenommen“, es wird nichts automatisch hochgeladen, und die Erinnerung zur Datenfreigabe nutzt den Standardtext.
 
 Wann ein Mitglied als aktiviert gilt, welche Dokumente dabei nach eegFaktura gehen, und der Text der Erinnerung zur Datenfreigabe.
 
@@ -606,7 +644,10 @@ Der Upload läuft im Hintergrund nach der Aktivierung, parallel zur Aktivierungs
 
 Ist der Plattform-Vertrag der EEG ausgesetzt, wird nicht automatisch hochgeladen. Lehnt eegFaktura deine Anmeldung ab (z. B. weil sie während einer langen Aktivierungs-Prüfung abgelaufen ist), bricht der automatische Upload für die übrigen Anträge ab — prüfe dann unter **Dokumente in eegFaktura**, was fehlt, und lade es manuell nach.
 
-Die Schalter findest du unter **Alle Optionen**; in der einfachen Ansicht sind sie nicht zu sehen.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die Schalter sind Pro-Funktionen; in Standard sind sie ausgegraut.
 
 ### Erinnerung zur Datenfreigabe
 
@@ -632,6 +673,11 @@ Tipp: Habt ihr in eegFaktura die Mail zur Freigabe-Aufforderung angepasst, etwa 
 Daten an andere Systeme weitergeben, die externe Registrierungs-API und die Konfiguration als Datei sichern oder übertragen.
 
 ### Datenweiterleitung
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Pro-Funktion: In Standard sind die Konfigurationen ausgegraut und „Erneut ausführen“ gesperrt. Bisherige Läufe bleiben im Reiter **Jobs** sichtbar, ihre Dateien kannst du weiter herunterladen.
 
 ![Datenweiterleitung](images/admin-settings-datenweiterleitung.png)
 
@@ -691,6 +737,11 @@ Auf dieser Seite siehst du den Verlauf aller Jobs (Status, Anzahl Anträge, Zeit
 > **DSGVO-Hinweis:** Beim Hinzufügen sensibler Felder (IBAN, Geburtsdatum) zu einer Exportkonfiguration zeigt die UI eine Warnung. Die Verantwortung für die rechtmäßige Weiterverarbeitung liegt beim Empfänger-System.
 
 ### Externe API
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> Pro-Funktion: in Standard ausgegraut. Beim Wechsel auf Standard wird ein aktiver API-Schlüssel widerrufen.
 
 ![Externe API](images/admin-settings-api.png)
 
@@ -789,6 +840,11 @@ Dateiname enthält RC-Nummer und Zeitstempel — manuelle Versionierung in Git o
 3. **Sektionen aus-/abwählen** — nur ausgewählte werden tatsächlich angewendet.
 4. **Apply** schreibt die Änderungen atomar (pro Sektion eine Transaktion). Apply ist **nicht** automatisch reversibel — daher der Hinweis oben, vorher die aktuelle Konfig zu exportieren.
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Import in eine EEG mit Standard:** Pro-Einstellungen aus der Datei werden nicht übernommen, sie bleiben auf dem Standardwert. Die Vorschau listet sie unter **„Pro – wird nicht übernommen“**. Die Edition der EEG ändert ein Import nie.
+
 > **Tipp:** Apply läuft mit einer `pg_advisory_xact_lock` — parallele Konfig-Änderungen über mehrere Browser-Tabs werden serialisiert, niemand überschreibt sich gegenseitig.
 
 ---
@@ -830,7 +886,10 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 #### Edition wechseln
 
-Den Wechsel zwischen den Editionen **Standard** und **Pro** stellst du nicht selbst ein — er läuft über den Plattform-Betreiber. Wichtig zu wissen:
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die Edition wechselst du oben auf der Einstellungsseite, siehe [Editionen Standard und Pro](#editionen-standard-und-pro). Wichtig zu wissen:
 
 - **Bestehende Aktivierungen behalten ihren Tarif**: Nur **neue** Mitglieder-Aktivierungen ab dem Wechsel tragen die neue Edition. Alte Buchungen werden nicht rückwirkend teurer.
 - **Wirkungs-Zeitpunkt**: der Wechsel wirkt **sofort**; die nächste Mitglieder-Aktivierung in deiner EEG wird mit der neuen Edition berechnet.

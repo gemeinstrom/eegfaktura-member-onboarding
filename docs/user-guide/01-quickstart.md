@@ -89,18 +89,21 @@ Details: [Post-Import-Stati](05-admin-status.md#post-import-stati)
 
 ## Was du am Anfang nicht brauchst
 
-Die Einstellungsseite hat einen Umschalter **Einfache Ansicht / Alle Optionen**. Für den Ablauf oben reicht die einfache Ansicht. Weitere Einstellungen werden erst wichtig, wenn deine EEG etwas Bestimmtes braucht. Die meisten davon findest du nur unter **Alle Optionen**:
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Für den Ablauf oben reicht die Edition **Standard**. Weitere Einstellungen werden erst wichtig, wenn deine EEG etwas Bestimmtes braucht. Die meisten davon gehören zur Edition **Pro** (unten mit *(Pro)* markiert); in Standard siehst du sie ausgegraut. Die Edition steht oben auf der Einstellungsseite, dort kannst du sie auch wechseln, siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
 
 | Wenn deine EEG … | dann sieh dir an |
 |---|---|
-| Genossenschaftsanteile verlangt | [Genossenschaftsanteile](06-admin-settings.md#genossenschaftsanteile) |
-| die Beitrittserklärung vom Mitglied unterschreiben lassen will | [Beitrittserklärung vom Mitglied unterschreiben lassen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen) |
-| jeden Beitritt vom Vorstand genehmigen lässt | [Beitrittserklärung vom Vorstand genehmigen lassen](06-admin-settings.md#beitrittserklarung-vom-vorstand-genehmigen-lassen) |
-| Firmenlastschrift (B2B) für Unternehmen braucht | [SEPA-Mandat](06-admin-settings.md#sepa-mandat) |
-| Anträge erst nach Bestätigung der E-Mail-Adresse prüfen will | [E-Mail-Bestätigung](06-admin-settings.md#e-mail-bestatigung) |
-| erst aktivieren will, wenn die Anmeldung beim Netzbetreiber abgeschlossen ist | [Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium) |
-| das Formular in eigenen Farben gestalten will | [Erscheinungsbild](06-admin-settings.md#erscheinungsbild-der-online-registrierung-alle-optionen) |
+| Genossenschaftsanteile verlangt | [Genossenschaftsanteile](06-admin-settings.md#genossenschaftsanteile) *(Pro)* |
+| die Beitrittserklärung vom Mitglied unterschreiben lassen will | [Beitrittserklärung vom Mitglied unterschreiben lassen](06-admin-settings.md#beitrittserklarung-vom-mitglied-unterschreiben-lassen) *(Pro)* |
+| jeden Beitritt vom Vorstand genehmigen lässt | [Beitrittserklärung vom Vorstand genehmigen lassen](06-admin-settings.md#beitrittserklarung-vom-vorstand-genehmigen-lassen) *(Pro)* |
+| Firmenlastschrift (B2B) für Unternehmen braucht | [SEPA-Mandat](06-admin-settings.md#sepa-mandat) *(Pro)* |
+| Anträge erst nach Bestätigung der E-Mail-Adresse prüfen will | [E-Mail-Bestätigung](06-admin-settings.md#e-mail-bestatigung) *(Pro)* |
+| erst aktivieren will, wenn die Anmeldung beim Netzbetreiber abgeschlossen ist | [Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium) *(Pro)* |
+| das Formular in eigenen Farben gestalten will | [Erscheinungsbild](06-admin-settings.md#erscheinungsbild-der-online-registrierung-pro) *(Pro)* |
 | fragen will, ob das Mitglied auch an einer BEG teilnimmt | [Mehrfachteilnahme](06-admin-settings.md#mehrfachteilnahme) |
-| Antragsdaten in eine Tabelle oder ein anderes System übernehmen will | [Datenweiterleitung](06-admin-settings.md#datenweiterleitung) |
+| Antragsdaten in eine Tabelle oder ein anderes System übernehmen will | [Datenweiterleitung](06-admin-settings.md#datenweiterleitung) *(Pro)* |
 
 Welche Mails und PDFs dein Mitglied wann bekommt, steht in [E-Mails & PDFs](07-emails-and-pdfs.md).
