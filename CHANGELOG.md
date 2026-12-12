@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Abhängigkeiten: Sammel-Update 2026-12-12
+
+- **Go 1.26.12** (`go.mod`): behebt fünf erreichbare Lücken der Standardbibliothek in `net/http` und `mime/multipart` (u. a. GO-2026-7037, GO-2026-7039, GO-2026-7049), die govulncheck mit 1.26.11 meldet. Betroffen sind u. a. Mollie-Webhook, Konfigurations-Import und Turnstile-Prüfung.
+- golang-jwt/jwt 5.4.0 (strengere Token-Prüfung; uns betrifft sie nicht, die Auth-Middleware nutzt `RegisteredClaims`, nicht `MapClaims`), Radix-Gruppe (21 Pakete), @playwright/test 1.65.2, @hookform/resolvers 7.0.12, @types/react 19.3.3, @types/react-dom 19.3.0, actions/setup-node 7.2.0.
+- Fasst die Dependabot-PRs #229–#235 zusammen.
+
 ## 2026-12-10
 
 Deployed: Test und Prod, `sha-bce75c1` (v1.54.0; #217, #228, #237, #238). Migrationen 000101–000102 angewendet; Test-Hinweise im User-Guide entfernt. Danach Test und Prod `sha-db31eea` (v1.54.1; #239), ohne Migration.
