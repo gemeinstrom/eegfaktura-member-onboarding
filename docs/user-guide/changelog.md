@@ -6,6 +6,12 @@
 
 ## Dezember 2026
 
+_12. Dezember 2026_
+
+**Schnelleinstieg für neue EEG-Admins**
+
+Neues Kapitel [Schnelleinstieg](01-quickstart.md): in acht Schritten vom ersten Login bis zum ersten aktiven Mitglied, mit Verweisen auf die Detailkapitel. Am Ende eine Übersicht, welche weiteren Einstellungen wann wichtig werden.
+
 _10. Dezember 2026_
 
 **Einstellungen übersichtlicher gegliedert**

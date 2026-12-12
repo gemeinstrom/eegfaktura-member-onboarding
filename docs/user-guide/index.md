@@ -4,6 +4,8 @@
 
 Das eegFaktura Mitglieder-Onboarding ist ein **Datenerfassungs-, Prüfungs- und Kommunikationstool für Beitrittskandidaten einer Energiegemeinschaft**. Neue Interessenten füllen ein öffentlich zugängliches Webformular aus, das über einen individuellen Link der jeweiligen EEG erreichbar ist. Der EEG-Betreiber prüft den Antrag, klärt offene Punkte direkt im Tool und gibt die Daten anschließend an ein externes Zielsystem weiter — typischerweise an eegFaktura, optional an weitere Systeme über das Plugin-System (siehe „Datenweiterleitung" weiter unten).
 
+> **Neu hier?** Der [Schnelleinstieg](01-quickstart.md) führt in acht Schritten vom ersten Login bis zum ersten aktiven Mitglied.
+
 ## Was das Tool NICHT ist
 
 Damit das Zusammenspiel mit anderen Systemen sauber funktioniert, hier die bewusste Abgrenzung:
