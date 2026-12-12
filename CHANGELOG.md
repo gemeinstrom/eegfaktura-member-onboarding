@@ -10,6 +10,19 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-130: Editionen Standard/Pro — Backend (PR1)
+
+Wird zusammen mit dem Frontend-PR ausgerollt (die Prüfung ohne Oberfläche würde Auto-Save-Fehler erzeugen). Migration 000103.
+
+- **Pro-Liste im Backend** (`internal/application/edition.go`): jede Pro-Einstellung mit Standardwert, „aktiv?"-Prüfung und lesbarem Namen; feste Standard-Feldliste (13 Felder, E15), alle übrigen Formularfelder sind Pro. `GET /settings/fields` liefert `proFields`.
+- **Wechsel-Dienst** `POST /api/admin/settings/edition` (EEG-Admin für die eigene EEG, Superuser für jede) und **Downgrade-Vorschau** `GET /api/admin/settings/edition/downgrade-preview` (aktive Pro-Funktionen, sichtbare Pro-Felder, API-Schlüssel, Weiterleitungen, unbestätigte Anträge, wartende Aktivierungen bei Kriterium B, laufende Anträge mit zurückgesetzter Einstellung). Der Wechsel auf Standard setzt in einer Transaktion alles Pro zurück (Einstellungen, Felder, Farben, API-Schlüssel widerrufen, Weiterleitungen weich gelöscht, wartende Läufe fehlgeschlagen); Audit in derselben Transaktion, Akteur aus dem Login.
+- **Owner-Endpunkt `POST /api/admin/billing/eegs/{rc}/edition` entfallen** — der Owner wechselt über die Einstellungsseite.
+- **Pro-Prüfung auf allen Schreibwegen** (403 `pro_feature_required`): Einstellungen, Formularfelder, Erinnerungstext, API-Schlüssel erzeugen, Datenweiterleitung (Konfiguration, Lauf, Wiederholung), manueller Upload; Erinnerungen senden lehnt je Antrag ab; der Konfigurations-Import verwirft Pro-Werte bei Standard-EEGs (Vorschau: `proDiscarded`). Ausschalten und unveränderte Werte gehen immer.
+- **Eine EEG-Sperre** (die des Konfigurations-Imports) für Wechsel, Import und alle Pro-Schreibwege; die Edition wird innerhalb der Transaktion gelesen.
+- **Einstellungen speichern ist eine Transaktion** (vorher bis zu 13 Einzel-Updates; ein Fehler mittendrin hinterließ einen halben Stand). Alle Prüfungen laufen vor dem ersten Schreibzugriff. Die Buchungsprüfung (PROJ-118) greift nur noch beim Einschalten der Registrierung; eine schon aktive EEG ohne gültige Buchung bekommt beim Speichern kein 409 mehr.
+- **Migration 000103** (Kriterien **Entwurf** bis zur Feedback-Runde der EEGs): hebt jede Standard-EEG mit aktiver Pro-Funktion auf Pro (Audit `edition_switched`, Akteur `system`), leert Rest-Themes von Standard-EEGs und setzt dort den Farbmodus auf die Vorlage. Down: No-Op. Gleichlauf-Test Migration ↔ Go-Liste in `internal/integration/edition_test.go`.
+- Test-Daten: `RC123456` und `RC-DEMO` im Dev-Seed auf Pro (E2E-Specs setzen Pro-Funktionen).
+
 ## 2026-12-12
 
 Deployed: Test und Prod, `sha-72d2a95` (v1.54.2; #240), ohne Migration (Schema 102).
