@@ -727,6 +727,20 @@
 <p>Übersicht der Änderungen nach Monat, die für <strong>EEG-Admins</strong> und <strong>Mitglieder</strong> spürbar sind. Technische Details, Bug-Fixes ohne UI-Auswirkung und Infrastruktur-Themen sind hier bewusst weggelassen — die finden sich in der Commit-Historie.</p>
 <hr />
 <h2 id="dezember-2026">Dezember 2026<a class="headerlink" href="#dezember-2026" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p><strong>Editionen Standard und Pro</strong></p>
+<p>Der Umschalter „Einfache Ansicht / Alle Optionen“ ist durch die <strong>Edition</strong> ersetzt. Oben auf der Einstellungsseite steht, ob deine EEG <strong>Standard</strong> oder <strong>Pro</strong> nutzt, und du kannst selbst wechseln:</p>
+<ul>
+<li><strong>Standard</strong> ist der einfache Ablauf: Formular, Prüfung, Import nach eegFaktura. <strong>Pro</strong> umfasst alles, was darüber hinausgeht, etwa eigenes Erscheinungsbild, Genossenschaftsanteile, die Tabs „Antrag &amp; Dokumente“ und „Aktivierung“, Datenweiterleitung und externe API.</li>
+<li>Alle Tabs sind in jeder Edition sichtbar. In Standard sind die Pro-Funktionen ausgegraut und mit <strong>Pro</strong> gekennzeichnet. Der gelbe Hinweis „erweiterte Einstellungen“ entfällt.</li>
+<li><strong>Auf Pro wechseln</strong> zeigt die Preise je aktiviertem Mitglied. <strong>Auf Standard wechseln</strong> ist endgültig: Der Dialog listet auf, was zurückgesetzt oder gelöscht wird, und verlangt eine Bestätigung.</li>
+<li>Im Antrag steht, mit welcher Edition das Mitglied abgerechnet wird. <strong>Nach eegFaktura hochladen</strong> und <strong>Erinnerung Datenfreigabe</strong> sind Pro-Funktionen.</li>
+<li>Ein Konfigurations-Import in eine EEG mit Standard übernimmt keine Pro-Einstellungen; die Vorschau zeigt sie unter „Pro – wird nicht übernommen“.</li>
+</ul>
+<p>Siehe <a href="../06-admin-settings/#editionen-standard-und-pro">Editionen Standard und Pro</a>.</p>
 <p><em>12. Dezember 2026</em></p>
 <p><strong>Schnelleinstieg für neue EEG-Admins</strong></p>
 <p>Neues Kapitel <a href="../01-quickstart/">Schnelleinstieg</a>: in acht Schritten vom ersten Login bis zum ersten aktiven Mitglied, mit Verweisen auf die Detailkapitel. Am Ende eine Übersicht, welche weiteren Einstellungen wann wichtig werden.</p>
@@ -1061,7 +1075,7 @@
 <p>Der Umschalter speichert pro EEG. Hinterlegte Werte versteckter Sektionen bleiben in der Datenbank — sie wirken weiter im Mitgliederformular, sind nur nicht editierbar. Wenn in der Einfachen Ansicht eine erweiterte Option aktiv ist (z. B. SEPA-B2B), erscheint oberhalb der Tabs ein <strong>gelber Hinweis-Banner</strong> mit Button „Alle Optionen anzeigen" — damit keine versteckte Einstellung unbemerkt wirkt.</p>
 <p>In der Einfachen Ansicht zeigt der Formular-Felder-Editor nur die drei im Catalog optional voreingestellten Felder (Telefon, Geburtsdatum, Teilnahmefaktor). Mit Alle Optionen die volle Liste (~27 Felder).</p>
 <p><strong>Default-Änderung:</strong> Bankname-Feld ist seit dieser Version <code>Ausgeblendet</code> per Default (statt <code>Optional</code>) — IBAN reicht für die meisten EEGs. Bestehende EEGs mit eigenem Eintrag bleiben unverändert. Wer den Bankname zeigen will, stellt das Feld auf <code>Optional</code> oder <code>Verpflichtend</code> (in <strong>Alle Optionen</strong> zu finden).</p>
-<p>→ <a href="../06-admin-settings/#einfache-ansicht-oder-alle-optionen">Admin-Einstellungen — Einfache Ansicht oder Alle Optionen</a></p>
+<p>→ <a href="../06-admin-settings/#editionen-standard-und-pro">Admin-Einstellungen — Editionen Standard und Pro</a> (der Umschalter wurde im Dezember 2026 durch die Editionen ersetzt)</p>
 <p><em>30. Mai 2026</em></p>
 <p><strong>Vereinfachung: „Admin-Vorgabe"-Feldstatus bekommt kein Wert-Eingabefeld mehr</strong></p>
 <p>Bisher zeigte der Feld-Konfigurations-Editor bei Auswahl von <strong>„Admin-Vorgabe"</strong> eine zusätzliche Eingabezeile, in die der Admin einen EEG-weiten Standardwert eintragen konnte; der Wert wurde dann beim Submit automatisch auf jeden neuen Antrag gesetzt. Das Feature wurde in der Praxis nicht genutzt und verwirrte mehr, als es half. Ab sofort ist der Status klar und reduziert:</p>
