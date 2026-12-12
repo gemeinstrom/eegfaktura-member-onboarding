@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## 2026-12-12
+
+Deployed: Test und Prod, `sha-72d2a95` (v1.54.2; #240), ohne Migration (Schema 102).
+
 ### Abhängigkeiten: Sammel-Update 2026-12-12
 
 - **Go 1.26.12** (`go.mod`): behebt fünf erreichbare Lücken der Standardbibliothek in `net/http` und `mime/multipart` (u. a. GO-2026-7037, GO-2026-7039, GO-2026-7049), die govulncheck mit 1.26.11 meldet. Betroffen sind u. a. Mollie-Webhook, Konfigurations-Import und Turnstile-Prüfung.
