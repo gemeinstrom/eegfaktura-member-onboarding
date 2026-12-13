@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: ein Mail-Sendeweg (Gesamt-Review 2026-12-13)
+
+- `mail.Sender` hat nur noch `Send(…, attachments ...Attachment)`; `SendWithAttachment`/`SendWithAttachments` und die sechs Verzweigungen „mit/ohne Anhang“ entfallen. Die Willkommens-Mail des Kunden-Onboardings läuft über den gemeinsamen Render-/Sende-Helfer (zählt jetzt auch einen Render-Fehler als `failed`; Render-Fehlertext `render customer_onboarding_welcome template`, Warn-Log `mail: customer_onboarding_welcome send failed` — die Aufrufer loggen weiter mit eigenem Text). Mails, Empfänger, Header und Anhänge unverändert; Fehlertext beim SMTP-Versand einheitlich `failed to send mail`.
+
 ### Aufräumen: toter Code (Gesamt-Review 2026-12-13)
 
 - Ungenutzte Funktionen ohne Aufrufer entfernt: `AssignMemberNumberTx`, `SetMandateDate`, `GetNumbersByApplicationIDs`, `BillingInvoiceRepository.MarkSent`/`SetVendorIDs`, `PricingService.CalculateLastQuarter`, `customeronboarding.Repository.CreateSubmission`, `WithHTTPClient` (FreeFinance-TokenSource, FreeFinance- und Mollie-Client), `BRAND_MODE_PRESET`; toter Prop `reloadKey` der Export-Jobliste. Veraltete Kommentare korrigiert. Kein Verhalten geändert.
