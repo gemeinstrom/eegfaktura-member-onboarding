@@ -7,6 +7,15 @@
 ## Dezember 2026
 
 !!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Zustimmung zu neuen AGB und AVV**
+
+Gibt es neue Fassungen von AGB und AVV, erscheint nach dem Anmelden ein Dialog. Du siehst die Preise beider Editionen, bestätigst die Edition deiner EEG und stimmst zu; der Beleg kommt per E-Mail und ist auf der Vertragskarte herunterladbar. Bei der Buchung und beim Wechsel auf Pro bestätigst du zusätzlich, dass du deine EEG vertreten darfst. Das Preisblatt hat eine eigene Seite.
+
+Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
+
+!!! warning "Derzeit nur in der Test-Umgebung"
     Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Impressum und überarbeitete Datenschutzerklärung**

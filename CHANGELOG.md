@@ -10,6 +10,23 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-144: Zustimmung zu AGB/AVV 1.1
+
+Backend und Oberfläche in einem PR (der Buchungs-Request ändert sich).
+
+- **Dialog nach dem Login**, wenn eine EEG aus dem eigenen Login den aktuellen Fassungen nicht zugestimmt hat: Kurzfassung der Änderungen, Links auf AGB/AVV/Preisblatt, je EEG Preise beider Editionen, Bestätigung der Edition und „Zustimmen“; Bestätigungen AGB, AVV, Vertretungsbefugnis. „Später“ schließt ihn für die Browser-Sitzung, ein Streifen bleibt. EEGs ohne Buchung werden zur Buchung geführt.
+- **Buchungsformular** mit versionierten Links, Preisen, Edition und Vertretungsbefugnis; Vertragskarte zeigt Fassung, Datum und Person der letzten Zustimmung und „Beleg (PDF)“.
+- **Wechsel auf Pro** im Einstellungs-Dialog mit Checkbox Vertretungsbefugnis, wenn die EEG im eigenen Login ist.
+- **Preisblatt** unter `/preisblatt` und `/preisblatt/v1.0`; der Hinweis „archivierte Fassung“ erscheint nur noch bei älteren Fassungen (gemeinsame Seite für AGB, AVV, Preisblatt).
+- **BackOffice** (Plattform-Buchungen): Bereich „Zustimmung zu AGB/AVV“ mit allen EEGs, Filter auf fehlende Zustimmungen, „Beleg senden“.
+
+- **Neue Tabelle `terms_acceptance`** (Migration 000104): eine Zeile je EEG und AGB/AVV-Fassung mit Prüfsummen, Edition, Preisen, zustimmender Person und Vertretungsbestätigung. Bestehende 1.0-Zustimmungen werden aus den Buchungen übernommen.
+- **Zustimmungs-Endpunkte** unter `/api/admin/customer-onboarding/terms`: Stand der eigenen EEGs, Zustimmen, Beleg herunterladen; für den Betreiber die Übersicht aller EEGs und der erneute Belegversand. Der Beleg (PDF) nennt Person (mit Benutzerkennung), Fassungen mit SHA-256-Prüfsumme, Edition und Preise. Bei der Zustimmung geht er per Mail an die Kontaktadresse der EEG, den zustimmenden Admin und den Betreiber; bei der Buchung mit der Willkommens-Mail an die Kontaktadresse der EEG.
+- **Buchung**: sendet die angezeigten Fassungen, die Edition und die Vertretungsbestätigung mit; abweichende Fassung oder Edition → 409. Schreibt die Zustimmung in derselben Transaktion. Zustimmen und Buchen nur mit der EEG im eigenen Login (Superuser ohne die EEG im Login: 403).
+- **Wechsel auf Pro** durch einen EEG-Admin verlangt die Vertretungsbestätigung. Für eine EEG außerhalb des eigenen Logins darf nur der Owner (Allowlist) auf Pro wechseln, die Superuser-Rolle allein bekommt 403.
+- **Neue Fassungen** AGB 1.1, AVV 1.1 und Preisblatt 1.0 unter `src/content/legal/` (noch mit offenen Stellen; erst nach Freigabe veröffentlichen). Ein Test prüft die Prüfsummen und damit, dass veröffentlichte Fassungen unverändert bleiben.
+- Voraussetzung: ein heute gültiger Preisplan ohne Umsatzsteuer für Standard und Pro, sonst lehnen Zustimmung und Buchung mit `no_valid_price` ab.
+
 ### PROJ-145: Preisplan-Historie
 
 - Tab „Pricing-Plan“ der Plattform-Abrechnung zeigt unter den Karten die Tabelle „Alle Versionen“ (beide Editionen, Preis netto, USt, Gültig ab/bis, angelegt am, Status aktuell/abgelaufen/geplant), auch Erstausstattungs- und künftige Versionen.

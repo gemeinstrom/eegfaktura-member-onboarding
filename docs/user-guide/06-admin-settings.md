@@ -37,7 +37,7 @@ Abgerechnet wird je aktiviertem Mitglied, die Preise stehen im Tab [Rechnungen](
 
 ### Auf Pro wechseln
 
-Klicke **Auf Pro wechseln**. Der Dialog nennt die Preise je aktiviertem Mitglied für Standard und Pro; ist kein Preis hinterlegt, steht dort „laut Vertrag“. Nach dem Bestätigen sind alle Pro-Funktionen sofort bedienbar. Mitglieder, die ab jetzt aktiviert werden, werden als Pro abgerechnet; bereits aktivierte behalten ihre Edition.
+Klicke **Auf Pro wechseln**. Der Dialog nennt die Preise je aktiviertem Mitglied für Standard und Pro; ist kein Preis hinterlegt, steht dort „laut Vertrag“. Weil sich damit der Preis ändert, bestätigst du zusätzlich, dass du deine EEG vertreten darfst. Nach dem Bestätigen sind alle Pro-Funktionen sofort bedienbar. Mitglieder, die ab jetzt aktiviert werden, werden als Pro abgerechnet; bereits aktivierte behalten ihre Edition.
 
 ### Auf Standard wechseln
 
@@ -113,8 +113,29 @@ Ganz oben auf der Einstellungs-Seite steht die Karte **„Vertrag & Onboarding-S
 
 ![Karte „Vertrag & Onboarding-Status“ vor der Buchung](images/admin-settings-contract.png)
 
-- **Plattform buchen:** Mit der Bestätigung von **AGB** und **AVV** (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG **sofort frei** — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem AVV-Beleg.
+- **Plattform buchen:** Mit der Bestätigung von **AGB** und **AVV** (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG **sofort frei** — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem Beleg.
 - **Status-Anzeige:** Die Karte zeigt den aktuellen Vertragsstatus (z. B. *noch nicht gebucht*, *aktiv* oder *ausgesetzt*).
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Was du bei der Buchung bestätigst:** Das Formular verlinkt AGB, AVV und das Preisblatt in der geltenden Fassung und zeigt die Preise beider Editionen. Du bestätigst die Edition, die deine EEG nutzt (wechseln kannst du vorher oben auf der Seite), akzeptierst AGB und AVV und bestätigst, dass du deine EEG vertreten darfst. Buchen kannst du nur für EEGs, die zu deinem Login gehören.
+
+**Nach der Buchung** zeigt die Karte, welcher Fassung deine EEG wann und durch wen zugestimmt hat. **Beleg (PDF)** lädt die Bestätigung herunter.
+
+### Neue AGB und AVV bestätigen
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Gibt es eine neue Fassung von AGB und AVV, erscheint nach dem Anmelden ein Dialog. Er fasst die wichtigsten Änderungen zusammen, verlinkt AGB, AVV und Preisblatt und listet jede deiner EEGs, die noch nicht zugestimmt hat:
+
+- **Gebuchte EEG:** Du siehst die Preise beider Editionen und bestätigst die Edition deiner EEG. Mit den drei Bestätigungen unten (AGB, AVV, Vertretungsbefugnis) stimmst du mit **Zustimmen** zu. Hast du mehrere EEGs, stimmst du für jede einzeln zu.
+- **EEG ohne Buchung:** Der Dialog führt dich zur Buchung; dort stimmst du der neuen Fassung gleich mit zu.
+
+**Später** schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit **Jetzt ansehen** öffnest du den Dialog wieder. Bis die alte Fassung endet, läuft alles wie bisher.
+
+Nach der Zustimmung bekommst du einen Beleg per E-Mail (an die Kontaktadresse der EEG und an dich). Er nennt die Fassungen samt Prüfsumme, die Edition und die Preise. Du kannst ihn jederzeit über **Beleg (PDF)** auf der Karte herunterladen.
 
 > Hintergrund: Der AVV regelt die Verarbeitung der Mitglieder-Daten in deinem Auftrag. Erst wenn er vorliegt, dürfen über das öffentliche Formular personenbezogene Daten erfasst werden — deshalb hängt die Registrierung an der Buchung (siehe [Mitgliederregistrierung aktiv](#mitgliederregistrierung-aktiv)).
 
