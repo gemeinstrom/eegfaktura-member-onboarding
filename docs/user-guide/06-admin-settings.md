@@ -397,6 +397,11 @@ Die Auswahl ist binär — ein „optional anhakbar" gibt es nicht mehr.
 
 Direkt über der Liste der Dokumente steht der Schalter **Standard-Datenschutzerklärung im Registrierungsformular anzeigen** (Standard: an). Schalte ihn aus, wenn deine EEG eine eigene Datenschutzerklärung als Dokument in der Liste darunter hinterlegt hat. Der Schalter wird wie die anderen Einstellungen automatisch gespeichert.
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Dieser Text der Standard-Datenschutzerklärung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die Standard-Datenschutzerklärung sagt den Mitgliedern, dass Anträge gespeichert bleiben, bis deine EEG sie löscht. Lösche abgelehnte Anträge deshalb, sobald du sie nicht mehr brauchst.
+
 #### Dokument hinzufügen
 
 ![Dokument hinzufügen — Dialog](images/admin-settings-legal-add.png)

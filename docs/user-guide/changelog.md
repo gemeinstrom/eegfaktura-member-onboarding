@@ -7,6 +7,13 @@
 ## Dezember 2026
 
 !!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**Impressum und überarbeitete Datenschutzerklärung**
+
+Die Plattform hat ein Impressum, verlinkt unten auf der Startseite und auf den Anmeldeseiten. Die Standard-Datenschutzerklärung nennt den Betreiber und seine Dienstleister jetzt namentlich und sagt, dass Anträge gespeichert bleiben, bis deine EEG sie löscht.
+
+!!! warning "Derzeit nur in der Test-Umgebung"
     Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Editionen Standard und Pro**

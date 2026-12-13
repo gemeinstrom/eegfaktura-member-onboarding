@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Rechtstexte: Impressum, Datenschutzerklärung, Kontaktadresse
+
+- **Impressum** neu unter `/impressum` (§ 5 ECG, § 63 GewO, § 25 MedienG), verlinkt im Footer der Startseite, der Datenschutzerklärung (gemeinsame Komponente `PublicFooter`) und der Anmeldeseiten der EEGs. Die Anmeldeseiten verlinken nur das Impressum, in neuem Tab (sonst ginge ein halb ausgefülltes Formular verloren), weil die EEG ihre Datenschutzerklärung selbst wählt.
+- **Datenschutzerklärung** (Stand Dezember 2026): Betreiber ist Matthias Martetschläger, GemeinStrom Digital, als Auftragsverarbeiter; Dienstleister namentlich (VfEEG, Wasabi für die Datensicherungen, Scaleway, World4You); Cloudflare Turnstile auch als eigener Verantwortlicher; Server in Österreich statt „europäisches Rechenzentrum“. Die Zusage „Löschung abgelehnter Anträge spätestens nach 12 Monaten“ ist entfernt, weil es keine automatische Löschung gibt — die EEG entscheidet über die Speicherdauer.
+- **Kontaktadresse** des Betreibers einheitlich `office@gemeinstrom.at` (Statuskarte der EEG-Anmeldung, Default von `CUSTOMER_ONBOARDING_OWNER_EMAIL`). Willkommens- und Ablehnungs-Mail nehmen die Adresse jetzt aus `CUSTOMER_ONBOARDING_OWNER_EMAIL` statt fest im Template. AGB/AVV 1.0 bleiben unverändert.
+- **AVV-Bestätigungs-PDF**: Feld „Name der Gemeinschaft“ statt „Vereinsname“; der Akzept-Text verweist auf die genannten Fassungen statt auf die „jeweils gültige Fassung“.
+
 ### PROJ-130: Editionen Standard/Pro — Frontend (PR2)
 
 Wird zusammen mit dem Backend-PR ausgerollt.
