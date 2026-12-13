@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: Billing-Scheduler und Server-Start aufgeteilt (Gesamt-Review 2026-12-13)
+
+- `internal/billing/scheduler.go` (1260 Zeilen): Mollie-Status-Sync, Chargeback, Überfällig-Prüfung und Webhook-Verarbeitung nach `scheduler_status.go`. `cmd/server/main.go` (1030): Cron-Einstiege (Daten-Export-Cleanup, Billing quartalsweise/täglich) nach `cron.go`, Billing-Verdrahtung und Mail-Adapter nach `billing_wire.go`. Reiner Move im selben Paket (geprüft); nur gofmt-Kommentar-Leerzeile, Abschnittsüberschriften angepasst und der Doc-Kommentar von `applyMollieStatus` über die Funktion statt über `paymentChargedBack` gesetzt. Blank-Imports (`lib/pq`, Excel-Plugin, Swagger-Docs) bleiben nur in `main.go`.
+
 ### Aufräumen: große Service-Dateien aufgeteilt (Gesamt-Review 2026-12-13)
 
 - `internal/application/admin_service.go` (2548 Zeilen) aufgeteilt in `admin_service.go` (Liste, Detail, Status, Resends, Sammelaktion, Löschen), `admin_update.go`, `admin_recovery.go`, `admin_notifications.go`, `admin_documents.go`; `application_service.go` (2095) in `application_service.go`, `application_rules.go` (Validierung/Normalisierung), `application_mandate.go`. Reiner Move im selben Paket: alle Deklarationen unverändert (geprüft), nur gofmt-Ausrichtung in `buildApprovalPDFData` und einer Regel-Funktion.
