@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: große Service-Dateien aufgeteilt (Gesamt-Review 2026-12-13)
+
+- `internal/application/admin_service.go` (2548 Zeilen) aufgeteilt in `admin_service.go` (Liste, Detail, Status, Resends, Sammelaktion, Löschen), `admin_update.go`, `admin_recovery.go`, `admin_notifications.go`, `admin_documents.go`; `application_service.go` (2095) in `application_service.go`, `application_rules.go` (Validierung/Normalisierung), `application_mandate.go`. Reiner Move im selben Paket: alle Deklarationen unverändert (geprüft), nur gofmt-Ausrichtung in `buildApprovalPDFData` und einer Regel-Funktion.
+
 ### Aufräumen: ein Mail-Sendeweg (Gesamt-Review 2026-12-13)
 
 - `mail.Sender` hat nur noch `Send(…, attachments ...Attachment)`; `SendWithAttachment`/`SendWithAttachments` und die sechs Verzweigungen „mit/ohne Anhang“ entfallen. Die Willkommens-Mail des Kunden-Onboardings läuft über den gemeinsamen Render-/Sende-Helfer (zählt jetzt auch einen Render-Fehler als `failed`; Render-Fehlertext `render customer_onboarding_welcome template`, Warn-Log `mail: customer_onboarding_welcome send failed` — die Aufrufer loggen weiter mit eigenem Text). Mails, Empfänger, Header und Anhänge unverändert; Fehlertext beim SMTP-Versand einheitlich `failed to send mail`.
