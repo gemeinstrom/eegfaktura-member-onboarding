@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Pricing-Plan mit 0 % Umsatzsteuer
+
+- Neue Pricing-Versionen können mit **0 % USt** angelegt werden (Kleinunternehmer ab 2027). Vorher war „Anlegen“ bei 0 gesperrt und das Backend machte aus 0 still 20 %. Fehlt die USt im Request, gilt weiter 20 %; Werte außerhalb 0–100 → 400.
+
 ### Rechtstexte: Impressum, Datenschutzerklärung, Kontaktadresse
 
 - **Impressum** neu unter `/impressum` (§ 5 ECG, § 63 GewO, § 25 MedienG), verlinkt im Footer der Startseite, der Datenschutzerklärung (gemeinsame Komponente `PublicFooter`) und der Anmeldeseiten der EEGs. Die Anmeldeseiten verlinken nur das Impressum, in neuem Tab (sonst ginge ein halb ausgefülltes Formular verloren), weil die EEG ihre Datenschutzerklärung selbst wählt.
