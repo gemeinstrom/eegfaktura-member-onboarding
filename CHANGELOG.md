@@ -10,6 +10,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: große Frontend-Komponenten aufgeteilt (Gesamt-Review 2026-12-13)
+
+- `src/components/metering-point-fields.tsx` (1022 Zeilen) als Ordner `metering-point-fields/` (Zeile, Erzeugung, Verbrauch, abweichende Adresse, Batterie, Masken-Helfer); Import-Pfad unverändert. Die zwei bestehenden ESLint-Suppressions sind auf die neuen Dateien umgezogen.
+- `src/components/admin-application-detail.tsx` (1287 → 909 Zeilen): die sechs reinen Anzeige-Karten (Mitgliedsdaten, Zusatzangaben, Bankverbindung, Einwilligungen, Genossenschaftsanteile, Antragsdaten) samt `Field`/`BoolField` nach `admin-application-detail/`. JSX unverändert (geprüft), Karten bekommen nur `application`. Statusaktionen und State bleiben in der Hauptkomponente.
+
 ### Aufräumen: Antrags-Repository und Mail-Service aufgeteilt (Gesamt-Review 2026-12-13)
 
 - `internal/application/application_repo.go` (1863 Zeilen): Import-/Reset-/Aktivierungs-Transaktionen und Abrechnungszählung nach `application_repo_lifecycle.go`, E-Mail-Bestätigung nach `application_repo_email_confirmation.go`. `internal/mail/service.go` (1750): Mitglieds- und Statusmails nach `member_mails.go`, Mandat-/Aktivierungs-/Vorstandsmails nach `post_import_mails.go`, Format- und Render-Helfer nach `render.go`. Reiner Move, alle Deklarationen unverändert (geprüft; nur Leerzeilen zwischen den NoOp-Methoden); vier Kommentar-Verweise auf den neuen Ort angepasst.
