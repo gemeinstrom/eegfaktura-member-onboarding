@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: Antrags-Repository und Mail-Service aufgeteilt (Gesamt-Review 2026-12-13)
+
+- `internal/application/application_repo.go` (1863 Zeilen): Import-/Reset-/Aktivierungs-Transaktionen und Abrechnungszählung nach `application_repo_lifecycle.go`, E-Mail-Bestätigung nach `application_repo_email_confirmation.go`. `internal/mail/service.go` (1750): Mitglieds- und Statusmails nach `member_mails.go`, Mandat-/Aktivierungs-/Vorstandsmails nach `post_import_mails.go`, Format- und Render-Helfer nach `render.go`. Reiner Move, alle Deklarationen unverändert (geprüft; nur Leerzeilen zwischen den NoOp-Methoden); vier Kommentar-Verweise auf den neuen Ort angepasst.
+
 ### Aufräumen: Billing-Scheduler und Server-Start aufgeteilt (Gesamt-Review 2026-12-13)
 
 - `internal/billing/scheduler.go` (1260 Zeilen): Mollie-Status-Sync, Chargeback, Überfällig-Prüfung und Webhook-Verarbeitung nach `scheduler_status.go`. `cmd/server/main.go` (1030): Cron-Einstiege (Daten-Export-Cleanup, Billing quartalsweise/täglich) nach `cron.go`, Billing-Verdrahtung und Mail-Adapter nach `billing_wire.go`. Reiner Move im selben Paket (geprüft); nur gofmt-Kommentar-Leerzeile, Abschnittsüberschriften angepasst und der Doc-Kommentar von `applyMollieStatus` über die Funktion statt über `paymentChargedBack` gesetzt. Blank-Imports (`lib/pq`, Excel-Plugin, Swagger-Docs) bleiben nur in `main.go`.
