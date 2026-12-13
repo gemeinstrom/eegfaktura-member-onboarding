@@ -900,12 +900,15 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 - **Lesen**: die Liste ist read-only. Status-Änderungen, Gutschriften und PDF-Versand laufen über den Plattform-Betreiber.
 - **PDF-Download** kommt in einer späteren Iteration. Heute landet die Rechnung direkt per Mail bei dir.
-- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (Trial-Phase, keine Aktivierungen, oder Vorschau-Modus), siehst du „Noch keine Rechnungen erzeugt".
+- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (nur Gratis-Aktivierungen, keine Aktivierungen, oder Vorschau-Modus), siehst du „Noch keine Rechnungen erzeugt".
 
 #### Was im Hintergrund passiert
 
-1. **Trial-Phase**: ab der ersten Mitglieder-Aktivierung in deiner EEG läuft eine 30-tägige Trial-Phase. In dieser Zeit wird zwar gezählt, aber keine echte Rechnung erstellt — der Status bleibt auf `Vorschau`.
-2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job alle aktivierten Mitglieder im abgeschlossenen Quartal und erzeugt eine Rechnung pro Edition (Standard / Pro).
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Die Punkte 1 und 2 gelten noch nicht in der Produktiv-Umgebung.
+
+1. **Gratis-Aktivierungen**: die ersten 5 Mitglieder-Aktivierungen deiner EEG sind kostenlos. Die Karte oben im Reiter zeigt „Gratis-Aktivierungen: x von 5 verbraucht“. Auf der Rechnung stehen sie als eigene Position mit 0 Euro.
+2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job die im abgeschlossenen Quartal erstmals aktivierten Mitglieder und erzeugt eine Rechnung mit je einer Position pro Edition (Standard / Pro). Jedes Mitglied wird nur einmal verrechnet, im Quartal seiner ersten Aktivierung — setzt du eine Aktivierung zurück und aktivierst später erneut, kommt es nicht noch einmal auf die Rechnung. Liegt der Betrag eines Quartals unter der Bagatellgrenze, wird er ins nächste Quartal übertragen; im 4. Quartal wird der aufgelaufene Betrag verrechnet, auch wenn er darunter liegt.
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist (Test-/Pilotphase), bleiben alle Rechnungen auf `Vorschau` — du kannst sie also vorher prüfen.
 4. **SEPA-Lastschrift via Mollie**: sobald die Plattform-Abrechnung live geschaltet wird, bekommst du eine Mail mit dem vorbereiteten **SEPA-Lastschriftmandat** im Anhang (PDF, Mandatsreferenz im Format *MO-RC-Nummer-Datum*). Trage Kontoinhaber, IBAN, Ort und Datum ein, lass es von einer zeichnungsberechtigten Person unterschreiben und schick es an die in der Mail genannte Adresse des Plattform-Betreibers zurück. Auf dem Mandat steht als Zahlungsempfänger der Zahlungsdienstleister Mollie, der im Auftrag des Plattform-Betreibers einzieht. Sobald der Plattform-Betreiber das Mandat erfasst hat, werden die Quartals-Rechnungen über den Zahlungsdienstleister Mollie automatisch eingezogen. Eine Test-Lastschrift gibt es nicht.
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.

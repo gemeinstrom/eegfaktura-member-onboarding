@@ -10,6 +10,16 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-143: 5 Gratis-Aktivierungen, jeder Antrag einmal verrechnet, Q4 immer verrechnet
+
+- **Abrechnungsdatum je Antrag** (Migration 000105): `application.first_activated_at` + `first_activation_edition`, gesetzt bei der ersten Aktivierung (alle drei Pfade), von keinem Reset gelöscht — ein zurückgesetzter und erneut aktivierter Antrag wird nicht noch einmal verrechnet. Gelöscht nur beim Umhängen in eine andere EEG und beim technischen Rückbau einer Batch-Aktivierung, wenn das Datum aus genau dieser stammt. Backfill aus `status_log` (früheste echte Aktivierung nach dem letzten Umhängen, ohne Phantom-Aktivierungen; Fallback `activated_at`).
+- **Quartalszählung** nach dem Abrechnungsdatum: die ersten 5 Anträge je EEG sind gratis (`billing_period.count_free`, neuer Vermerk `free_activations`); verrechnet wird erst ab 1.1.2027 (`BILLING_BILLABLE_FROM`, ersetzt `BILLING_DEPLOYED_AT`) und ab der ersten Zustimmung der EEG zu AGB 1.1.
+- **30-Tage-Testphase entfernt**: kein `trial_started_at` mehr, keine virtuelle Kulanz, kein Badge „Testphase Tag x/30“, Mail-Texte „Die ersten 5 Mitglieder-Aktivierungen sind kostenfrei“. Alte Perioden und Audit-Einträge bleiben als Historie.
+- **Q4 immer verrechnet**: unter der Bagatellgrenze wird das 4. Quartal ab 0,01 € abgerechnet (statt Verfall); Q1–Q3 übertragen weiter.
+- **Rechnungspositionen** mit Preis und USt-Satz aus dem Pricing-Plan je Edition (vorher gemittelter Stückpreis, pauschal 20 %), eigene 0-€-Position „Gratis-Aktivierungen“. 0-%-Positionen bekommen die FreeFinance-Steuerklasse aus `BILLING_FREEFINANCE_TAX_FREE_CLASS_ENTRY_ID` (Helm `backend.billing.freefinanceTaxFreeClassEntryId`) und die Rechnung den Hinweis „Umsatzsteuerfrei – Kleinunternehmer gem. § 6 Abs. 1 Z 27 UStG“.
+- **Abgerechnete Perioden sind fest**: „Jetzt abrechnen“ rechnet eine Periode mit Rechnung nicht neu.
+- **Oberfläche**: Reiter „Rechnungen“ zeigt „Gratis-Aktivierungen: x von 5 verbraucht“ statt der Testphase; Owner-Tab „EEGs“ mit Spalte „Gratis-Aktivierungen“, Freigabe mit „· n gratis“. API: `trialStartedAt`, `inTrial`, `trialEndsAt` entfallen; neu `freeActivationsUsed`, `freeActivationsTotal`, `countFree`.
+
 ### PROJ-144: Zustimmung zu AGB/AVV 1.1
 
 Backend und Oberfläche in einem PR (der Buchungs-Request ändert sich).

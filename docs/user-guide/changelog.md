@@ -7,6 +7,15 @@
 ## Dezember 2026
 
 !!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+**5 Gratis-Aktivierungen statt 30-Tage-Testphase**
+
+Die ersten 5 Mitglieder-Aktivierungen deiner EEG sind kostenlos; die 30-tägige Testphase entfällt. Jedes Mitglied wird nur einmal verrechnet, auch wenn du eine Aktivierung zurücksetzt und wiederholst. Im 4. Quartal wird der aufgelaufene Betrag verrechnet, auch wenn er unter der Bagatellgrenze liegt. Im Reiter **Rechnungen** siehst du, wie viele Gratis-Aktivierungen verbraucht sind.
+
+Siehe [Rechnungen](06-admin-settings.md#was-im-hintergrund-passiert).
+
+!!! warning "Derzeit nur in der Test-Umgebung"
     Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Zustimmung zu neuen AGB und AVV**
