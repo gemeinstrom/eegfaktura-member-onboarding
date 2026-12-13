@@ -10,6 +10,10 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: toter Code (Gesamt-Review 2026-12-13)
+
+- Ungenutzte Funktionen ohne Aufrufer entfernt: `AssignMemberNumberTx`, `SetMandateDate`, `GetNumbersByApplicationIDs`, `BillingInvoiceRepository.MarkSent`/`SetVendorIDs`, `PricingService.CalculateLastQuarter`, `customeronboarding.Repository.CreateSubmission`, `WithHTTPClient` (FreeFinance-TokenSource, FreeFinance- und Mollie-Client), `BRAND_MODE_PRESET`; toter Prop `reloadKey` der Export-Jobliste. Veraltete Kommentare korrigiert. Kein Verhalten geändert.
+
 ### PROJ-144 Teil B: Sperre der Statusänderungen ohne Zustimmung
 
 - Ab dem Stichtag `TERMS_LOCK_FROM` (Helm `backend.customerOnboarding.termsLockFrom`, leer = keine Sperre; Owner: 1.1.2027) antworten die statusändernden Endpunkte (Status, Sammelaktion, Import, Resets, manuell übernommen/aktiviert) für eine EEG ohne Zustimmung zu den aktuellen AGB/AVV mit 423 `terms_not_accepted` und Klartext-Grund. Superuser ausgenommen; Lesen, Bearbeiten, Löschen, Export, Einstellungen, Formular und Zustimmung bleiben.
