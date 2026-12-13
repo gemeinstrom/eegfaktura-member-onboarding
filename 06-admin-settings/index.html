@@ -664,6 +664,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Vertrag &amp; Onboarding-Status (Plattform buchen)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neue-agb-und-avv-bestatigen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neue AGB und AVV bestätigen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1562,7 +1579,7 @@
 <p>Du siehst in jeder Edition alle Tabs. In Standard sind die Pro-Funktionen ausgegraut und mit <strong>Pro</strong> gekennzeichnet; du kannst sie lesen, aber nicht ändern. In dieser Doku tragen Pro-Abschnitte <strong>„(Pro)“</strong> in der Überschrift.</p>
 <p>Abgerechnet wird je aktiviertem Mitglied, die Preise stehen im Tab <a href="#tab-rechnungen">Rechnungen</a>. Bei der Aktivierung eines Mitglieds wird die dann gültige Edition festgehalten; der Antrag zeigt sie an. Wechseln kannst du die Edition deiner EEG selbst; der Plattform-Betreiber kann das ebenfalls.</p>
 <h3 id="auf-pro-wechseln">Auf Pro wechseln<a class="headerlink" href="#auf-pro-wechseln" title="Permanent link">&para;</a></h3>
-<p>Klicke <strong>Auf Pro wechseln</strong>. Der Dialog nennt die Preise je aktiviertem Mitglied für Standard und Pro; ist kein Preis hinterlegt, steht dort „laut Vertrag“. Nach dem Bestätigen sind alle Pro-Funktionen sofort bedienbar. Mitglieder, die ab jetzt aktiviert werden, werden als Pro abgerechnet; bereits aktivierte behalten ihre Edition.</p>
+<p>Klicke <strong>Auf Pro wechseln</strong>. Der Dialog nennt die Preise je aktiviertem Mitglied für Standard und Pro; ist kein Preis hinterlegt, steht dort „laut Vertrag“. Weil sich damit der Preis ändert, bestätigst du zusätzlich, dass du deine EEG vertreten darfst. Nach dem Bestätigen sind alle Pro-Funktionen sofort bedienbar. Mitglieder, die ab jetzt aktiviert werden, werden als Pro abgerechnet; bereits aktivierte behalten ihre Edition.</p>
 <h3 id="auf-standard-wechseln">Auf Standard wechseln<a class="headerlink" href="#auf-standard-wechseln" title="Permanent link">&para;</a></h3>
 <p>Der Wechsel auf Standard ist <strong>nicht rückgängig zu machen</strong>. Klicke <strong>Auf Standard wechseln</strong>. Der Dialog listet auf, was bei deiner EEG zurückgesetzt oder gelöscht wird — nur das, was tatsächlich eingeschaltet ist:</p>
 <ul>
@@ -1643,9 +1660,27 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <p>Ganz oben auf der Einstellungs-Seite steht die Karte <strong>„Vertrag &amp; Onboarding-Status"</strong>. Sie zeigt, ob deine EEG die Plattform bereits gebucht hat, und ist die Voraussetzung dafür, die Mitgliederregistrierung scharfzuschalten.</p>
 <p><img alt="Karte „Vertrag &amp; Onboarding-Status“ vor der Buchung" src="../images/admin-settings-contract.png" /></p>
 <ul>
-<li><strong>Plattform buchen:</strong> Mit der Bestätigung von <strong>AGB</strong> und <strong>AVV</strong> (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG <strong>sofort frei</strong> — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem AVV-Beleg.</li>
+<li><strong>Plattform buchen:</strong> Mit der Bestätigung von <strong>AGB</strong> und <strong>AVV</strong> (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG <strong>sofort frei</strong> — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem Beleg.</li>
 <li><strong>Status-Anzeige:</strong> Die Karte zeigt den aktuellen Vertragsstatus (z. B. <em>noch nicht gebucht</em>, <em>aktiv</em> oder <em>ausgesetzt</em>).</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p><strong>Was du bei der Buchung bestätigst:</strong> Das Formular verlinkt AGB, AVV und das Preisblatt in der geltenden Fassung und zeigt die Preise beider Editionen. Du bestätigst die Edition, die deine EEG nutzt (wechseln kannst du vorher oben auf der Seite), akzeptierst AGB und AVV und bestätigst, dass du deine EEG vertreten darfst. Buchen kannst du nur für EEGs, die zu deinem Login gehören.</p>
+<p><strong>Nach der Buchung</strong> zeigt die Karte, welcher Fassung deine EEG wann und durch wen zugestimmt hat. <strong>Beleg (PDF)</strong> lädt die Bestätigung herunter.</p>
+<h3 id="neue-agb-und-avv-bestatigen">Neue AGB und AVV bestätigen<a class="headerlink" href="#neue-agb-und-avv-bestatigen" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p>Gibt es eine neue Fassung von AGB und AVV, erscheint nach dem Anmelden ein Dialog. Er fasst die wichtigsten Änderungen zusammen, verlinkt AGB, AVV und Preisblatt und listet jede deiner EEGs, die noch nicht zugestimmt hat:</p>
+<ul>
+<li><strong>Gebuchte EEG:</strong> Du siehst die Preise beider Editionen und bestätigst die Edition deiner EEG. Mit den drei Bestätigungen unten (AGB, AVV, Vertretungsbefugnis) stimmst du mit <strong>Zustimmen</strong> zu. Hast du mehrere EEGs, stimmst du für jede einzeln zu.</li>
+<li><strong>EEG ohne Buchung:</strong> Der Dialog führt dich zur Buchung; dort stimmst du der neuen Fassung gleich mit zu.</li>
+</ul>
+<p><strong>Später</strong> schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit <strong>Jetzt ansehen</strong> öffnest du den Dialog wieder. Bis die alte Fassung endet, läuft alles wie bisher.</p>
+<p>Nach der Zustimmung bekommst du einen Beleg per E-Mail (an die Kontaktadresse der EEG und an dich). Er nennt die Fassungen samt Prüfsumme, die Edition und die Preise. Du kannst ihn jederzeit über <strong>Beleg (PDF)</strong> auf der Karte herunterladen.</p>
 <blockquote>
 <p>Hintergrund: Der AVV regelt die Verarbeitung der Mitglieder-Daten in deinem Auftrag. Erst wenn er vorliegt, dürfen über das öffentliche Formular personenbezogene Daten erfasst werden — deshalb hängt die Registrierung an der Buchung (siehe <a href="#mitgliederregistrierung-aktiv">Mitgliederregistrierung aktiv</a>).</p>
 </blockquote>
