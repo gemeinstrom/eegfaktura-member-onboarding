@@ -10,6 +10,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-145: Preisplan-Historie
+
+- Tab „Pricing-Plan“ der Plattform-Abrechnung zeigt unter den Karten die Tabelle „Alle Versionen“ (beide Editionen, Preis netto, USt, Gültig ab/bis, angelegt am, Status aktuell/abgelaufen/geplant), auch Erstausstattungs- und künftige Versionen.
+- `GET /api/admin/billing/pricing-plans` liefert alle Versionen mit `status` statt nur der heute gültigen; die Karten nehmen die Version mit `current`. Keine Migration.
+
 ### Abrechnung: Audit-Log lesbar
 
 - Audit-Log zeigt die Payload als JSON statt base64 (der Endpunkt lieferte die JSONB-Spalte als Byte-Array). Einträge im Audit-Log und das Lauf-Ergebnis in der Freigabe nutzen den Karten-Hintergrund des dunklen Themes statt Weiß (Badge und RC waren kaum lesbar); Rechnungsstatus „Versendet“ und „Überfällig“ als dunkle Badges.
