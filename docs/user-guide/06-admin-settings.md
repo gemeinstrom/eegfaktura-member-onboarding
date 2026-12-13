@@ -133,7 +133,9 @@ Gibt es eine neue Fassung von AGB und AVV, erscheint nach dem Anmelden ein Dialo
 - **Gebuchte EEG:** Du siehst die Preise beider Editionen und bestätigst die Edition deiner EEG. Mit den drei Bestätigungen unten (AGB, AVV, Vertretungsbefugnis) stimmst du mit **Zustimmen** zu. Hast du mehrere EEGs, stimmst du für jede einzeln zu.
 - **EEG ohne Buchung:** Der Dialog führt dich zur Buchung; dort stimmst du der neuen Fassung gleich mit zu.
 
-**Später** schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit **Jetzt ansehen** öffnest du den Dialog wieder. Bis die alte Fassung endet, läuft alles wie bisher.
+**Später** schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit **Jetzt ansehen** öffnest du den Dialog wieder.
+
+Ab dem 1. Jänner 2027 sind für eine EEG ohne Zustimmung keine Statusänderungen mehr möglich: Anträge kannst du ansehen, bearbeiten, exportieren und löschen, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular nimmt weiter Anträge an. Statt der Status-Buttons steht im Antrag ein Hinweis mit **Jetzt bestätigen**; der gelbe Streifen nennt die Sperre ebenfalls. Sobald du zustimmst, geht alles sofort wieder. Die Aktivierungs-Prüfung prüft die Anträge gesperrter EEGs nicht und nennt sie in einer Meldung; die Liste „Datenfreigabe ausständig“ bekommst du trotzdem.
 
 Nach der Zustimmung bekommst du einen Beleg per E-Mail (an die Kontaktadresse der EEG und an dich). Er nennt die Fassungen samt Prüfsumme, die Edition und die Preise. Du kannst ihn jederzeit über **Beleg (PDF)** auf der Karte herunterladen.
 

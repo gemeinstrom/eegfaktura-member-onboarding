@@ -10,6 +10,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### PROJ-144 Teil B: Sperre der Statusänderungen ohne Zustimmung
+
+- Ab dem Stichtag `TERMS_LOCK_FROM` (Helm `backend.customerOnboarding.termsLockFrom`, leer = keine Sperre; Owner: 1.1.2027) antworten die statusändernden Endpunkte (Status, Sammelaktion, Import, Resets, manuell übernommen/aktiviert) für eine EEG ohne Zustimmung zu den aktuellen AGB/AVV mit 423 `terms_not_accepted` und Klartext-Grund. Superuser ausgenommen; Lesen, Bearbeiten, Löschen, Export, Einstellungen, Formular und Zustimmung bleiben.
+- Der Aktivierungs-Abgleich prüft die Anträge gesperrter EEGs nicht (nicht in `checked`) und meldet sie in `locked`; die Liste „Datenfreigabe ausständig“ (PROJ-139) kommt für sie weiter. Die Sammelaktion berücksichtigt nur EEGs aus dem eigenen Login (fremde Anträge bleiben übersprungen, ohne ihren Sperrstand zu verraten); eine 423 zeigt die Liste als Fehlermeldung. Nach der Zustimmung im Dialog erscheinen die Status-Buttons sofort wieder; der Hinweis „Letzter Import fehlgeschlagen“ bleibt auch bei gesperrter EEG sichtbar. Swagger: `@Failure 423` an den gesperrten Endpunkten.
+- Oberfläche: im Antrag statt der Status-Buttons ein Hinweis mit „Jetzt bestätigen“ (öffnet den Zustimmungsdialog); der Streifen nennt den Stichtag bzw. die Sperre. `GET …/terms/status` liefert `lockFrom`.
+
 ### PROJ-143: 5 Gratis-Aktivierungen, jeder Antrag einmal verrechnet, Q4 immer verrechnet
 
 - **Abrechnungsdatum je Antrag** (Migration 000105): `application.first_activated_at` + `first_activation_edition`, gesetzt bei der ersten Aktivierung (alle drei Pfade), von keinem Reset gelöscht — ein zurückgesetzter und erneut aktivierter Antrag wird nicht noch einmal verrechnet. Gelöscht nur beim Umhängen in eine andere EEG und beim technischen Rückbau einer Batch-Aktivierung, wenn das Datum aus genau dieser stammt. Backfill aus `status_log` (früheste echte Aktivierung nach dem letzten Umhängen, ohne Phantom-Aktivierungen; Fallback `activated_at`).

@@ -9,6 +9,13 @@
 !!! warning "Derzeit nur in der Test-Umgebung"
     Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
+**Ohne Zustimmung zu den neuen AGB ab 1. Jänner 2027 keine Statusänderungen**
+
+Hat eine EEG den AGB und AVV 1.1 bis dahin nicht zugestimmt, kannst du ihre Anträge weiter ansehen, bearbeiten und exportieren, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular läuft weiter. Im Antrag führt **Jetzt bestätigen** direkt zur Zustimmung. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
 **Plattform-Rechnung zuerst per E-Mail und Überweisung**
 
 Die ersten Rechnungen für die Plattform-Nutzung (erstmals Anfang April 2027 für das erste Quartal) bekommst du per E-Mail und zahlst sie per Überweisung. Das SEPA-Lastschriftmandat kommt später gesondert. Im Reiter **Rechnungen** heißt der Hinweis oben jetzt „Rechnung per E-Mail“ statt „Aktuell kostenlos“; die Beträge dort rechnet die Plattform aus, maßgeblich ist die Rechnung.
