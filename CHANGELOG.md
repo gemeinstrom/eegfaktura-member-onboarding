@@ -10,6 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: Frontend-Duplikate (Gesamt-Review 2026-12-13)
+
+- **Downloads über einen gemeinsamen Helper** (D8): Anhänge, Mandats-PDF, AVV-PDF, Datenexport, Konfig-Export/-Import und EEG-Logo nutzen `adminBlobRequest`/`adminFetch`. Abgelaufene Sitzung (401) führt jetzt auch hier zur Anmeldung, eine abgelehnte Pro-Funktion (403) lädt die Edition neu — wie bei allen anderen Admin-Aufrufen.
+- **Zeiten immer in Wiener Zeit** (D9): Kunden-Onboarding, Rechnungslisten (Abrechnung und EEG-eigene Rechnungen), Abrechnungs-Audit-Log, Preisplan, Onboarding-Status-Karte und AGB-Übersicht zeigen Datum/Uhrzeit über `formatDate`/`formatDateTime` (`01.02.2026, 09:05` statt `1.2.2026, 09:05:03`). Der Sperr-Stichtag im AGB-Zustimmungsdialog erschien in Browsern außerhalb Österreichs einen Tag zu früh.
+- **Erzeugungsarten aus einer Quelle** (D10): Das Admin-Formular nutzt die Liste des Beitrittsformulars. Labels unverändert.
+- **Euro-Formatierung** (D12): `formatEur` in `src/lib/currency.ts`, Ausgabe unverändert.
+
 ### Aufräumen: Backend-Duplikate und Swagger (Gesamt-Review 2026-12-13)
 
 - **Swagger wieder erzeugbar** (S1): `swag init` brach an `brandTheme` (`json.RawMessage`) ab; jetzt `swaggertype:"object"`. Neu erzeugt — holt nebenbei die fehlenden 423-Antworten der Statusänderungs-Sperre und das Feld `locked` der Aktivierungsprüfung nach.
