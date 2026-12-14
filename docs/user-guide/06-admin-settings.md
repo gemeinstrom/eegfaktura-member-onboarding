@@ -905,7 +905,7 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 - **Lesen**: die Liste ist read-only. Status-Änderungen, Gutschriften und PDF-Versand laufen über den Plattform-Betreiber.
 - **PDF-Download** kommt in einer späteren Iteration. Heute landet die Rechnung direkt per Mail bei dir.
-- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (nur Gratis-Aktivierungen, keine Aktivierungen, oder Vorschau-Modus), siehst du „Noch keine Rechnungen erzeugt".
+- **Empty-State**: wenn noch keine Rechnungen erzeugt wurden (nur Gratis-Aktivierungen, keine Aktivierungen oder ein Betrag unter der Bagatellgrenze, der ins nächste Quartal übertragen wird), siehst du „Noch keine Rechnungen erzeugt". Solange die Plattform-Abrechnung nicht live geschaltet ist, stehen die berechneten Rechnungen mit Status `Vorschau` in der Liste.
 
 #### Was im Hintergrund passiert
 
