@@ -10,6 +10,14 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Aufräumen: Backend-Duplikate und Swagger (Gesamt-Review 2026-12-13)
+
+- **Swagger wieder erzeugbar** (S1): `swag init` brach an `brandTheme` (`json.RawMessage`) ab; jetzt `swaggertype:"object"`. Neu erzeugt — holt nebenbei die fehlenden 423-Antworten der Statusänderungs-Sperre und das Feld `locked` der Aktivierungsprüfung nach.
+- **Billing-Owner-Mails an einer Stelle verdrahtet** (G5): HTTP-Server, Quartals- und Tageslauf nutzen `setBillingOwnerMailers` statt dreier Handverdrahtungen. Jeder Pfad löst weiterhin nur seine Mails aus.
+- **Ein IBAN-Vergleich** (D3): die identischen `normalizeIBANForMatch`/`normalizeIBANForResync` sind `compactIBAN`. `normalizeIBAN` (Anzeige in 4er-Gruppen) und die Mandats-Eingabe bleiben, weil sie anderes tun.
+- `safeDeref` im Billing durch `shared.Deref` ersetzt, der Klon `strDeref` durch das gleichlautende `deref` (D4).
+- **Export-Katalog:** Der Paritätstest prüft jetzt auch den Feldtyp je Key (D7).
+
 ### Aufräumen: große Frontend-Komponenten aufgeteilt (Gesamt-Review 2026-12-13)
 
 - `src/components/metering-point-fields.tsx` (1022 Zeilen) als Ordner `metering-point-fields/` (Zeile, Erzeugung, Verbrauch, abweichende Adresse, Batterie, Masken-Helfer); Import-Pfad unverändert. Die zwei bestehenden ESLint-Suppressions sind auf die neuen Dateien umgezogen.
