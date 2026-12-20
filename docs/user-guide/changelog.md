@@ -14,6 +14,18 @@ Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, st
 
 Hat eine EEG den AGB und AVV 1.1 bis dahin nicht zugestimmt, kannst du ihre Anträge weiter ansehen, bearbeiten und exportieren, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular läuft weiter. Im Antrag führt **Jetzt bestätigen** direkt zur Zustimmung. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
 
+**Ohne Buchung ab 1. Jänner 2027 keine neuen Anträge**
+
+Hat deine EEG die Plattform nie gebucht, nimmt ihr Anmeldeformular ab 1. Jänner 2027 keine Anträge mehr an; es verhält sich wie ein ausgeschaltetes Formular. Ohne Buchung gibt es keinen Auftragsverarbeitungsvertrag, und ohne ihn dürfen keine Mitgliederdaten erfasst werden. Sobald du in den Einstellungen buchst, ist das Formular sofort wieder offen. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
+
+**EEGs mit Pro-Funktionen automatisch auf Pro gestellt**
+
+Hatte deine EEG beim Umstieg auf die Editionen schon mindestens eine Pro-Funktion eingerichtet (zum Beispiel eigenes Erscheinungsbild, Zählpunkt-Präfixe, Genossenschaftsanteile, E-Mail-Bestätigung oder Datenweiterleitung), wurde sie automatisch auf **Pro** gestellt, damit keine Einstellung verloren geht. Welche Edition deine EEG hat, siehst du oben in den Einstellungen und im Zustimmungsdialog. Willst du Standard, kannst du selbst wechseln; der Dialog zeigt vorher, was dabei zurückgesetzt wird. Siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
+
+**Anmeldeformular: fehlende Pflichtangaben am Zählpunkt sichtbar**
+
+Fehlt am Zählpunkt eine Pflichtangabe (zum Beispiel Verbrauch Vorjahr, Verbrauch Prognose, Einspeise-Prognose oder PV-Leistung), markiert das Formular das Feld jetzt schon vor dem Absenden rot und springt hin. Bisher meldete das erst der Server, und der Fehler stand nur oben im Formular, sodass manche Mitglieder den Antrag für abgeschickt hielten. Andere Fehler zeigt der Fehlerkasten oben, zu dem die Seite jetzt scrollt. Außerdem scheitert ein zweiter Absende-Versuch nicht mehr an der Sicherheitsprüfung.
+
 **Plattform-Rechnung zuerst per E-Mail und Überweisung**
 
 Die ersten Rechnungen für die Plattform-Nutzung (erstmals Anfang April 2027 für das erste Quartal) bekommst du per E-Mail und zahlst sie per Überweisung. Das SEPA-Lastschriftmandat kommt später gesondert. Im Reiter **Rechnungen** heißt der Hinweis oben jetzt „Rechnung per E-Mail“ statt „Aktuell kostenlos“; die Beträge dort rechnet die Plattform aus, maßgeblich ist die Rechnung.
