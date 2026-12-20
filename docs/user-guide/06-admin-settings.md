@@ -23,9 +23,6 @@ Dasselbe Format findest du auch im **Antrags-Filterpanel** (Filter „EEG") und 
 
 ## Editionen Standard und Pro
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Jede EEG nutzt eine von zwei Editionen. Rechts neben der EEG-Auswahl steht die Edition der gewählten EEG und ein Knopf zum Wechseln.
 
 - **Standard** ist der einfache Ablauf: Neue Mitglieder registrieren sich über das Formular, du prüfst den Antrag und importierst ihn nach eegFaktura. Dazu gehören die Registrierung, die Stammdaten, der Einleitungstext, die Mehrfachteilnahme, die Rechtsdokumente, Konfiguration Import / Export, die Rechnungen und diese Formularfelder: Telefon, Geburtsdatum, Teilnahmefaktor, Bankname, Beitrittsdatum, Rechnungs-E-Mail, Anlagenname, Anlagennummer, Trafo, Netzbetreiber-Vollmacht und Kontaktperson (Name, E-Mail, Telefon).
@@ -116,17 +113,11 @@ Ganz oben auf der Einstellungs-Seite steht die Karte **„Vertrag & Onboarding-S
 - **Plattform buchen:** Mit der Bestätigung von **AGB** und **AVV** (Auftragsverarbeitungsvertrag) buchst du die Plattform. Die Buchung schaltet deine EEG **sofort frei** — es ist keine separate manuelle Freischaltung mehr nötig. Du erhältst direkt eine Willkommens-Mail mit dem Beleg.
 - **Status-Anzeige:** Die Karte zeigt den aktuellen Vertragsstatus (z. B. *noch nicht gebucht*, *aktiv* oder *ausgesetzt*).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Was du bei der Buchung bestätigst:** Das Formular verlinkt AGB, AVV und das Preisblatt in der geltenden Fassung und zeigt die Preise beider Editionen. Du bestätigst die Edition, die deine EEG nutzt (wechseln kannst du vorher oben auf der Seite), akzeptierst AGB und AVV und bestätigst, dass du deine EEG vertreten darfst. Buchen kannst du nur für EEGs, die zu deinem Login gehören.
 
 **Nach der Buchung** zeigt die Karte, welcher Fassung deine EEG wann und durch wen zugestimmt hat. **Beleg (PDF)** lädt die Bestätigung herunter.
 
 ### Neue AGB und AVV bestätigen
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Gibt es eine neue Fassung von AGB und AVV, erscheint nach dem Anmelden ein Dialog. Er fasst die wichtigsten Änderungen zusammen, verlinkt AGB, AVV und Preisblatt und listet jede deiner EEGs, die noch nicht zugestimmt hat:
 
@@ -183,9 +174,6 @@ Neun Werte werden direkt aus eegFaktura übernommen und sind in der Onboarding-O
 **Erstmaliger Sync nach Inbetriebnahme:** klicke einmal „Aus eegFaktura aktualisieren", damit die Stammdaten in die Onboarding-Datenbank kopiert werden. Bis dahin sind die Felder leer und die Hinweis-Box weist dich darauf hin.
 
 ### Erscheinungsbild der Online-Registrierung *(Pro)*
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 > Pro-Funktion: in Standard ausgegraut.
 
@@ -274,9 +262,6 @@ Klicke auf **Speichern**, um den Text zu übernehmen.
 
 Hier legst du fest, welche optionalen Felder im Registrierungsformular angezeigt werden.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 > **Standard und Pro:** In Standard kannst du die Felder der [Standard-Liste](#editionen-standard-und-pro) einstellen (Telefon, Geburtsdatum, Teilnahmefaktor, Bankname, Beitrittsdatum, Rechnungs-E-Mail, Anlagenname, Anlagennummer, Trafo, Netzbetreiber-Vollmacht, Kontaktperson). Alle übrigen Felder stehen darunter ausgegraut im Pro-Bereich und bleiben im Formular ausgeblendet. In Pro siehst du die volle Liste in der gewohnten Reihenfolge.
 
 Für jedes Feld stehen vier Zustände zur Verfügung:
@@ -364,9 +349,6 @@ Schaltest du die Frage später aus, bleiben bereits gespeicherte Antworten erhal
 
 ### Weitere Formular-Optionen *(Pro)*
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 > Pro-Funktion: in Standard ausgegraut.
 
 #### Zählpunkt-Prefixes
@@ -420,9 +402,6 @@ Die Auswahl ist binär — ein „optional anhakbar" gibt es nicht mehr.
 
 Direkt über der Liste der Dokumente steht der Schalter **Standard-Datenschutzerklärung im Registrierungsformular anzeigen** (Standard: an). Schalte ihn aus, wenn deine EEG eine eigene Datenschutzerklärung als Dokument in der Liste darunter hinterlegt hat. Der Schalter wird wie die anderen Einstellungen automatisch gespeichert.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Dieser Text der Standard-Datenschutzerklärung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die Standard-Datenschutzerklärung sagt den Mitgliedern, dass Anträge gespeichert bleiben, bis deine EEG sie löscht. Lösche abgelehnte Anträge deshalb, sobald du sie nicht mehr brauchst.
 
 #### Dokument hinzufügen
@@ -447,9 +426,6 @@ Die Standard-Datenschutzerklärung sagt den Mitgliedern, dass Anträge gespeiche
 ---
 
 ## Tab „Antrag & Dokumente“ *(Pro)*
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 > Alle Einstellungen dieses Tabs sind Pro-Funktionen; in Standard sind sie ausgegraut.
 
@@ -631,9 +607,6 @@ Standardmäßig bekommt das Mitglied beim Aktivieren die Beitrittsbestätigung a
 
 ## Tab „Aktivierung“ *(Pro)*
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 > Alle Einstellungen dieses Tabs sind Pro-Funktionen; in Standard sind sie ausgegraut. Ohne Pro gilt das Aktivierungs-Kriterium „Mitglied wurde laut eegFaktura in die EEG aufgenommen“, es wird nichts automatisch hochgeladen, und die Erinnerung zur Datenfreigabe nutzt den Standardtext.
 
 Wann ein Mitglied als aktiviert gilt, welche Dokumente dabei nach eegFaktura gehen, und der Text der Erinnerung zur Datenfreigabe.
@@ -672,9 +645,6 @@ Der Upload läuft im Hintergrund nach der Aktivierung, parallel zur Aktivierungs
 
 Ist der Plattform-Vertrag der EEG ausgesetzt, wird nicht automatisch hochgeladen. Lehnt eegFaktura deine Anmeldung ab (z. B. weil sie während einer langen Aktivierungs-Prüfung abgelaufen ist), bricht der automatische Upload für die übrigen Anträge ab — prüfe dann unter **Dokumente in eegFaktura**, was fehlt, und lade es manuell nach.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die Schalter sind Pro-Funktionen; in Standard sind sie ausgegraut.
 
 ### Erinnerung zur Datenfreigabe
@@ -701,9 +671,6 @@ Tipp: Habt ihr in eegFaktura die Mail zur Freigabe-Aufforderung angepasst, etwa 
 Daten an andere Systeme weitergeben, die externe Registrierungs-API und die Konfiguration als Datei sichern oder übertragen.
 
 ### Datenweiterleitung
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 > Pro-Funktion: In Standard sind die Konfigurationen ausgegraut und „Erneut ausführen“ gesperrt. Bisherige Läufe bleiben im Reiter **Jobs** sichtbar, ihre Dateien kannst du weiter herunterladen.
 
@@ -765,9 +732,6 @@ Auf dieser Seite siehst du den Verlauf aller Jobs (Status, Anzahl Anträge, Zeit
 > **DSGVO-Hinweis:** Beim Hinzufügen sensibler Felder (IBAN, Geburtsdatum) zu einer Exportkonfiguration zeigt die UI eine Warnung. Die Verantwortung für die rechtmäßige Weiterverarbeitung liegt beim Empfänger-System.
 
 ### Externe API
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 > Pro-Funktion: in Standard ausgegraut. Beim Wechsel auf Standard wird ein aktiver API-Schlüssel widerrufen.
 
@@ -868,9 +832,6 @@ Dateiname enthält RC-Nummer und Zeitstempel — manuelle Versionierung in Git o
 3. **Sektionen aus-/abwählen** — nur ausgewählte werden tatsächlich angewendet.
 4. **Apply** schreibt die Änderungen atomar (pro Sektion eine Transaktion). Apply ist **nicht** automatisch reversibel — daher der Hinweis oben, vorher die aktuelle Konfig zu exportieren.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Import in eine EEG mit Standard:** Pro-Einstellungen aus der Datei werden nicht übernommen, sie bleiben auf dem Standardwert. Die Vorschau listet sie unter **„Pro – wird nicht übernommen“**. Die Edition der EEG ändert ein Import nie.
 
 > **Tipp:** Apply läuft mit einer `pg_advisory_xact_lock` — parallele Konfig-Änderungen über mehrere Browser-Tabs werden serialisiert, niemand überschreibt sich gegenseitig.
@@ -885,13 +846,7 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 ![Tab Rechnungen](images/admin-settings-rechnungen.png)
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Der Hinweis „Rechnung per E-Mail“ ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 > **Rechnung per E-Mail:** Solange die Plattform-Abrechnung für deine EEG nicht live geschaltet ist, erscheint oben im Tab ein Hinweis: *Die Rechnung für die Plattform-Nutzung bekommst du derzeit gesondert per E-Mail und zahlst sie per Überweisung.* Die Beträge im Tab rechnet die Plattform aus und stehen auf `Vorschau`; maßgeblich ist die Rechnung, die du per E-Mail bekommst. Sobald die Abrechnung live geschaltet ist, verschwindet der Hinweis.
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Der Hinweis für kostenlose EEGs ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 > **Kostenlose Nutzung:** Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, steht oben im Tab *Eure EEG nutzt die Plattform kostenlos.* statt der Kosten-Vorschau. Beim Wechsel auf Pro steht dann statt der Preise „kostenlos“.
 
@@ -914,9 +869,6 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 #### Was im Hintergrund passiert
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Punkte 1 und 2 gelten noch nicht in der Produktiv-Umgebung.
-
 1. **Gratis-Aktivierungen**: die ersten 5 Mitglieder-Aktivierungen deiner EEG sind kostenlos. Die Karte oben im Reiter zeigt „Gratis-Aktivierungen: x von 5 verbraucht“. Auf der Rechnung stehen sie als eigene Position mit 0 Euro.
 2. **Quartalsabschluss**: am 1. des Monats nach Quartalsende (1. Jan / 1. Apr / 1. Jul / 1. Okt) prüft ein automatischer Job die im abgeschlossenen Quartal erstmals aktivierten Mitglieder und erzeugt eine Rechnung mit je einer Position pro Edition (Standard / Pro). Jedes Mitglied wird nur einmal verrechnet, im Quartal seiner ersten Aktivierung — setzt du eine Aktivierung zurück und aktivierst später erneut, kommt es nicht noch einmal auf die Rechnung. Liegt der Betrag eines Quartals unter der Bagatellgrenze, wird er ins nächste Quartal desselben Jahres übertragen; im 4. Quartal wird der aufgelaufene Betrag verrechnet, auch wenn er darunter liegt.
 3. **Live-Schalter**: solange die Plattform-Abrechnung **nicht** live geschaltet ist, bleiben alle Rechnungen im Tab auf `Vorschau`. Die Rechnung stellt der Plattform-Betreiber dann gesondert per E-Mail aus; du zahlst sie per Überweisung.
@@ -924,9 +876,6 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 5. **Bei Zahlungsproblemen**: wenn eine Rechnung 14 Tage nach Versand offen ist, wird sie auf `Überfällig` gesetzt. Bis zur Zahlung sind dann einige Zusatzfunktionen gesperrt (Cool-Down): der Import nach eegFaktura, der Excel-Export eines Antrags, die PDF-Downloads je Antrag (Beitrittsbestätigung, SEPA-Mandat, Beitrittserklärung), das Hochladen von Dokumenten nach eegFaktura, Abgleich und Stammdaten-Resync, der Versand einer SEPA-Mandats-Erneuerung und das Einschalten der Anmelde-Seite. Die öffentliche Anmelde-Seite bleibt offen, wenn sie eingeschaltet ist. Sobald du bezahlt hast, wird der Cool-Down automatisch aufgehoben.
 
 #### Edition wechseln
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Die Edition wechselst du oben auf der Einstellungsseite, siehe [Editionen Standard und Pro](#editionen-standard-und-pro). Wichtig zu wissen:
 

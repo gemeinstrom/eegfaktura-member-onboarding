@@ -6,22 +6,13 @@
 
 ## Dezember 2026
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Hinweis bei kostenloser Nutzung**
 
 Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, steht im Reiter **Rechnungen** „Eure EEG nutzt die Plattform kostenlos.“ statt der Kosten-Vorschau. Siehe [Rechnungen](06-admin-settings.md#plattform-abrechnungs-rechnungen).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Ohne Zustimmung zu den neuen AGB ab 1. Jänner 2027 keine Statusänderungen**
 
 Hat eine EEG den AGB und AVV 1.1 bis dahin nicht zugestimmt, kannst du ihre Anträge weiter ansehen, bearbeiten und exportieren, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular läuft weiter. Im Antrag führt **Jetzt bestätigen** direkt zur Zustimmung. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Plattform-Rechnung zuerst per E-Mail und Überweisung**
 
@@ -29,17 +20,11 @@ Die ersten Rechnungen für die Plattform-Nutzung (erstmals Anfang April 2027 fü
 
 Siehe [Rechnungen](06-admin-settings.md#plattform-abrechnungs-rechnungen).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **5 Gratis-Aktivierungen statt 30-Tage-Testphase**
 
 Die ersten 5 Mitglieder-Aktivierungen deiner EEG sind kostenlos; die 30-tägige Testphase entfällt. Jedes Mitglied wird nur einmal verrechnet, auch wenn du eine Aktivierung zurücksetzt und wiederholst. Im 4. Quartal wird der aufgelaufene Betrag verrechnet, auch wenn er unter der Bagatellgrenze liegt. Im Reiter **Rechnungen** siehst du, wie viele Gratis-Aktivierungen verbraucht sind.
 
 Siehe [Rechnungen](06-admin-settings.md#was-im-hintergrund-passiert).
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Zustimmung zu neuen AGB und AVV**
 
@@ -47,15 +32,9 @@ Gibt es neue Fassungen von AGB und AVV, erscheint nach dem Anmelden ein Dialog. 
 
 Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Impressum und überarbeitete Datenschutzerklärung**
 
 Die Plattform hat ein Impressum, verlinkt unten auf der Startseite und auf den Anmeldeseiten. Die Standard-Datenschutzerklärung nennt den Betreiber und seine Dienstleister jetzt namentlich und sagt, dass Anträge gespeichert bleiben, bis deine EEG sie löscht.
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 **Editionen Standard und Pro**
 

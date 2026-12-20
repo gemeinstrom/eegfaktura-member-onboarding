@@ -10,6 +10,104 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## 2026-12-20
+
+Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107).
+
+### Texte vor dem Prod-Release (Gesamt-Review 2026-12-20)
+
+- AGB 1.1 und AVV 1.1 vor der Veröffentlichung präzisiert; Prüfsummen neu.
+- Datenschutzerklärung: neuer Abschnitt für Energiegemeinschaften und ihre Administratoren.
+- Edition-Wechsel-Dialog, Zustimmungsdialog und Kostenvorschau: Wortlaut zu Pro-Preis und Bagatellgrenze an AGB und Preisblatt angeglichen.
+
+### Einzelne EEGs kostenlos stellen (PROJ-146)
+
+- Der Owner kann im Tab „EEGs“ der Plattform-Abrechnung eine EEG kostenlos stellen bzw. das aufheben, jeweils mit Pflicht-Grund (10–500 Zeichen); Grund und Person stehen im Abrechnungs-Audit-Log (`billing_exempt_set`), in derselben Transaktion wie der Schalter.
+- Maßgeblich ist der Stand beim Rechnen eines Quartals: Ein kostenlos gestelltes Quartal bekommt den Vermerk `billing_exempt` (Zählungen bleiben, Summen 0, kein Übertrag; ein offener Übertrag verfällt), es entsteht weder Rechnung noch Vorschau. Quartale mit Rechnung zur Freigabe oder freigegebener Rechnung bleiben unverändert.
+- Live schalten, Mandats-PDF und Mandat erfassen gibt es für kostenlos gestellte EEGs nicht (Knöpfe ausgeblendet, Server `409 billing_exempt`). Fehlt `exempt` im Request, antwortet der Server 400 statt die Befreiung still aufzuheben.
+- Der Audit-Eintrag je EEG im Quartalslauf nennt jetzt den Vermerk (`note`), warum keine Rechnung entstand (auch für Gratis-Aktivierungen, Übertrag, keine Aktivität).
+- Die EEG sieht im Tab „Rechnungen“ „Eure EEG nutzt die Plattform kostenlos.“ statt der Kosten-Vorschau, im Edition-Wechsel „kostenlos“ statt Preisen; die API liefert dafür keine Beträge. Buchung, Zustimmung und Sperren bleiben unverändert.
+- Migration 000107: Spalte `registration_entrypoint.billing_exempt`, Perioden-Vermerk `billing_exempt`.
+
+### AGB/AVV 1.1: Angaben ergänzt (Entwurf, noch nicht veröffentlicht)
+
+- AGB 1.1 und Impressum: UID ergänzt; AGB 1.1 verlinkt das Impressum.
+- AVV 1.1: Link zum Feldkatalog im öffentlichen Handbuch.
+- AVV 1.1, Anhang A: VfEEG mit Vereinsname, ZVR und Sitz; Rechenzentrum Peter Rauter GmbH, Österreich; Platzhalter zur Rolle von VfEEG beim Kernsystem entfernt (Text ist in beiden Fällen zutreffend); Datensicherung bei Wasabi Technologies (USA), Speicherort Frankfurt, beim Anbieter verschlüsselt gespeichert, als Drittland gekennzeichnet (Grundlage: Standardvertragsklauseln im Wasabi-DPA).
+- AVV 1.1, Anhang B: Zusage zur Datenträger-Verschlüsselung durch belegte Aussage ersetzt (Sicherungen beim Speicheranbieter verschlüsselt).
+- AGB/AVV 1.1 und Preisblatt auf das notwendige Minimum gekürzt: keine festen Fristen für Meldungen, Tests und Prüfungen, keine Wartungsankündigung, keine gegenseitige Geheimhaltung, keine Kopie der Unterauftragsverarbeitungsverträge, kein Aussetzungs- und Sonderkündigungsrecht; Fassungen bleiben während der Laufzeit und drei Jahre danach abrufbar.
+- AGB 1.1: Preise zuzüglich gesetzlicher Umsatzsteuer (derzeit keine); Haftung bei nicht krass grober Fahrlässigkeit höchstens 10.000 € je Schadensfall, ohne entgangenen Gewinn, Verjährung ein Jahr; Änderungen per Widerspruchslösung, ausdrückliche Zustimmung nur noch für Entgelterhöhungen und Abrechnung zulasten der Gemeinschaft; Kündigungsrecht des Anbieters bei Widerspruch; bei Zahlungsverzug Sperre von Formular und Statusänderungen, Kündigung ab 30 Tagen Verzug; Bagatellbetrag bei Vertragsende wird verrechnet; eingeschränkter Betrieb ohne Zustimmung endet am 31. März 2027 mit dem Vertrag.
+- AVV 1.1: IP-Adresse und Browsermerkmale der Formularnutzer sowie abweichende Kontoinhaber ergänzt; Zählen der Aktivierungen für die Abrechnung als Ausnahme vom Verbot eigener Zwecke; Kündigungsrecht beider Parteien bei Widerspruch gegen einen Unterauftragsverarbeiter.
+- Zustimmungsdialog und Bestätigungs-PDF an die neuen Texte angepasst (eingeschränkter Betrieb bis 31. März 2027; Umsatzsteuer-Hinweis).
+- Prüfsummen von AGB 1.1, AVV 1.1 und Preisblatt 1.0 neu; Test-Zustimmungen zum alten Entwurf passen damit nicht mehr.
+- Nach Review: Haftung in § 11 widerspruchsfrei (unbeschränkt nur bei Vorsatz, krass grober Fahrlässigkeit und Personenschäden), Kündigung bei Widerspruch mit einem Monat Frist, Verschiebung genutzter Funktionen in eine höhere Edition braucht Zustimmung; AVV: Folge eines Widerspruchs gegen Unterauftragsverarbeiter geregelt, Kontrollen nur bei unzureichenden Nachweisen oder Anlass, Regress im Innenverhältnis nach § 11 AGB, AVV-Änderungen zu Zwecken, Datenkategorien und Drittländern nur mit Zustimmung; Umsatzsteuer- und Abrufbarkeits-Hinweise in Zustimmungsdialog und PDF angeglichen.
+- Zweiter Review: Vertrag kommt mit Freischaltung der Buchung zustande (AVV ab Absenden); verrechnet wird je Mitgliedsantrag; Export-Zusagen auf den Export je Antrag beschränkt (Sammel-Export ist Pro); Rückgabe nach Vertragsende in maschinenlesbarem Format; Umsatzsteuer ist keine Entgelterhöhung; Zugangsregel für E-Mails; Kündigungsfristen ausdrücklich abweichend von § 7 Abs. 2; Anhang B (TLS, Keycloak, Wasabi) und Löschumfang präzisiert; Feldkatalog ohne URL.
+- Kleinunternehmer ab 1. Jänner 2027; für Gemeinschaften ohne Buchung (kein AVV) nimmt das Anmeldeformular ab 1. Jänner 2027 erst nach der Buchung wieder Anträge an (Text in AGB § 15 Abs. 3 und Zustimmungsdialog; die Sperre selbst kommt mit eigenem PR).
+
+### Formular gesperrt für EEGs ohne Buchung (PROJ-144)
+
+- Ab dem Stichtag der Zustimmungs-Sperre (`TERMS_LOCK_FROM`) nimmt das öffentliche Formular einer EEG, die die Plattform nie gebucht hat, keine Anträge an: Ohne Buchung besteht kein AVV (AGB 1.1 § 15 Abs. 3). Formular-Aufruf und Anlage (auch über die externe Schnittstelle) antworten wie bei einem deaktivierten Formular. Mit der Buchung ist das Formular sofort wieder offen.
+- Admin-Bearbeiten eines Antrags holt die Feldkonfiguration jetzt über den Admin-Endpunkt statt über die öffentliche Konfiguration. Vorher blendete der Dialog bei abgeschaltetem (oder jetzt gesperrtem) Formular alle Zusatzangaben aus, sodass sie nicht bearbeitet werden konnten (gespeicherte Werte blieben erhalten).
+
+### Abhängigkeiten aktualisiert (Sammel-Update 2026-12-19)
+
+- Radix-UI (21 Pakete), Tiptap (3), react-colorful 5.9.0, vitest 5.1.2, @playwright/test 1.66.0.
+- Go: golang.org/x/text 0.45.0 (zieht x/crypto 0.59.0, x/net 0.63.0 nach).
+- CI: github/codeql-action/upload-sarif 4.39.6.
+- Keine Code-Anpassung nötig.
+
+### Beitrittsformular: fehlende Pflichtfelder am Zählpunkt sichtbar
+
+- Pflichtfelder am Zählpunkt (z. B. Verbrauch Vorjahr, Verbrauch Prognose, Einspeise-Prognose, PV-Leistung,
+  Transformator) prüft das Formular jetzt schon vor dem Absenden. Bisher prüfte das nur der Server, und der Fehler stand
+  im Fehlerkasten oben im Formular. Wer unten auf „Antrag einreichen“ geklickt hatte, sah ihn nicht und konnte den
+  Antrag für abgeschickt halten. Jetzt ist das Feld rot markiert und die Seite springt hin.
+- Meldet der Server trotzdem einen Feldfehler am Zählpunkt, erscheint er am Feld. Andere Fehler zeigt der Fehlerkasten,
+  zu dem die Seite jetzt scrollt.
+- Nach einem abgelehnten Absenden lädt das CAPTCHA ein neues Token. Der zweite Versuch scheiterte bisher mit
+  „Sicherheitsprüfung fehlgeschlagen“, weil ein Token nur einmal gilt.
+- Sind „Anzahl E-Fahrzeuge“ und „Jahres-Kilometer“ Pflicht, prüft das Formular sie jetzt auch selbst (bei E-Auto = ja),
+  nicht erst der Server.
+- Gemeinsame Testfälle für die Pflichtfeld-Regeln in Backend und Formular
+  (`internal/application/testdata/required-field-rules.json`); ein Test vergleicht zudem die Standard-Zustände der
+  konfigurierbaren Felder. Der Backend-Standard für „Bankname“ ist jetzt wie im Formular „ausgeblendet“ (keine
+  Verhaltensänderung, nur Gleichlauf).
+- Sind die E-Auto-Details Pflicht und die E-Auto-Frage ausgeblendet (Wert vom Admin gesetzt, Antrag in Korrektur),
+  zeigt das Formular den Abschnitt mit den Details jetzt an, statt das Absenden stumm zu blockieren.
+
+### Abrechnung absichern: Befunde aus dem Gesamt-Review (2026-12-13)
+
+- **Höchstens eine Rechnungszeile je Periode** (F6): Migration 000106 legt `uq_billing_invoice_per_period` an. Laufen Cron und „Jetzt abrechnen“ gleichzeitig, zählt der zweite Lauf als „schon abgerechnet“ statt eine zweite Zeile anzulegen (im Live-Modus: zwei freigebbare Rechnungen, die die Lauf-Freigabe beide an FreeFinance geschickt hätte). Scheitert der Pre-Lookup, bricht die EEG ab statt blind weiterzumachen. Vor dem Deploy Prüf-Query aus der Migration laufen lassen (muss leer sein).
+- **Rechnung und Gutschrift nur einmal an FreeFinance** (F12): Kein automatischer Retry mehr bei Netzfehler/5xx/429 für `POST /inv/invoices` und `/inv/credit_memos` — FreeFinance ignoriert den Idempotency-Key, ein Retry nach erfolgreicher Anlage ergab eine zweite Nummer. Andere Aufrufe wiederholen wie bisher; der 401-Token-Refresh zählt nicht mehr als Versuch. Bleibt der Ausgang unklar (Netzfehler, Timeout, 5xx), wird die Rechnung mit Haltegrund „FreeFinance-Antwort unklar …“ zurückgehalten: „Ganzen Lauf freigeben“ überspringt sie, der Owner prüft FreeFinance und gibt sie einzeln frei. Bei 4xx bleibt sie wie bisher freigebbar.
+- **Vorschau-Rechnungen ohne Mock-IDs** (F9): Die Fake-IDs `tr_mock_N`/FF-Mock-IDs landeten in den echten Spalten und wiederholten sich nach jedem Pod-Neustart. Der FreeFinance-Mock entfällt (Code gelöscht); der Mollie-Mock bleibt für den Status-Sync im Preview-Modus. Bestehende Vorschau-Zeilen behalten ihre alten Mock-IDs, nur neue Vorschauen kommen ohne aus.
+- **Preis höchstens mit zwei Nachkommastellen** beim Anlegen eines Preisplans (F11) — die DB rundete bisher still.
+- **Warnung im Log**, wenn ein Quartal abrechenbare Aktivierungen hat, aber am Quartalsbeginn kein Preisplan oder einer mit 0 € gilt (F3). Nur im Quartalslauf, nicht beim Öffnen der Vorschau; kein Abbruch.
+
+### CHANGELOG-Schnipsel: CI, Mirror und Doku nachgezogen
+
+- `changelog.d/**` in `paths-ignore` von CI und Image-Build: ein Push, der nur Schnipsel ändert, löst keinen Build aus (wie bisher bei `CHANGELOG.md`).
+- Mirror-Whitelist und `changelog.d/README.md`: Schnipsel werden nicht gespiegelt, erst `CHANGELOG.md` nach dem Einsammeln beim Deploy. CLAUDE.md (Review-Checklisten) nennt die Schnipsel.
+
+### Tests: Lücken aus dem Gesamt-Review (2026-12-13)
+
+- Integrationstests (`internal/integration`) für den Cleanup-CronJob der Datenweiterleitung (Zombie-Jobs → `failed`, abgelaufene Ergebnisse löschen und fertige Jobs → `expired`, Konfigurationen nach 7 Jahren Soft-Delete löschen; was bleibt; Abbruch bei Fehler je Schritt; zweiter Lauf ohne Wirkung), für den Auto-Reject unbestätigter E-Mail-Adressen (nur `submitted` mit abgelaufenem, unbestätigtem Token; Statuslog `system`, Token gelöscht, keine Mail) und für die Statusänderungs-Sperre auf Handler-Ebene (423 für die eigene gesperrte EEG; fremde EEG bekommt 403, unbekannter Antrag 404, ohne dass die Sperre geprüft wird; Sammelaktion überspringt fremde Anträge ohne 423).
+- Die Integrationstests schlagen in CI (`CI` gesetzt) fehl, wenn `TEST_DATABASE_URL` fehlt, statt still übersprungen zu werden; lokal weiter Skip mit Hinweis.
+- Vitest setzt Mocks, `vi.stubGlobal` und `vi.stubEnv` nach jedem Test zurück (`restoreMocks`, `unstubGlobals`, `unstubEnvs`). Kein Test musste angepasst werden.
+
+### Sicherheit: Befunde aus dem Gesamt-Review (2026-12-13, Liste A)
+
+- **Rate-Limit greift jetzt auch für GET und PUT** (F1). Der Limiter zählte nur POST; die Limits auf `GET /api/public/registration/{rc}`, `GET`/`PUT /api/public/applications/{id}` waren wirkungslos. Jetzt gilt: Lesen 60/min/IP, Anlegen/Bearbeiten/Einreichen zusammen 10 je 10 min/IP. Die Registrierungsseite reicht beim serverseitigen Laden den `X-Forwarded-For` des Ingress an das Backend weiter, damit pro Besucher gezählt wird und nicht alle Besucher unter der Frontend-Pod-IP.
+- **Turnstile-Prüfung mit 5-s-Timeout** und dem Request-Context (F7). Die Fehlermeldung an das Formular ist generisch; Cloudflare-/Netzwerkdetails stehen nur im Log.
+- **Mollie-Webhook:** IDs, die nicht die Form `tr_…` haben, werden ohne Mollie-Aufruf und ohne Audit-Eintrag mit 200 quittiert; der Mollie-Client setzt alle IDs pfad-escaped in die URL (F4).
+- **Leerer EEG-Filter heißt „nichts“** (F5). Ein Tenant-Admin ohne EEG im Token bekam bisher in Antragsliste, Sammelaktion, Import, Aktivierungsprüfung und EEG-Umhängen den Superuser-Pfad; „Entwürfe löschen“ hätte die Entwürfe aller EEGs gelöscht. Heute verhindert das die Auth-Middleware (403 ohne Tenant); jetzt ist es auch in den Handlern und im Repository abgesichert (`tenantScope`).
+- `/health` gibt bei DB-Ausfall keinen Fehlertext mehr zurück (F8).
+- Längengrenzen: `email` (254, öffentliches Formular, Admin und externe API), `privacyVersion` (50).
+
+### CHANGELOG-Einträge als Schnipsel je PR
+
+- PRs schreiben ihren Eintrag nach `changelog.d/<branch>.md` statt in `CHANGELOG.md`; parallele PRs kollidieren damit nicht mehr bei jedem Merge.
+- `node scripts/changelog-collect.mjs` übernimmt beim Deploy alle Schnipsel unter `## [Unreleased]` (neuester oben) und löscht sie; `--dry-run` zeigt nur an.
+
 ### Aufräumen: Frontend-Duplikate (Gesamt-Review 2026-12-13)
 
 - **Downloads über einen gemeinsamen Helper** (D8): Anhänge, Mandats-PDF, AVV-PDF, Datenexport, Konfig-Export/-Import und EEG-Logo nutzen `adminBlobRequest`/`adminFetch`. Abgelaufene Sitzung (401) führt jetzt auch hier zur Anmeldung, eine abgelehnte Pro-Funktion (403) lädt die Edition neu — wie bei allen anderen Admin-Aufrufen.

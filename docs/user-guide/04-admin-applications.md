@@ -79,9 +79,6 @@ Klicke auf eine Zeile in der Tabelle, um die **Detailansicht** des Antrags zu ö
 
 ![Antragsdetail unten](images/admin-application-detail-2.png)
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Edition:** Neben dem Status steht, mit welcher Edition das Mitglied abgerechnet wird. Nach der Aktivierung heißt das Kennzeichen **„Abgerechnet als Standard“** bzw. **„Abgerechnet als Pro“** — das ist die Edition, die bei der Aktivierung galt. Vorher steht dort **„Aktuelle Edition der EEG: …“**; festgehalten wird sie erst bei der Aktivierung. Siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
 
 Die Aktionsleiste oben rechts gruppiert Aktionen in drei Dropdowns plus einzelne Top-Level-Buttons. Sichtbarkeit hängt vom aktuellen Status ab:
@@ -146,9 +143,6 @@ Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online
 
 ![Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund](images/admin-consent-reminder-list.png)
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 **Edition Pro:** Das Senden der Erinnerung ist eine Pro-Funktion. In Standard erscheint der Dialog „Datenfreigabe ausständig“ trotzdem, damit du siehst, wer noch zustimmen muss — die Anträge sind aber nicht auswählbar („Erinnerung senden nur in der Edition Pro“), und im Antrag ist der Menü-Eintrag ausgegraut und mit **Pro** gekennzeichnet.
 
 **Aus dem Antrag:** **Erneut senden → Erinnerung Datenfreigabe** schickt die Erinnerung an dieses eine Mitglied, wenn eegFaktura noch wartende Zählpunkte meldet.
@@ -172,9 +166,6 @@ Du kannst SEPA-Mandat, Beitrittsbestätigung und Beitrittserklärung direkt beim
 ![Menü „Nach eegFaktura hochladen“](images/admin-eegfaktura-upload-menu.png)
 
 Das geht erst, wenn das Mitglied in eegFaktura existiert, also ab Status *Importiert* (auch *Bereit zur Aktivierung* und *Aktiviert*). Vorher ist das Menü **Nach eegFaktura hochladen ▾** nicht sichtbar.
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Das Hochladen ist eine Pro-Funktion. In Standard ist der Knopf sichtbar, aber ausgegraut und mit **Pro** gekennzeichnet; der Bereich **Dokumente in eegFaktura** bleibt lesbar.
 

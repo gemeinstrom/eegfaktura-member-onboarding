@@ -89,9 +89,6 @@ Details: [Post-Import-Stati](05-admin-status.md#post-import-stati)
 
 ## Was du am Anfang nicht brauchst
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Für den Ablauf oben reicht die Edition **Standard**. Weitere Einstellungen werden erst wichtig, wenn deine EEG etwas Bestimmtes braucht. Die meisten davon gehören zur Edition **Pro** (unten mit *(Pro)* markiert); in Standard siehst du sie ausgegraut. Die Edition steht oben auf der Einstellungsseite, dort kannst du sie auch wechseln, siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
 
 | Wenn deine EEG … | dann sieh dir an |
