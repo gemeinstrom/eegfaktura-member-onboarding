@@ -975,10 +975,6 @@
 <h2 id="detailansicht">Detailansicht<a class="headerlink" href="#detailansicht" title="Permanent link">&para;</a></h2>
 <p><img alt="Antragsdetail oben" src="../images/admin-application-detail-1.png" /></p>
 <p><img alt="Antragsdetail unten" src="../images/admin-application-detail-2.png" /></p>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p><strong>Edition:</strong> Neben dem Status steht, mit welcher Edition das Mitglied abgerechnet wird. Nach der Aktivierung heißt das Kennzeichen <strong>„Abgerechnet als Standard“</strong> bzw. <strong>„Abgerechnet als Pro“</strong> — das ist die Edition, die bei der Aktivierung galt. Vorher steht dort <strong>„Aktuelle Edition der EEG: …“</strong>; festgehalten wird sie erst bei der Aktivierung. Siehe <a href="../06-admin-settings/#editionen-standard-und-pro">Editionen Standard und Pro</a>.</p>
 <p>Die Aktionsleiste oben rechts gruppiert Aktionen in drei Dropdowns plus einzelne Top-Level-Buttons. Sichtbarkeit hängt vom aktuellen Status ab:</p>
 <table>
@@ -1094,10 +1090,6 @@
 <p>Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online-Portal seines Netzbetreibers der Datenfreigabe für die EEG zustimmen. Vergisst es das, steht der Zählpunkt in eegFaktura auf „wartet auf Zustimmung" (<code>PENDING</code>). An diese Mitglieder kannst du eine Erinnerung schicken.</p>
 <p><strong>Nach „Aktivierung im Core prüfen":</strong> Warten bei Anträgen in <em>Bereit zur Aktivierung</em> oder <em>Aktiviert</em> noch Zählpunkte auf die Zustimmung, öffnet sich der Dialog <strong>„Datenfreigabe ausständig"</strong>. Er zeigt je Antrag das Mitglied, die betroffenen Zählpunkte und wie oft schon erinnert wurde. Alle Anträge, die jetzt erinnert werden dürfen, sind vorausgewählt. <strong>„Erinnerung senden"</strong> verschickt die Mail an die ausgewählten Mitglieder; danach steht bei jedem Antrag, ob sie rausging oder warum nicht.</p>
 <p><img alt="Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund" src="../images/admin-consent-reminder-list.png" /></p>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p><strong>Edition Pro:</strong> Das Senden der Erinnerung ist eine Pro-Funktion. In Standard erscheint der Dialog „Datenfreigabe ausständig“ trotzdem, damit du siehst, wer noch zustimmen muss — die Anträge sind aber nicht auswählbar („Erinnerung senden nur in der Edition Pro“), und im Antrag ist der Menü-Eintrag ausgegraut und mit <strong>Pro</strong> gekennzeichnet.</p>
 <p><strong>Aus dem Antrag:</strong> <strong>Erneut senden → Erinnerung Datenfreigabe</strong> schickt die Erinnerung an dieses eine Mitglied, wenn eegFaktura noch wartende Zählpunkte meldet.</p>
 <p>Grenzen, damit niemand zu oft angeschrieben wird:</p>
@@ -1113,10 +1105,6 @@
 <p>Du kannst SEPA-Mandat, Beitrittsbestätigung und Beitrittserklärung direkt beim Mitglied in eegFaktura ablegen — dort erscheinen sie unter den Dokumenten des Mitglieds als Vertrag. Hochgeladen wird genau das PDF, das du auch über <strong>Herunterladen ▾</strong> bekommst. Die Beitrittserklärung lässt sich allerdings nur bei Status <em>Aktiviert</em> und eingeschaltetem Vorstands-Genehmigungs-Workflow hochladen.</p>
 <p><img alt="Menü „Nach eegFaktura hochladen“" src="../images/admin-eegfaktura-upload-menu.png" /></p>
 <p>Das geht erst, wenn das Mitglied in eegFaktura existiert, also ab Status <em>Importiert</em> (auch <em>Bereit zur Aktivierung</em> und <em>Aktiviert</em>). Vorher ist das Menü <strong>Nach eegFaktura hochladen ▾</strong> nicht sichtbar.</p>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p>Das Hochladen ist eine Pro-Funktion. In Standard ist der Knopf sichtbar, aber ausgegraut und mit <strong>Pro</strong> gekennzeichnet; der Bereich <strong>Dokumente in eegFaktura</strong> bleibt lesbar.</p>
 <ol>
 <li>Menü <strong>Nach eegFaktura hochladen ▾</strong> öffnen und das Dokument wählen.</li>
