@@ -12,7 +12,12 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## 2026-12-20
 
-Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107); danach `sha-e28eee7` (v1.55.1; #282), ohne Migration.
+Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107); danach `sha-e28eee7` (v1.55.1; #282) und `sha-f184f22` (v1.55.2; #283), ohne Migration.
+
+### Kostenkarte: Hinweis auf den Abrechnungsstart
+
+- Liegt das laufende Quartal ganz vor dem Abrechnungsstart (Q4/2026), sagt die Karte „Aktivierungs-Kosten“ im Tab Rechnungen: „Verrechnet werden erste Aktivierungen ab dem 01.01.2027 – in diesem Quartal fällt kein Entgelt an.“ Neues Feld `billingStartsAt` in der Projektion.
+- Beträge in der Karte im österreichischen Format (`€ 1,00` statt `EUR 1.00`).
 
 ### Zustimmungsdialog: Bestätigungen nur, wenn zugestimmt werden kann
 
