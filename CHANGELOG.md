@@ -10,17 +10,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
-## 2026-12-20 (2)
+## 2026-12-20
 
-Deployed: Test und Prod, `sha-e28eee7` (v1.55.1; #282), ohne Migration (Schema 107).
+Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107); danach `sha-e28eee7` (v1.55.1; #282), ohne Migration.
 
 ### Zustimmungsdialog: Bestätigungen nur, wenn zugestimmt werden kann
 
 - Der Block „Bestätigungen (gelten für „Zustimmen“)“ erscheint nur noch, wenn mindestens eine EEG im Dialog zustimmen kann (gebucht und Preise hinterlegt). Bei EEGs ohne Buchung, mit Buchung in Prüfung oder ohne Preise standen die Häkchen bisher ohne Knopf da.
-
-## 2026-12-20
-
-Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107).
 
 ### Texte vor dem Prod-Release (Gesamt-Review 2026-12-20)
 
