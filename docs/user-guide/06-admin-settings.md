@@ -890,6 +890,11 @@ In jeder EEG-Settings-Ansicht findest du einen Tab **„Rechnungen"**. Hier sieh
 
 > **Rechnung per E-Mail:** Solange die Plattform-Abrechnung für deine EEG nicht live geschaltet ist, erscheint oben im Tab ein Hinweis: *Die Rechnung für die Plattform-Nutzung bekommst du derzeit gesondert per E-Mail und zahlst sie per Überweisung.* Die Beträge im Tab rechnet die Plattform aus und stehen auf `Vorschau`; maßgeblich ist die Rechnung, die du per E-Mail bekommst. Sobald die Abrechnung live geschaltet ist, verschwindet der Hinweis.
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Der Hinweis für kostenlose EEGs ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+> **Kostenlose Nutzung:** Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, steht oben im Tab *Eure EEG nutzt die Plattform kostenlos.* statt der Kosten-Vorschau. Beim Wechsel auf Pro steht dann statt der Preise „kostenlos“.
+
 #### Was du hier siehst
 
 | Spalte | Bedeutung |

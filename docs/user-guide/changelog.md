@@ -9,6 +9,13 @@
 !!! warning "Derzeit nur in der Test-Umgebung"
     Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
+**Hinweis bei kostenloser Nutzung**
+
+Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, steht im Reiter **Rechnungen** „Eure EEG nutzt die Plattform kostenlos.“ statt der Kosten-Vorschau. Siehe [Rechnungen](06-admin-settings.md#plattform-abrechnungs-rechnungen).
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
 **Ohne Zustimmung zu den neuen AGB ab 1. Jänner 2027 keine Statusänderungen**
 
 Hat eine EEG den AGB und AVV 1.1 bis dahin nicht zugestimmt, kannst du ihre Anträge weiter ansehen, bearbeiten und exportieren, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular läuft weiter. Im Antrag führt **Jetzt bestätigen** direkt zur Zustimmung. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
