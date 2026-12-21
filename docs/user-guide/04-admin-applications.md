@@ -159,6 +159,7 @@ Hast du Mitglieder direkt in eegFaktura angelegt, gibt es für sie keinen Antrag
 - Es entsteht kein Antrag und keine Aktivierung, die Erinnerung kostet nichts extra.
 - Hier erscheint auch, wer zwar einen Antrag hat, der aber nicht mit dem Mitglied in eegFaktura verknüpft ist (zum Beispiel nach dem Abgleich oder einer manuellen Aktivierung), oder wessen Antrag nicht in *Bereit zur Aktivierung* oder *Aktiviert* steht.
 - In der Edition Standard erscheint der Abschnitt nicht.
+- Kann die Liste für eine EEG ohne Anträge in *Bereit zur Aktivierung* nicht geladen werden (zum Beispiel weil eegFaktura nicht erreichbar ist), nennt eine Warnung die RC-Nummer. Hat die EEG solche Anträge, erscheint die allgemeine Warnung der Aktivierungs-Prüfung. Prüfe in beiden Fällen später erneut.
 
 **Zusätzliche Zählpunkte bei Anträgen:** Legst du einem Mitglied mit Antrag später direkt in eegFaktura einen weiteren Zählpunkt an, nennt die Erinnerung zum Antrag ihn mit, sobald er auf die Zustimmung wartet. Das gilt, wenn genau ein Antrag mit dem Mitglied verknüpft ist.
 
@@ -168,7 +169,7 @@ Grenzen, damit niemand zu oft angeschrieben wird:
 - danach mindestens 7 Tage Abstand,
 - höchstens 3 Erinnerungen pro Antrag bzw. Mitglied.
 
-Wartet bei einem Mitglied nichts mehr, beginnt die Zählung beim nächsten „Aktivierung im Core prüfen“ neu. Wartet später wieder ein Zählpunkt, sind erneut bis zu 3 Erinnerungen möglich; der Abstand von 7 Tagen zur letzten bleibt. Ausnahme: Wechselt ein Mitglied zwischen dem Abschnitt „Nur in eegFaktura“ und einem Antrag (etwa weil sein Antrag importiert oder zur Prüfung zurückgesetzt wird), zählen die beiden getrennt, und der Abstand gilt nicht über den Wechsel hinweg.
+Wartet bei einem Mitglied nichts mehr, beginnt die Zählung beim nächsten „Aktivierung im Core prüfen“ neu. Wartet später wieder ein Zählpunkt, sind erneut bis zu 3 Erinnerungen möglich; der Abstand von 7 Tagen zur letzten bleibt. Die Zeile zeigt dann „Erinnert: 0/3“ mit dem Datum der letzten Erinnerung. Ausnahme: Wechselt ein Mitglied zwischen dem Abschnitt „Nur in eegFaktura“ und einem Antrag (etwa weil sein Antrag importiert oder zur Prüfung zurückgesetzt wird), zählen die beiden getrennt, und der Abstand gilt nicht über den Wechsel hinweg.
 
 Gesperrte Anträge sind im Dialog nicht auswählbar, im Menü ist der Eintrag ausgegraut — jeweils mit dem Grund („wieder ab …", „bereits 3-mal erinnert"). Ob die Wartezeit nach dem Import schon um ist, prüft das Onboarding beim Senden; im Menü des Antrags ist der Eintrag deshalb nur wegen Anzahl oder Abstand ausgegraut. Vor jedem Versand fragt das Onboarding eegFaktura erneut ab: Hat das Mitglied inzwischen zugestimmt, geht keine Mail raus. Jede Erinnerung steht im Verlauf des Antrags („Erinnerung Datenfreigabe gesendet (1/3): …"), Anzahl und Datum der letzten im Antrag unter den Import-Angaben. Setzt du den Import oder den Antrag auf Prüfung zurück, beginnt die Zählung neu — auch beim einfachen Wechsel aus „Bereit zur Aktivierung“ zurück in die Prüfung.
 
