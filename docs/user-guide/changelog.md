@@ -6,6 +6,13 @@
 
 ## Dezember 2026
 
+**Runde Ecken für die Mitglied-werden-Seite**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+In der Edition Pro wählst du beim Erscheinungsbild neben der Schriftart jetzt auch die **Ecken**: eckig, leicht, mittel oder deutlich gerundet. Bisherige Einstellungen bleiben eckig. Hast du bisher nur die Schriftart geändert und keine Farbe, zeigt die Seite jetzt genau die Farben deiner Vorlage; vorher wichen Rahmen und gedämpfte Töne leicht davon ab. Der Fuß der Seite zeigt jetzt immer „Powered by eegFaktura“. Siehe [Acht Farbfelder, Schriftart und Ecken](06-admin-settings.md#acht-farbfelder-schriftart-und-ecken).
+
 **Erinnerung zur Datenfreigabe auch für Mitglieder ohne Antrag**
 
 !!! warning "Derzeit nur in der Test-Umgebung"
