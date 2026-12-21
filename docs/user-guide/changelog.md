@@ -6,6 +6,13 @@
 
 ## Dezember 2026
 
+**Erinnerung zur Datenfreigabe auch für Mitglieder ohne Antrag**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+In der Edition Pro zeigt der Dialog „Datenfreigabe ausständig“ nach „Aktivierung im Core prüfen“ auch Mitglieder, die du direkt in eegFaktura angelegt hast, in einem eigenen Abschnitt. Du erinnerst sie im selben Schritt wie die Antragsteller, mit demselben Text. Zählpunkte, die du einem Mitglied mit Antrag später in eegFaktura anlegst, nennt die Erinnerung zum Antrag mit. Wartet nichts mehr, beginnt die Zählung neu. Siehe [Mitglieder, die nur in eegFaktura angelegt sind](04-admin-applications.md#mitglieder-die-nur-in-eegfaktura-angelegt-sind).
+
 **Zustimmungsdialog übersichtlicher**
 
 !!! warning "Derzeit nur in der Test-Umgebung"

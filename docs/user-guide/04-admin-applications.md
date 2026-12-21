@@ -147,13 +147,30 @@ Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online
 
 **Aus dem Antrag:** **Erneut senden → Erinnerung Datenfreigabe** schickt die Erinnerung an dieses eine Mitglied, wenn eegFaktura noch wartende Zählpunkte meldet.
 
+### Mitglieder, die nur in eegFaktura angelegt sind
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Hast du Mitglieder direkt in eegFaktura angelegt, gibt es für sie keinen Antrag im Onboarding. In der Edition **Pro** zeigt der Dialog „Datenfreigabe ausständig“ sie in einem eigenen Abschnitt **„Nur in eegFaktura (ohne Antrag)“**: mit Name, Mitgliedsnummer, den wartenden Zählpunkten und wie oft schon erinnert wurde. Du wählst sie wie die Anträge aus; **„Erinnerung senden“** verschickt alles in einem Schritt. Der Dialog öffnet auch, wenn nur in diesem Abschnitt jemand wartet.
+
+- Die Mail geht an die E-Mail-Adresse, die in eegFaktura beim Mitglied steht. Fehlt sie, ist die Zeile nicht auswählbar.
+- Text und Aufbau sind dieselben wie bei Anträgen. Mitglieder, die in eegFaktura als Unternehmen geführt sind (das gilt oft auch für Vereine und Gemeinden), werden mit „Sie“ angeschrieben, alle anderen mit „du“. Unten steht die Mitgliedsnummer statt der Antragsnummer.
+- Es entsteht kein Antrag und keine Aktivierung, die Erinnerung kostet nichts extra.
+- Hier erscheint auch, wer zwar einen Antrag hat, der aber nicht mit dem Mitglied in eegFaktura verknüpft ist (zum Beispiel nach dem Abgleich oder einer manuellen Aktivierung), oder wessen Antrag nicht in *Bereit zur Aktivierung* oder *Aktiviert* steht.
+- In der Edition Standard erscheint der Abschnitt nicht.
+
+**Zusätzliche Zählpunkte bei Anträgen:** Legst du einem Mitglied mit Antrag später direkt in eegFaktura einen weiteren Zählpunkt an, nennt die Erinnerung zum Antrag ihn mit, sobald er auf die Zustimmung wartet. Das gilt, wenn genau ein Antrag mit dem Mitglied verknüpft ist.
+
 Grenzen, damit niemand zu oft angeschrieben wird:
 
-- die erste Erinnerung frühestens 7 Tage nach dem Import,
+- die erste Erinnerung frühestens 7 Tage nach dem Import; für Zählpunkte, die nur in eegFaktura angelegt sind, 7 Tage nachdem der Netzbetreiber die Anfrage bestätigt hat (es reicht, wenn ein wartender Zählpunkt so weit ist),
 - danach mindestens 7 Tage Abstand,
-- höchstens 3 Erinnerungen pro Antrag.
+- höchstens 3 Erinnerungen pro Antrag bzw. Mitglied.
 
-Gesperrte Anträge sind im Dialog nicht auswählbar, im Menü ist der Eintrag ausgegraut — jeweils mit dem Grund („wieder ab …", „bereits 3-mal erinnert"). Vor jedem Versand fragt das Onboarding eegFaktura erneut ab: Hat das Mitglied inzwischen zugestimmt, geht keine Mail raus. Jede Erinnerung steht im Verlauf des Antrags („Erinnerung Datenfreigabe gesendet (1/3): …"), Anzahl und Datum der letzten im Antrag unter den Import-Angaben. Setzt du den Import oder den Antrag auf Prüfung zurück, beginnt die Zählung neu — auch beim einfachen Wechsel aus „Bereit zur Aktivierung“ zurück in die Prüfung.
+Wartet bei einem Mitglied nichts mehr, beginnt die Zählung beim nächsten „Aktivierung im Core prüfen“ neu. Wartet später wieder ein Zählpunkt, sind erneut bis zu 3 Erinnerungen möglich; der Abstand von 7 Tagen zur letzten bleibt. Ausnahme: Wechselt ein Mitglied zwischen dem Abschnitt „Nur in eegFaktura“ und einem Antrag (etwa weil sein Antrag importiert oder zur Prüfung zurückgesetzt wird), zählen die beiden getrennt, und der Abstand gilt nicht über den Wechsel hinweg.
+
+Gesperrte Anträge sind im Dialog nicht auswählbar, im Menü ist der Eintrag ausgegraut — jeweils mit dem Grund („wieder ab …", „bereits 3-mal erinnert"). Ob die Wartezeit nach dem Import schon um ist, prüft das Onboarding beim Senden; im Menü des Antrags ist der Eintrag deshalb nur wegen Anzahl oder Abstand ausgegraut. Vor jedem Versand fragt das Onboarding eegFaktura erneut ab: Hat das Mitglied inzwischen zugestimmt, geht keine Mail raus. Jede Erinnerung steht im Verlauf des Antrags („Erinnerung Datenfreigabe gesendet (1/3): …"), Anzahl und Datum der letzten im Antrag unter den Import-Angaben. Setzt du den Import oder den Antrag auf Prüfung zurück, beginnt die Zählung neu — auch beim einfachen Wechsel aus „Bereit zur Aktivierung“ zurück in die Prüfung.
 
 Den Text der Mail legst du in den Einstellungen fest, siehe [Erinnerung zur Datenfreigabe](06-admin-settings.md#erinnerung-zur-datenfreigabe).
 
