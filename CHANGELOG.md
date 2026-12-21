@@ -12,7 +12,17 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## 2026-12-21
 
-Deployed: Test und Prod, `sha-2523e68` (v1.56.0; #284–#290 seit v1.55.2), Migration 000108 (Schema 108); danach `sha-3c66a16` (v1.56.1; #291), ohne Migration.
+Deployed: Test und Prod, `sha-2523e68` (v1.56.0; #284–#290 seit v1.55.2), Migration 000108 (Schema 108); danach `sha-3c66a16` (v1.56.1; #291) und `sha-fdf60dd` (v1.56.2; #292), jeweils ohne Migration.
+
+### PROJ-150: Links zwischen Startseite, Verwaltung und Handbuch
+
+- Startseite, Impressum, Datenschutz: Fuß mit „Für Energiegemeinschaften: Verwaltung · Handbuch“; der eegFaktura-Schriftzug im Kopf führt zur Startseite, ebenso auf der E-Mail-Bestätigung und den Fehlerseiten der Anmeldeseite. Das Anmeldeformular selbst bleibt ohne Link.
+- Verwaltung: Menüpunkt „Handbuch“ (öffnet das User-Guide in neuem Tab).
+- Einstellungen → Allgemein: Registrierungslink der EEG unter „Mitgliederregistrierung aktiv“, mit Kopieren-Knopf.
+
+### PROJ-148 Nachtrag: Kontrollzeile der Zählpunktnummer am Handy größer
+
+- Die vollständige Zählpunktnummer unter dem Feld (nur unter `sm`) steht jetzt in `text-sm` (14 px) statt `text-xs` (12 px); Gruppen brechen bei Bedarf ganzzahlig um.
 
 ### Beitrittsformular: Zählpunktnummer in Fünfergruppen (PROJ-148)
 

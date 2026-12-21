@@ -150,9 +150,6 @@ Der Toggle ganz oben steuert, ob der öffentliche Registrierungslink für deine 
 - **Aktiv**: Interessenten können sich über den Registrierungslink anmelden.
 - **Inaktiv**: Besucher des Registrierungslinks erhalten eine Fehlermeldung. Bestehende Anträge sind davon nicht betroffen.
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Unter dem Schalter steht der Registrierungslink deiner EEG. Mit **Kopieren** übernimmst du ihn in die Zwischenablage, zum Beispiel für eure Website oder eine E-Mail an Interessenten. Der Link steht auch da, wenn die Registrierung ausgeschaltet ist; Besucher sehen dann die Fehlermeldung.
 
 **Erst Plattform buchen:** Der Toggle lässt sich nur einschalten, wenn deine EEG die Plattform gebucht hat (AGB + AVV, siehe oben). Ist noch nicht gebucht, ist der Schalter **ausgegraut** mit dem Hinweis *„erst Plattform buchen"*. Neue EEGs starten standardmäßig als **inaktiv**. Aktiviere die Registrierung erst, wenn die Plattform gebucht und alle Einstellungen konfiguriert sind.
