@@ -8,29 +8,17 @@
 
 **Runde Ecken für die Mitglied-werden-Seite**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 In der Edition Pro wählst du beim Erscheinungsbild neben der Schriftart jetzt auch die **Ecken**: eckig, leicht, mittel oder deutlich gerundet. Bisherige Einstellungen bleiben eckig. Der Fuß der Seite zeigt jetzt immer „Powered by eegFaktura“. Siehe [Acht Farbfelder, Schriftart und Ecken](06-admin-settings.md#acht-farbfelder-schriftart-und-ecken).
 
 **Erinnerung zur Datenfreigabe auch für Mitglieder ohne Antrag**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 In der Edition Pro zeigt der Dialog „Datenfreigabe ausständig“ nach „Aktivierung im Core prüfen“ auch Mitglieder, die du direkt in eegFaktura angelegt hast, in einem eigenen Abschnitt. Du erinnerst sie im selben Schritt wie die Antragsteller, mit demselben Text. Zählpunkte, die du einem Mitglied mit Antrag später in eegFaktura anlegst, nennt die Erinnerung zum Antrag mit. Wartet nichts mehr, beginnt die Zählung neu. Siehe [Mitglieder, die nur in eegFaktura angelegt sind](04-admin-applications.md#mitglieder-die-nur-in-eegfaktura-angelegt-sind).
 
 **Anmeldeformular übersichtlicher, besonders am Handy**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Am Handy ragt das Feld für die Zählpunktnummer nicht mehr über die Karte hinaus, und die Seite zoomt beim Antippen nicht mehr hinein. Damit die ganze 33-stellige Nummer zum Vergleich mit der Stromrechnung zu sehen ist, steht sie am Handy zusätzlich in kleiner Schrift unter dem Feld. Fehler sind deutlicher: Das Feld bekommt einen roten Rahmen, vor der Meldung steht ein Symbol. Fehlt die Zustimmung zu einem Dokument deiner EEG, erscheint der Hinweis gleich beim ersten Absende-Versuch zusammen mit den anderen Fehlern, und die Seite springt zum ersten Fehler. Die Erklärung „* Pflichtfelder“ steht jetzt oben im Formular, und die Abschnittstitel sind etwas größer.
 
 **Zustimmungsdialog übersichtlicher**
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Die drei Bestätigungen (AGB, AVV, Vertretungsbefugnis) stehen jetzt oben im Dialog statt unter der letzten EEG. Ist **Zustimmen** noch grau, steht daneben, was fehlt. EEGs ohne Buchung stehen gesammelt in einer Zeile „Noch nicht gebucht“. Ist ihr Anmeldeformular ausgeschaltet, zählen sie im gelben Streifen nicht mehr mit. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
 

@@ -10,6 +10,56 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+## 2026-12-21
+
+Deployed: Test und Prod, `sha-2523e68` (v1.56.0; #284–#290 seit v1.55.2), Migration 000108 (Schema 108).
+
+### Datenfreigabe-Erinnerung: zusätzliche Zählpunkte bei mehreren Anträgen (PROJ-147)
+
+- Ist ein Mitglied in eegFaktura mit mehreren Anträgen („Bereit zur Aktivierung“/„Aktiviert“) verknüpft, nennt jetzt die Erinnerung zum ältesten Antrag (`created_at`, dann ID) die wartenden Zählpunkte, die nur in eegFaktura angelegt sind. Vorher wurden sie in diesem Fall nie erinnert (QA-Befund). Zählpunkte der anderen verknüpften Anträge erscheinen dort nicht; deren eigene Erinnerung bleibt unverändert.
+- Gilt gleich in der Liste nach dem Aktivierungs-Check, im Sammelversand und im Einzelversand aus dem Antrag.
+
+### Datenfreigabe-Erinnerung: QA-Befunde (PROJ-147)
+
+- Aktivierungs-Check: Kann die Liste „Datenfreigabe ausständig“ für eine EEG ohne Anträge in `ready_for_activation` nicht geladen werden (z. B. eegFaktura nicht erreichbar), nennt die Antwort die EEG im neuen Feld `consentListFailed`; die Anträge-Seite zeigt eine Warnung mit der RC-Nummer. Vorher landete der Fehler nur im Server-Log und war nicht von „niemand wartet“ zu unterscheiden.
+- Dialog: Nach einem Neustart der Zählung zeigt die Zeile „Erinnert: 0/3“ mit dem Datum der letzten Erinnerung statt „Noch nicht erinnert — letzte Erinnerung am …“. Die Antragsdetailseite zeigt das Feld „Erinnerung Datenfreigabe“ dann ebenfalls (vorher nur bei Zähler > 0).
+
+### Eckenrundung der Anmeldeseite je EEG (PROJ-149)
+
+- `brand_theme` bekommt den optionalen Schlüssel `radius` (`none`/`sm`/`md`/`lg`), Auswahl „Ecken“ im eigenen Theme (Pro). Validator `ValidateBrandTheme` lehnt andere Werte mit 400 ab, auch beim Configexport-Import. Die rem-Werte (0 / 0,375 / 0,5 / 0,75) stehen nur in `src/lib/brand-presets.ts`; `themeStyleBlock` setzt `--radius` nur aus dieser Liste. Keine Migration, `v` bleibt 1; fehlender Schlüssel = eckig wie bisher.
+- Theme ohne Farbschlüssel (nur Schrift und/oder Ecken) übernimmt die Vorlagen-Variablen 1:1. Vorher wurden die Nebenfarben (Rahmen, gedämpfte Töne) neu abgeleitet und wichen sichtbar ab — betrifft EEGs mit eigenem Theme nur aus Schriftart.
+- Vorlage laden behält die Rundung; Live-Vorschau zeigt sie (mit Beispiel-Eingabefeld). Kontrollkästchen höchstens 4 px rund.
+- Fußzeile der Anmeldeseite immer „Powered by eegFaktura“; `isNonDefaultBrandTheme`/`isNonDefaultBrandPreset` entfernt.
+- Edition-Liste: „Eigene Farben, Schrift und Ecken“. Admin-Bereich, Mails und PDFs unverändert.
+
+### Beitrittsformular: mobil, Fehler und Ordnung (PROJ-148)
+
+- Zählpunkt-Feld: unter `sm` volle Breite in eigener Zeile und 16 px Schrift (vorher feste 300 px, ragte bei 375 px über die Karte; iOS zoomte beim Fokus). Ab `sm` unverändert. Weil die 33-stellige Nummer bei 16 px erst ab etwa 430 px Breite ganz ins Feld passt, steht sie unter `sm` zusätzlich als Kontrollzeile (12 px, Gruppierung 2-6-5-20) unter dem Feld.
+- Fehler: Feldfehler mit Icon und `role="alert"`, Felder mit Fehler bekommen einen roten Rahmen (`aria-invalid`), auch Faktor und Ja/Nein-Frage der Mehrfachteilnahme. Der erste Fehler wird fokussiert (bei Containern das erste bedienbare Element). Fehlende Zustimmungen zu Pflicht-Dokumenten der EEG erscheinen jetzt gleichzeitig mit den Feldfehlern statt erst, wenn alle Felder gültig sind; die Seite scrollt zum ersten Fehler in Seitenreihenfolge. `FormMessage` (`ui/form.tsx`) zeigt Icon und `role="alert"` auch im Admin.
+- Ordnung: Kartentitel als `h2` und etwas größer, „* Pflichtfelder“ am Anfang des Formulars, `aria-required` an Pflichtfeldern, mobil `p-4` in den Karten, Kopf der Anmeldeseite so breit wie der Inhalt und unter `sm` Logo über dem Namen. „Sie“ im SEPA-Hinweis auf Du umgestellt.
+- Nur Frontend, keine Änderung an API, Datenbank oder Theme-Farben.
+
+### Erinnerung zur Datenfreigabe auch für Mitglieder nur in eegFaktura (PROJ-147)
+
+- Aktivierungs-Check: Für EEG-Admins fragt er jetzt jede Pro-EEG bei eegFaktura ab und liefert `awaitingConsentCoreOnly`. Das sind Teilnehmer ohne verknüpften Antrag in „Bereit zur Aktivierung“/„Aktiviert“, deren Zählpunkte auf die Datenfreigabe warten. Der Dialog „Datenfreigabe ausständig“ zeigt sie im Abschnitt „Nur in eegFaktura (ohne Antrag)“, gemeinsames Senden.
+- `POST /api/admin/applications/consent-reminders` nimmt zusätzlich `participants: [{rcNumber, participantId}]` an (zusammen höchstens 5). Erlaubt nur für die Admins der eigenen EEG, nur in Pro. Die Mail geht mit derselben Vorlage an die E-Mail-Adresse aus eegFaktura. „Sie“ bei `businessRole = EEG_BUSINESS` (auch Vereine/Gemeinden, wenn so in eegFaktura geführt), in der Fußzeile die Mitgliedsnummer.
+- Migration 000108: Die Zähler-Tabelle `core_participant_consent_reminder` und das Protokoll `core_participant_consent_reminder_log` speichern nur die eegFaktura-Kennung, Zähler und Zeitpunkte, keine Namen, E-Mail-Adressen oder Zählpunkte. Das Protokoll bleibt bis zum Löschen der EEG. Rein additiv.
+- Erinnerung zum Antrag:
+  - Zählpunkte, die nur in eegFaktura angelegt sind, zählen mit, wenn genau ein Antrag mit dem Teilnehmer verknüpft ist.
+  - Wartezeit je Zählpunkt: ein Antrags-Zählpunkt 7 Tage nach dem Import, ein eegFaktura-Zählpunkt 7 Tage nach `modifiedAt`. Ist das Datum unbekannt, wird nicht erinnert.
+- „Wartet“ heißt jetzt `status = INIT` und `processState = PENDING`. Abgemeldete Zählpunkte mit stehengebliebenem `PENDING` lösen keine Erinnerung mehr aus.
+- Wartet nichts mehr, beginnt die Zählung beim Check neu (nur Pro). Das Datum der letzten Erinnerung bleibt stehen (7-Tage-Abstand), beim Antrag mit Eintrag im Status-Protokoll. Liefert eegFaktura keine Teilnehmer, wird nichts zurückgesetzt.
+- Antragsansicht: Gesperrt wird nur noch nach Anzahl und Abstand. Die Wartezeit prüft der Server beim Senden.
+- Der Check-Endpunkt verlängert die Antwortfrist auf 58 s.
+- Mail-Fußzeile in der förmlichen Fassung korrigiert („weil Sie Mitglied … sind“).
+
+### Zustimmungsdialog: Bestätigungen oben, EEGs ohne Buchung in einer Zeile (PROJ-144)
+
+- Die gemeinsamen Bestätigungen (AGB, AVV, Vertretungsbefugnis) stehen vor der Liste der EEGs statt unter der letzten. Bei vielen EEGs lagen sie außer Sicht, und jedes „Zustimmen“ blieb ohne Erklärung grau (Rückmeldung einer EEG-Betreuerin mit mehreren EEGs). Neben einem grauen „Zustimmen“ steht jetzt, was fehlt (Edition und/oder Bestätigungen).
+- EEGs ohne Buchung bekommen keinen eigenen Block mehr, sondern eine Zeile „Noch nicht gebucht“ mit Links zur Buchung und dem Hinweis, was ab dem Stichtag gilt (Formular zu, Statusänderungen gesperrt; Datum aus `lockFrom`).
+- Streifen und automatisches Öffnen nur noch für EEGs, die etwas tun müssen: gebucht (oder Buchung eingereicht) oder mit aktivem Anmeldeformular. EEGs ohne Buchung und mit ausgeschaltetem Formular zählen nicht mehr; „Jetzt bestätigen“ im Antrag öffnet den Dialog weiterhin für alle.
+- Nur Frontend, keine Änderung an API oder Sperre.
+
 ## 2026-12-20
 
 Deployed: Test und Prod, `sha-021525e` (v1.55.0; #241–#281 seit v1.54.2), Migrationen 000103–000107 (Schema 107); danach `sha-e28eee7` (v1.55.1; #282) und `sha-f184f22` (v1.55.2; #283), ohne Migration.

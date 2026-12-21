@@ -141,16 +141,13 @@ Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online
 
 **Nach „Aktivierung im Core prüfen":** Warten bei Anträgen in *Bereit zur Aktivierung* oder *Aktiviert* noch Zählpunkte auf die Zustimmung, öffnet sich der Dialog **„Datenfreigabe ausständig"**. Er zeigt je Antrag das Mitglied, die betroffenen Zählpunkte und wie oft schon erinnert wurde. Alle Anträge, die jetzt erinnert werden dürfen, sind vorausgewählt. **„Erinnerung senden"** verschickt die Mail an die ausgewählten Mitglieder; danach steht bei jedem Antrag, ob sie rausging oder warum nicht.
 
-![Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund](images/admin-consent-reminder-list.png)
+![Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund, darunter der Abschnitt „Nur in eegFaktura (ohne Antrag)“](images/admin-consent-reminder-list.png)
 
 **Edition Pro:** Das Senden der Erinnerung ist eine Pro-Funktion. In Standard erscheint der Dialog „Datenfreigabe ausständig“ trotzdem, damit du siehst, wer noch zustimmen muss — die Anträge sind aber nicht auswählbar („Erinnerung senden nur in der Edition Pro“), und im Antrag ist der Menü-Eintrag ausgegraut und mit **Pro** gekennzeichnet.
 
 **Aus dem Antrag:** **Erneut senden → Erinnerung Datenfreigabe** schickt die Erinnerung an dieses eine Mitglied, wenn eegFaktura noch wartende Zählpunkte meldet.
 
 ### Mitglieder, die nur in eegFaktura angelegt sind
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
 
 Hast du Mitglieder direkt in eegFaktura angelegt, gibt es für sie keinen Antrag im Onboarding. In der Edition **Pro** zeigt der Dialog „Datenfreigabe ausständig“ sie in einem eigenen Abschnitt **„Nur in eegFaktura (ohne Antrag)“**: mit Name, Mitgliedsnummer, den wartenden Zählpunkten und wie oft schon erinnert wurde. Du wählst sie wie die Anträge aus; **„Erinnerung senden“** verschickt alles in einem Schritt. Der Dialog öffnet auch, wenn nur in diesem Abschnitt jemand wartet.
 

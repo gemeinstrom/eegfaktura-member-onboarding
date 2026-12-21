@@ -213,10 +213,9 @@ Jedes Feld lässt sich entweder über den Color-Picker (Klick auf das farbige Vo
 
 Die **Schriftart**-Auswahl steht direkt darunter: Sans-Serif (Standard Inter), Serif (Georgia), Monospace (SF Mono) oder System-UI (native Schrift des Endgeräts).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Einstellung „Ecken“ ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Daneben wählst du die **Ecken**: Eckig (Standard), Leicht, Mittel oder Deutlich. Die Rundung gilt für Karten, Eingabefelder, Auswahllisten, Knöpfe und Hinweise auf der Mitglied-werden-Seite; Kontrollkästchen bleiben fast eckig. Lädst du danach eine Vorlage, bleibt die gewählte Rundung erhalten. Änderst du nur Schriftart oder Ecken und keine Farbe, bleiben die Farben der Vorlage unverändert.
+
+![Auswahl Schriftart und Ecken](images/admin-settings-eeg-brand-font-radius.png)
 
 #### Live-Vorschau und Kontrast-Check
 
@@ -235,9 +234,6 @@ Zusätzlich zu den Farben werden auf der Mitglied-werden-Seite eingebunden:
 - **EEG-Logo**: das aus eegFaktura synchronisierte Logo erscheint rechts im Kopf; links steht der EEG-Name aus der Stammdaten-Synchronisation. Ohne Logo bleibt das Standard-Blitz-Icon.
 - **EEG-Name**: ersetzt im Kopf den Schriftzug „eegFaktura".
 - **Footer**: zeigt dezent „Powered by eegFaktura".
-
-!!! warning "Derzeit nur in der Test-Umgebung"
-    In der Produktiv-Umgebung zeigt der Footer „Powered by eegFaktura" noch nur, wenn die EEG ein eigenes Branding gesetzt hat.
 
 #### Wo wirkt das Branding nicht?
 
