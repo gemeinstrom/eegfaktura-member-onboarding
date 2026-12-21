@@ -8,9 +8,6 @@
 
 **Zählpunktnummer im Anmeldeformular in Fünfergruppen**
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
-
 Die 20-stellige Zählpunktnummer steht im Anmeldeformular jetzt in Fünfergruppen, zum Beispiel `AT 003100 00000 00000 00000 00990 02210`. So lässt sie sich leichter mit der Stromrechnung abgleichen. Die Leerzeichen tippt das Mitglied nicht selbst. Siehe [Zählpunkte](02-member-registration.md#schritt-6-zahlpunkte-angeben).
 
 **Runde Ecken für die Mitglied-werden-Seite**

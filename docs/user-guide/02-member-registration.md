@@ -89,9 +89,6 @@ Gib deine IBAN und den **Kontowortlaut** an (der Name, wie er exakt auf dem Kont
 
 Gib mindestens einen Zählpunkt an. Pro Zählpunkt-Eintrag erscheinen die Felder in zwei Zeilen — zuerst **Richtung** und **Teilnahmefaktor** in einer Zeile, darunter die volle **Zählpunktnummer**. Das ist Absicht: die Richtung bestimmt die Eingabe-Mask der Zählpunktnummer (siehe unten).
 
-!!! warning "Derzeit nur in der Test-Umgebung"
-    Die Fünfergruppen in der Zählpunktnummer (siehe unten) sind noch nicht in der Produktiv-Umgebung verfügbar; dort steht die 20-stellige Zählpunktnummer noch in einem Block.
-
 - **Richtung** — Verbraucher (Strom wird bezogen) oder Erzeuger (Strom wird eingespeist)
 - **Teilnahmefaktor** — prozentualer Anteil der Teilnahme an der EEG (Standard: 100 %)
 - **Zählpunktnummer** — 33-stellige Nummer im Format `AT...` (steht auf deiner Stromrechnung). Damit du sie leichter abgleichen kannst, ist sie im Feld in Gruppen geteilt: Ländercode, Netzbetreiber, Postleitzahl und danach die 20-stellige Zählpunktnummer in Fünfergruppen, zum Beispiel `AT 003100 00000 00000 00000 00990 02210`. Die Leerzeichen tippst du nicht selbst. Die letzten 20 Stellen können Großbuchstaben und Ziffern enthalten.

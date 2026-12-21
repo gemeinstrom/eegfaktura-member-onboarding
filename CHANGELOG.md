@@ -12,7 +12,13 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## 2026-12-21
 
-Deployed: Test und Prod, `sha-2523e68` (v1.56.0; #284–#290 seit v1.55.2), Migration 000108 (Schema 108).
+Deployed: Test und Prod, `sha-2523e68` (v1.56.0; #284–#290 seit v1.55.2), Migration 000108 (Schema 108); danach `sha-3c66a16` (v1.56.1; #291), ohne Migration.
+
+### Beitrittsformular: Zählpunktnummer in Fünfergruppen (PROJ-148)
+
+- Maske und Kontrollzeile am Handy teilen die 20-stellige Zählpunktnummer in Fünfergruppen: `AT 003100 00000 00000 00000 00990 02210` statt `AT 003100 00000 00000000000099002210`. Gespeichert wird weiter ohne Leerzeichen.
+- Damit die Nummer ab 640 px Breite ganz ins Feld passt (auch mit der breiteren Mac-Schrift): Feld 310 statt 300 px, Schrift durchgehend 12 px (vorher ab 768 px 14 px), Faktor-Feld 96 statt 112 px.
+- Admin-Ansicht, Mails und PDFs unverändert.
 
 ### Datenfreigabe-Erinnerung: zusätzliche Zählpunkte bei mehreren Anträgen (PROJ-147)
 
