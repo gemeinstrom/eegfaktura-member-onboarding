@@ -161,7 +161,7 @@ Hast du Mitglieder direkt in eegFaktura angelegt, gibt es für sie keinen Antrag
 - In der Edition Standard erscheint der Abschnitt nicht.
 - Kann die Liste für eine EEG ohne Anträge in *Bereit zur Aktivierung* nicht geladen werden (zum Beispiel weil eegFaktura nicht erreichbar ist), nennt eine Warnung die RC-Nummer. Hat die EEG solche Anträge, erscheint die allgemeine Warnung der Aktivierungs-Prüfung. Prüfe in beiden Fällen später erneut.
 
-**Zusätzliche Zählpunkte bei Anträgen:** Legst du einem Mitglied mit Antrag später direkt in eegFaktura einen weiteren Zählpunkt an, nennt die Erinnerung zum Antrag ihn mit, sobald er auf die Zustimmung wartet. Das gilt, wenn genau ein Antrag mit dem Mitglied verknüpft ist.
+**Zusätzliche Zählpunkte bei Anträgen:** Legst du einem Mitglied mit Antrag später direkt in eegFaktura einen weiteren Zählpunkt an, nennt die Erinnerung zum Antrag ihn mit, sobald er auf die Zustimmung wartet. Sind mehrere Anträge mit dem Mitglied verknüpft, nennt ihn die Erinnerung zum ältesten Antrag. Er folgt dann dessen Grenzen: Ist dieser Antrag schon 3-mal erinnert, wird der zusätzliche Zählpunkt nicht mehr erinnert.
 
 Grenzen, damit niemand zu oft angeschrieben wird:
 
