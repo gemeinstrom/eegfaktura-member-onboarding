@@ -6,6 +6,13 @@
 
 ## Dezember 2026
 
+**Wege zwischen Handbuch, Verwaltung und Startseite**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Im Kopf der Verwaltung führt **Handbuch** direkt zu dieser Anleitung. Unter **Einstellungen → Allgemein** steht der Registrierungslink deiner EEG zum Kopieren. Die Startseite `member-onboarding.eegfaktura.at` verlinkt im Fuß die **Verwaltung** und das **Handbuch**, und der Schriftzug eegFaktura oben führt von Impressum und Datenschutz zurück zur Startseite. Siehe [Mitgliederregistrierung aktiv](06-admin-settings.md#mitgliederregistrierung-aktiv).
+
 **Zählpunktnummer im Anmeldeformular in Fünfergruppen**
 
 Die 20-stellige Zählpunktnummer steht im Anmeldeformular jetzt in Fünfergruppen, zum Beispiel `AT 003100 00000 00000 00000 00990 02210`. So lässt sie sich leichter mit der Stromrechnung abgleichen. Die Leerzeichen tippt das Mitglied nicht selbst. Siehe [Zählpunkte](02-member-registration.md#schritt-6-zahlpunkte-angeben).

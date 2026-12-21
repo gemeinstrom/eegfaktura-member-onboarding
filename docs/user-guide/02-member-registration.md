@@ -107,7 +107,7 @@ Gib mindestens einen Zählpunkt an. Pro Zählpunkt-Eintrag erscheinen die Felder
 - **Einspeiselimit** *(nur bei PV-Erzeugern)* — Checkbox „Einspeiselimit vorhanden". Bei Ja erscheint ein Eingabefeld für den maximalen Einspeisewert in kW. Hintergrund: manche Netzanschlüsse sind leistungstechnisch beschränkt, sodass nur ein Teil der erzeugten PV-Leistung tatsächlich ins Netz eingespeist werden darf.
 - **Abweichende Adresse** *(optional)* — Checkbox einblendet vier Adressfelder, wenn der Zählpunkt nicht an deiner Wohnadresse liegt. Alle vier Felder müssen ausgefüllt werden, sobald die Checkbox aktiviert ist.
 
-**Am Handy** ist das Feld zu schmal für die ganze Zählpunktnummer. Darunter steht sie deshalb noch einmal vollständig in kleiner Schrift, damit du sie mit der Stromrechnung vergleichen kannst. Hat deine EEG einen Prefix vorbelegt, steht er dort schon vor deiner Eingabe.
+**Am Handy** ist das Feld zu schmal für die ganze Zählpunktnummer. Darunter steht sie deshalb noch einmal vollständig, damit du sie mit der Stromrechnung vergleichen kannst. Hat deine EEG einen Prefix vorbelegt, steht er dort schon vor deiner Eingabe.
 
 Über **Zählpunkt hinzufügen** kannst du bis zu 10 Zählpunkte angeben.
 

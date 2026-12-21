@@ -54,6 +54,11 @@ Bevor du den Link verteilst, füll das Formular einmal selbst aus, mit deiner ei
 
 Danach kannst du den Link verteilen, zum Beispiel auf eurer Website oder per E-Mail.
 
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Den fertigen Link findest du auch direkt unter dem Schalter, mit einem Knopf zum Kopieren.
+
 Details: [Mitgliederregistrierung aktiv](06-admin-settings.md#mitgliederregistrierung-aktiv), [Was das Mitglied im Formular sieht](02-member-registration.md)
 
 ## 6. Anträge prüfen
