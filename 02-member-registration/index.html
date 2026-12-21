@@ -894,10 +894,14 @@
 <h2 id="schritt-6-zahlpunkte-angeben">Schritt 6: Zählpunkte angeben<a class="headerlink" href="#schritt-6-zahlpunkte-angeben" title="Permanent link">&para;</a></h2>
 <p><img alt="Zählpunkt-Eingabe" src="../images/register-form-metering-points.png" /></p>
 <p>Gib mindestens einen Zählpunkt an. Pro Zählpunkt-Eintrag erscheinen die Felder in zwei Zeilen — zuerst <strong>Richtung</strong> und <strong>Teilnahmefaktor</strong> in einer Zeile, darunter die volle <strong>Zählpunktnummer</strong>. Das ist Absicht: die Richtung bestimmt die Eingabe-Mask der Zählpunktnummer (siehe unten).</p>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Die Fünfergruppen in der Zählpunktnummer (siehe unten) sind noch nicht in der Produktiv-Umgebung verfügbar; dort steht die 20-stellige Zählpunktnummer noch in einem Block.</p>
+</div>
 <ul>
 <li><strong>Richtung</strong> — Verbraucher (Strom wird bezogen) oder Erzeuger (Strom wird eingespeist)</li>
 <li><strong>Teilnahmefaktor</strong> — prozentualer Anteil der Teilnahme an der EEG (Standard: 100 %)</li>
-<li><strong>Zählpunktnummer</strong> — 33-stellige Nummer im Format <code>AT...</code> in der offiziellen E-Control-Gruppierung <code>2-6-5-20</code> (steht auf deiner Stromrechnung). Die letzten 20 Stellen können Großbuchstaben und Ziffern enthalten.</li>
+<li><strong>Zählpunktnummer</strong> — 33-stellige Nummer im Format <code>AT...</code> (steht auf deiner Stromrechnung). Damit du sie leichter abgleichen kannst, ist sie im Feld in Gruppen geteilt: Ländercode, Netzbetreiber, Postleitzahl und danach die 20-stellige Zählpunktnummer in Fünfergruppen, zum Beispiel <code>AT 003100 00000 00000 00000 00990 02210</code>. Die Leerzeichen tippst du nicht selbst. Die letzten 20 Stellen können Großbuchstaben und Ziffern enthalten.</li>
 <li><strong>Prefix-Vorbelegung</strong>: Wenn deine EEG einen Zählpunkt-Prefix für die gewählte Richtung konfiguriert hat, ist dieser bereits eingetragen und kann nicht überschrieben werden — du tippst nur die individuellen letzten Stellen.</li>
 <li><strong>Auto-Pad</strong>: Wenn du das Eingabefeld verlässt und weniger Stellen als nötig eingetippt hast, werden fehlende Stellen automatisch mit führenden Nullen zwischen Prefix und deiner Eingabe ergänzt.</li>
 <li><strong>Richtungs-Wechsel</strong> löscht das Zählpunkt-Feld, damit der korrekte Prefix für die neue Richtung greifen kann.</li>
