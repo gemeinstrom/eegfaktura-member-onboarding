@@ -1810,11 +1810,8 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 </table>
 <p>Jedes Feld lässt sich entweder über den Color-Picker (Klick auf das farbige Vorschau-Quadrat) oder per direkter HEX-Eingabe ändern. Weitere neun abgeleitete Werte (Rahmen, Focus-Ring, gedämpfte Töne) berechnet das System automatisch aus deinen acht Farben.</p>
 <p>Die <strong>Schriftart</strong>-Auswahl steht direkt darunter: Sans-Serif (Standard Inter), Serif (Georgia), Monospace (SF Mono) oder System-UI (native Schrift des Endgeräts).</p>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Die Einstellung „Ecken“ ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p>Daneben wählst du die <strong>Ecken</strong>: Eckig (Standard), Leicht, Mittel oder Deutlich. Die Rundung gilt für Karten, Eingabefelder, Auswahllisten, Knöpfe und Hinweise auf der Mitglied-werden-Seite; Kontrollkästchen bleiben fast eckig. Lädst du danach eine Vorlage, bleibt die gewählte Rundung erhalten. Änderst du nur Schriftart oder Ecken und keine Farbe, bleiben die Farben der Vorlage unverändert.</p>
+<p><img alt="Auswahl Schriftart und Ecken" src="../images/admin-settings-eeg-brand-font-radius.png" /></p>
 <h4 id="live-vorschau-und-kontrast-check">Live-Vorschau und Kontrast-Check<a class="headerlink" href="#live-vorschau-und-kontrast-check" title="Permanent link">&para;</a></h4>
 <p>Eine <strong>Live-Vorschau</strong> unterhalb der Felder zeigt sofort, wie die Mitglied-werden-Seite aussehen wird, sobald du eine Farbe änderst. Daneben prüft ein <strong>Kontrast-Panel</strong> die drei kritischen WCAG-AA-Paare:</p>
 <ul>
@@ -1830,10 +1827,6 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <li><strong>EEG-Name</strong>: ersetzt im Kopf den Schriftzug „eegFaktura".</li>
 <li><strong>Footer</strong>: zeigt dezent „Powered by eegFaktura".</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>In der Produktiv-Umgebung zeigt der Footer „Powered by eegFaktura" noch nur, wenn die EEG ein eigenes Branding gesetzt hat.</p>
-</div>
 <h4 id="wo-wirkt-das-branding-nicht">Wo wirkt das Branding nicht?<a class="headerlink" href="#wo-wirkt-das-branding-nicht" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Die separate E-Mail-Bestätigungs-Seite (<code>/confirm-email</code>) zeigt weiter das Standard-Theme — sie erreicht das Mitglied über einen Link mit Token statt über eine RC-Nummer und kennt deshalb die EEG nicht.</li>

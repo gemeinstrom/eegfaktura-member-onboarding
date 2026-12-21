@@ -1106,14 +1106,10 @@
 <h2 id="erinnerung-zur-datenfreigabe">Erinnerung zur Datenfreigabe<a class="headerlink" href="#erinnerung-zur-datenfreigabe" title="Permanent link">&para;</a></h2>
 <p>Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online-Portal seines Netzbetreibers der Datenfreigabe für die EEG zustimmen. Vergisst es das, steht der Zählpunkt in eegFaktura auf „wartet auf Zustimmung" (<code>PENDING</code>). An diese Mitglieder kannst du eine Erinnerung schicken.</p>
 <p><strong>Nach „Aktivierung im Core prüfen":</strong> Warten bei Anträgen in <em>Bereit zur Aktivierung</em> oder <em>Aktiviert</em> noch Zählpunkte auf die Zustimmung, öffnet sich der Dialog <strong>„Datenfreigabe ausständig"</strong>. Er zeigt je Antrag das Mitglied, die betroffenen Zählpunkte und wie oft schon erinnert wurde. Alle Anträge, die jetzt erinnert werden dürfen, sind vorausgewählt. <strong>„Erinnerung senden"</strong> verschickt die Mail an die ausgewählten Mitglieder; danach steht bei jedem Antrag, ob sie rausging oder warum nicht.</p>
-<p><img alt="Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund" src="../images/admin-consent-reminder-list.png" /></p>
+<p><img alt="Dialog „Datenfreigabe ausständig“: ein Antrag ausgewählt, zwei gesperrt mit Grund, darunter der Abschnitt „Nur in eegFaktura (ohne Antrag)“" src="../images/admin-consent-reminder-list.png" /></p>
 <p><strong>Edition Pro:</strong> Das Senden der Erinnerung ist eine Pro-Funktion. In Standard erscheint der Dialog „Datenfreigabe ausständig“ trotzdem, damit du siehst, wer noch zustimmen muss — die Anträge sind aber nicht auswählbar („Erinnerung senden nur in der Edition Pro“), und im Antrag ist der Menü-Eintrag ausgegraut und mit <strong>Pro</strong> gekennzeichnet.</p>
 <p><strong>Aus dem Antrag:</strong> <strong>Erneut senden → Erinnerung Datenfreigabe</strong> schickt die Erinnerung an dieses eine Mitglied, wenn eegFaktura noch wartende Zählpunkte meldet.</p>
 <h3 id="mitglieder-die-nur-in-eegfaktura-angelegt-sind">Mitglieder, die nur in eegFaktura angelegt sind<a class="headerlink" href="#mitglieder-die-nur-in-eegfaktura-angelegt-sind" title="Permanent link">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
-<p>Diese Funktion ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
-</div>
 <p>Hast du Mitglieder direkt in eegFaktura angelegt, gibt es für sie keinen Antrag im Onboarding. In der Edition <strong>Pro</strong> zeigt der Dialog „Datenfreigabe ausständig“ sie in einem eigenen Abschnitt <strong>„Nur in eegFaktura (ohne Antrag)“</strong>: mit Name, Mitgliedsnummer, den wartenden Zählpunkten und wie oft schon erinnert wurde. Du wählst sie wie die Anträge aus; <strong>„Erinnerung senden“</strong> verschickt alles in einem Schritt. Der Dialog öffnet auch, wenn nur in diesem Abschnitt jemand wartet.</p>
 <ul>
 <li>Die Mail geht an die E-Mail-Adresse, die in eegFaktura beim Mitglied steht. Fehlt sie, ist die Zeile nicht auswählbar.</li>
