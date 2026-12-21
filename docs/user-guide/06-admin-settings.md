@@ -121,12 +121,13 @@ Ganz oben auf der Einstellungs-Seite steht die Karte **„Vertrag & Onboarding-S
 
 Gibt es eine neue Fassung von AGB und AVV, erscheint nach dem Anmelden ein Dialog. Er fasst die wichtigsten Änderungen zusammen, verlinkt AGB, AVV und Preisblatt und listet jede deiner EEGs, die noch nicht zugestimmt hat:
 
-- **Gebuchte EEG:** Du siehst die Preise beider Editionen und bestätigst die Edition deiner EEG. Mit den drei Bestätigungen unten (AGB, AVV, Vertretungsbefugnis) stimmst du mit **Zustimmen** zu. Hast du mehrere EEGs, stimmst du für jede einzeln zu.
-- **EEG ohne Buchung:** Der Dialog führt dich zur Buchung; dort stimmst du der neuen Fassung gleich mit zu.
+- **Bestätigungen:** Ganz oben setzt du einmal die drei Bestätigungen (AGB, AVV, Vertretungsbefugnis). Sie gelten für jedes **Zustimmen** darunter.
+- **Gebuchte EEG:** Du siehst die Preise beider Editionen, bestätigst die Edition deiner EEG und klickst **Zustimmen**. Hast du mehrere EEGs, stimmst du für jede einzeln zu, auch nur für einen Teil davon. Ist **Zustimmen** noch grau, steht daneben, was fehlt.
+- **EEGs ohne Buchung** stehen gesammelt in einer Zeile „Noch nicht gebucht“. Ab dem 1. Jänner 2027 nimmt ihr Anmeldeformular erst nach der Buchung wieder Anträge an, und Statusänderungen sind gesperrt. Ein Klick auf den Namen führt zur Buchung in den Einstellungen, dort stimmst du der neuen Fassung gleich mit zu.
 
-**Später** schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit **Jetzt ansehen** öffnest du den Dialog wieder.
+**Später** schließt den Dialog. Ein gelber Streifen oben erinnert weiter daran; mit **Jetzt ansehen** öffnest du den Dialog wieder. Eine EEG ohne Buchung, deren Anmeldeformular ausgeschaltet ist, zählt im Streifen nicht mit und öffnet den Dialog nicht von selbst: Sie steht nur in der Zeile „Noch nicht gebucht“.
 
-Ab dem 1. Jänner 2027 sind für eine EEG ohne Zustimmung keine Statusänderungen mehr möglich: Anträge kannst du ansehen, bearbeiten, exportieren und löschen, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular nimmt weiter Anträge an. Statt der Status-Buttons steht im Antrag ein Hinweis mit **Jetzt bestätigen**; der gelbe Streifen nennt die Sperre ebenfalls. Sobald du zustimmst, geht alles sofort wieder. Die Aktivierungs-Prüfung prüft die Anträge gesperrter EEGs nicht und nennt sie in einer Meldung; die Liste „Datenfreigabe ausständig“ bekommst du trotzdem.
+Ab dem 1. Jänner 2027 sind für eine EEG ohne Zustimmung keine Statusänderungen mehr möglich: Anträge kannst du ansehen, bearbeiten, exportieren und löschen, aber nicht mehr prüfen, übernehmen oder aktivieren. Das Anmeldeformular einer gebuchten EEG nimmt weiter Anträge an. Statt der Status-Buttons steht im Antrag ein Hinweis mit **Jetzt bestätigen**; der gelbe Streifen nennt die Sperre ebenfalls. Sobald du zustimmst, geht alles sofort wieder. Die Aktivierungs-Prüfung prüft die Anträge gesperrter EEGs nicht und nennt sie in einer Meldung; die Liste „Datenfreigabe ausständig“ bekommst du trotzdem.
 
 Nach der Zustimmung bekommst du einen Beleg per E-Mail (an die Kontaktadresse der EEG und an dich). Er nennt die Fassungen samt Prüfsumme, die Edition und die Preise. Du kannst ihn jederzeit über **Beleg (PDF)** auf der Karte herunterladen.
 

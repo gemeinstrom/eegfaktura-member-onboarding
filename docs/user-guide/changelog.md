@@ -6,6 +6,13 @@
 
 ## Dezember 2026
 
+**Zustimmungsdialog übersichtlicher**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderung ist noch nicht in der Produktiv-Umgebung verfügbar.
+
+Die drei Bestätigungen (AGB, AVV, Vertretungsbefugnis) stehen jetzt oben im Dialog statt unter der letzten EEG. Ist **Zustimmen** noch grau, steht daneben, was fehlt. EEGs ohne Buchung stehen gesammelt in einer Zeile „Noch nicht gebucht“. Ist ihr Anmeldeformular ausgeschaltet, zählen sie im gelben Streifen nicht mehr mit. Siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
+
 **Hinweis bei kostenloser Nutzung**
 
 Hat deine EEG mit dem Plattform-Betreiber eine kostenlose Nutzung vereinbart, steht im Reiter **Rechnungen** „Eure EEG nutzt die Plattform kostenlos.“ statt der Kosten-Vorschau. Siehe [Rechnungen](06-admin-settings.md#plattform-abrechnungs-rechnungen).
