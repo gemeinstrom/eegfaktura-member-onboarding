@@ -741,10 +741,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#acht-farbfelder-schriftart" class="md-nav__link">
+  <a href="#acht-farbfelder-schriftart-und-ecken" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Acht Farbfelder + Schriftart
+        Acht Farbfelder, Schriftart und Ecken
       
     </span>
   </a>
@@ -1765,7 +1765,7 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 </table>
 <p>Die shadcn-Themes sind auf das Card-auf-Background-Layout dieses Formulars zugeschnitten — anders als z. B. Material 3, das mit Elevation/Schatten arbeitet, trennt shadcn die Card-Schicht durch einen leicht verschobenen Hintergrund-Ton sichtbar vom Body. Die Dark-Mode-Klassiker sind die bisherigen vier Presets — sie sind als Vorlage weiterhin verfügbar, der frühere getrennte „Preset"-Tab ist entfallen.</p>
 <p>Alle 22 Vorlagen sind auf WCAG-AA-konformen Kontrast in den drei kritischen Paaren (Hauptfarbe / Text-auf-Hauptfarbe, Akzent / Text-auf-Akzent, Text / Hintergrund) konstruiert und werden bei jedem Build automatisch gegen den Kontrast-Validator gegengeprüft.</p>
-<h4 id="acht-farbfelder-schriftart">Acht Farbfelder + Schriftart<a class="headerlink" href="#acht-farbfelder-schriftart" title="Permanent link">&para;</a></h4>
+<h4 id="acht-farbfelder-schriftart-und-ecken">Acht Farbfelder, Schriftart und Ecken<a class="headerlink" href="#acht-farbfelder-schriftart-und-ecken" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -1810,6 +1810,11 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 </table>
 <p>Jedes Feld lässt sich entweder über den Color-Picker (Klick auf das farbige Vorschau-Quadrat) oder per direkter HEX-Eingabe ändern. Weitere neun abgeleitete Werte (Rahmen, Focus-Ring, gedämpfte Töne) berechnet das System automatisch aus deinen acht Farben.</p>
 <p>Die <strong>Schriftart</strong>-Auswahl steht direkt darunter: Sans-Serif (Standard Inter), Serif (Georgia), Monospace (SF Mono) oder System-UI (native Schrift des Endgeräts).</p>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Die Einstellung „Ecken“ ist noch nicht in der Produktiv-Umgebung verfügbar.</p>
+</div>
+<p>Daneben wählst du die <strong>Ecken</strong>: Eckig (Standard), Leicht, Mittel oder Deutlich. Die Rundung gilt für Karten, Eingabefelder, Auswahllisten, Knöpfe und Hinweise auf der Mitglied-werden-Seite; Kontrollkästchen bleiben fast eckig. Lädst du danach eine Vorlage, bleibt die gewählte Rundung erhalten. Änderst du nur Schriftart oder Ecken und keine Farbe, bleiben die Farben der Vorlage unverändert.</p>
 <h4 id="live-vorschau-und-kontrast-check">Live-Vorschau und Kontrast-Check<a class="headerlink" href="#live-vorschau-und-kontrast-check" title="Permanent link">&para;</a></h4>
 <p>Eine <strong>Live-Vorschau</strong> unterhalb der Felder zeigt sofort, wie die Mitglied-werden-Seite aussehen wird, sobald du eine Farbe änderst. Daneben prüft ein <strong>Kontrast-Panel</strong> die drei kritischen WCAG-AA-Paare:</p>
 <ul>
@@ -1823,8 +1828,12 @@ Wenn du einen Antrag bereits per Import-Button verarbeitet hast und die Mitglied
 <ul>
 <li><strong>EEG-Logo</strong>: das aus eegFaktura synchronisierte Logo erscheint rechts im Kopf; links steht der EEG-Name aus der Stammdaten-Synchronisation. Ohne Logo bleibt das Standard-Blitz-Icon.</li>
 <li><strong>EEG-Name</strong>: ersetzt im Kopf den Schriftzug „eegFaktura".</li>
-<li><strong>Footer</strong>: zeigt dezent „Powered by eegFaktura", sobald die EEG ein eigenes Branding gesetzt hat.</li>
+<li><strong>Footer</strong>: zeigt dezent „Powered by eegFaktura".</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>In der Produktiv-Umgebung zeigt der Footer „Powered by eegFaktura" noch nur, wenn die EEG ein eigenes Branding gesetzt hat.</p>
+</div>
 <h4 id="wo-wirkt-das-branding-nicht">Wo wirkt das Branding nicht?<a class="headerlink" href="#wo-wirkt-das-branding-nicht" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Die separate E-Mail-Bestätigungs-Seite (<code>/confirm-email</code>) zeigt weiter das Standard-Theme — sie erreicht das Mitglied über einen Link mit Token statt über eine RC-Nummer und kennt deshalb die EEG nicht.</li>
