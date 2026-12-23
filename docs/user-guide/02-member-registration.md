@@ -77,7 +77,7 @@ Wenn deine EEG dieses Feature nicht aktiviert hat, ist der Block ausgeblendet un
 
 ![Bankverbindung](images/register-form-bankverbindung.png)
 
-Gib deine IBAN und den **Kontowortlaut** an (der Name, wie er exakt auf dem Konto- bzw. Bankauszug steht — bei abweichender Schreibweise weist die Bank die Lastschrift zurück). Mit dem Setzen des Häkchens bei **SEPA-Lastschriftmandat** erteilst du der EEG die Erlaubnis, Beiträge einzuziehen.
+Gib deine IBAN und den **Kontowortlaut** an (der Name, wie er exakt auf dem Konto- bzw. Bankauszug steht — bei abweichender Schreibweise weist die Bank die Lastschrift zurück). Mit dem Häkchen darunter bestätigst du die Kontodaten und erlaubst der EEG, Beiträge einzuziehen. Je nach EEG ist dieses Häkchen freiwillig.
 
 > **Hinweis:** IBANs aus allen SEPA-Ländern werden akzeptiert (AT, DE, CH, etc.).
 
@@ -87,10 +87,10 @@ Gib deine IBAN und den **Kontowortlaut** an (der Name, wie er exakt auf dem Kont
 
 ![Zählpunkt-Eingabe](images/register-form-metering-points.png)
 
-Gib mindestens einen Zählpunkt an. Pro Zählpunkt-Eintrag erscheinen die Felder in zwei Zeilen — zuerst **Richtung** und **Teilnahmefaktor** in einer Zeile, darunter die volle **Zählpunktnummer**. Das ist Absicht: die Richtung bestimmt die Eingabe-Mask der Zählpunktnummer (siehe unten).
+Gib mindestens einen Zählpunkt an. Wähle zuerst die **Richtung**, danach trägst du die Zählpunktnummer ein.
 
 - **Richtung** — Verbraucher (Strom wird bezogen) oder Erzeuger (Strom wird eingespeist)
-- **Teilnahmefaktor** — prozentualer Anteil der Teilnahme an der EEG (Standard: 100 %)
+- **Faktor** (Teilnahmefaktor) — prozentualer Anteil der Teilnahme an der EEG (Standard: 100 %)
 - **Zählpunktnummer** — 33-stellige Nummer im Format `AT...` (steht auf deiner Stromrechnung). Damit du sie leichter abgleichen kannst, ist sie im Feld in Gruppen geteilt: Ländercode, Netzbetreiber, Postleitzahl und danach die 20-stellige Zählpunktnummer in Fünfergruppen, zum Beispiel `AT 003100 00000 00000 00000 00990 02210`. Die Leerzeichen tippst du nicht selbst. Die letzten 20 Stellen können Großbuchstaben und Ziffern enthalten.
   - **Prefix-Vorbelegung**: Wenn deine EEG einen Zählpunkt-Prefix für die gewählte Richtung konfiguriert hat, ist dieser bereits eingetragen und kann nicht überschrieben werden — du tippst nur die individuellen letzten Stellen.
   - **Auto-Pad**: Wenn du das Eingabefeld verlässt und weniger Stellen als nötig eingetippt hast, werden fehlende Stellen automatisch mit führenden Nullen zwischen Prefix und deiner Eingabe ergänzt.
@@ -103,9 +103,8 @@ Gib mindestens einen Zählpunkt an. Pro Zählpunkt-Eintrag erscheinen die Felder
 - **Verbrauch Vorjahr / Verbrauch Prognose (kWh)** *(nur bei Verbraucher-Zählpunkten)*
 - **Einspeise-Prognose (kWh/Jahr)** *(nur bei Erzeuger-Zählpunkten)*
 - **PV-Leistung (kWp)** und **WR-Leistung (kW)** *(nur bei PV-Erzeugern, sofern die EEG die Felder konfiguriert hat)* — installierte Spitzenleistung der Anlage und Leistung des Wechselrichters
-- **PV-Leistung (kWp)** *(nur bei Erzeuger-Zählpunkten mit Erzeugungsform PV)*
 - **Einspeiselimit** *(nur bei PV-Erzeugern)* — Checkbox „Einspeiselimit vorhanden". Bei Ja erscheint ein Eingabefeld für den maximalen Einspeisewert in kW. Hintergrund: manche Netzanschlüsse sind leistungstechnisch beschränkt, sodass nur ein Teil der erzeugten PV-Leistung tatsächlich ins Netz eingespeist werden darf.
-- **Abweichende Adresse** *(optional)* — Checkbox einblendet vier Adressfelder, wenn der Zählpunkt nicht an deiner Wohnadresse liegt. Alle vier Felder müssen ausgefüllt werden, sobald die Checkbox aktiviert ist.
+- **Abweichende Adresse** *(optional)* — das Häkchen blendet vier Adressfelder ein, wenn der Zählpunkt nicht an deiner Wohnadresse liegt. Alle vier Felder müssen ausgefüllt werden, sobald die Checkbox aktiviert ist.
 
 **Am Handy** ist das Feld zu schmal für die ganze Zählpunktnummer. Darunter steht sie deshalb noch einmal vollständig, damit du sie mit der Stromrechnung vergleichen kannst. Hat deine EEG einen Prefix vorbelegt, steht er dort schon vor deiner Eingabe.
 
@@ -129,8 +128,6 @@ Nach der Zählpunkt-Eingabe erscheint — sofern deine EEG die zugehörigen Feld
 - **Verbraucher-Zählpunkt vorhanden:** „Personen im Haushalt", „Wärmepumpe vorhanden", „E-Auto vorhanden" (+ optional „Anzahl E-Fahrzeuge" und „Jahres-Kilometer", falls E-Auto = Ja), „Warmwasser elektrisch (Boiler)"
 - Bei reinen Erzeuger-Anträgen werden diese Verbraucher-Felder ausgeblendet.
 
-> **Hinweis:** Die früheren Felder „Verbrauch Vorjahr/Prognose", „Einspeisung Prognose" und „PV-Leistung (kWp)" werden jetzt **pro Zählpunkt** abgefragt — direkt im jeweiligen Zählpunkt-Block des Formulars, nicht mehr hier im allgemeinen Abschnitt. Bei mehreren Verbraucher- oder Erzeuger-Zählpunkten gibt es entsprechend mehrere Eingaben.
-
 ### Zusatzinformation (nur bei aktivierten EEGs)
 
 Hat deine EEG das Feld eingeblendet, steht direkt vor den Einwilligungen ein Textfeld **Zusatzinformation**. Dort trägst du ein, was du mit deiner EEG vereinbart hast, zum Beispiel eine Depotzahlung. Du kannst mehrere Zeilen schreiben, höchstens 2000 Zeichen. Ist das Feld mit Stern (*) markiert, ist es Pflicht. Der Text erscheint in deiner Eingangsbestätigung und später auf deiner Beitrittsbestätigung.
@@ -152,22 +149,23 @@ Stellt deine EEG eine Rückfrage, siehst du beim Bearbeiten über den Link aus d
 
 Nach der Einreichung erhältst du eine **Bestätigungs-E-Mail** mit deiner Antragsnummer (Format `<RC>-<Jahr>-<NNNN>`, z. B. `RC123456-2026-0001`). Die E-Mail enthält zusätzlich:
 
-* eine PDF-Zusammenfassung deiner Angaben,
+* eine Übersicht deiner Angaben im Mailtext,
+* je nach EEG das SEPA-Mandat und die Beitrittserklärung als PDF zum Unterschreiben,
 * eine Identifikations-Fußzeile mit deiner EEG, damit du die Mail eindeutig zuordnen kannst,
 * eine **Reply-To**-Adresse, über die du direkt mit deiner EEG in Kontakt treten kannst (Antworten gehen nicht an ein „noreply"-Postfach).
 
 ## Schritt 9: E-Mail-Adresse bestätigen (nur bei aktivierten EEGs)
 
-Wenn deine EEG das Feature **„E-Mail-Bestätigung erforderlich"** aktiviert hat, enthält deine Bestätigungs-Mail zusätzlich einen gelben Hinweisblock mit einem Button **„E-Mail-Adresse bestätigen"**. Der Link ist 30 Tage gültig. Erst nach dem Klick wird dein Antrag von der EEG bearbeitet.
+Wenn deine EEG verlangt, dass du deine E-Mail-Adresse bestätigst, enthält deine Bestätigungs-Mail zusätzlich einen gelben Hinweisblock mit einem Button **„E-Mail-Adresse bestätigen"**. Der Link ist 30 Tage gültig. Erst nach dem Klick wird dein Antrag von der EEG bearbeitet.
 
 In diesem Fall zeigt die Erfolgsmeldung direkt nach dem Einreichen den Hinweis **„Bitte prüfe jetzt dein E-Mail-Postfach und bestätige deine E-Mail-Adresse über den zugesandten Link."** statt der Standard-Meldung „wird nun von unserem Team geprüft".
 
-Ist das Feature in deiner EEG deaktiviert, entfällt dieser Schritt — der Antrag geht direkt in die Bearbeitung.
+Verlangt deine EEG das nicht, entfällt dieser Schritt — der Antrag geht direkt in die Bearbeitung.
 
 ## Was passiert nach der Einreichung?
 
 Dein Antrag wird nun vom EEG-Betreiber geprüft. Mögliche nächste Schritte:
 
-- **Rückfragen:** Der EEG-Betreiber kann dich um Ergänzungen bitten. Du erhältst eine E-Mail mit den Rückfragen und einem Button **„Antrag online bearbeiten"**. Über diesen Link öffnest du deinen Antrag mit allen bisherigen Angaben bereits vorausgefüllt, korrigierst die gewünschten Stellen und sendest ihn erneut ab — es entsteht kein neuer Antrag. Nach dem Absenden geht dein Antrag wieder in die Prüfung. (Der Link funktioniert nur, solange dein Antrag in Bearbeitung ist; sobald er geprüft/genehmigt wurde, ist er nicht mehr über diesen Link änderbar.)
+- **Rückfragen:** Der EEG-Betreiber kann dich um Ergänzungen bitten. Du erhältst eine E-Mail mit den Rückfragen und einem Button **„Antrag online bearbeiten"**. Über diesen Link öffnest du deinen Antrag mit allen bisherigen Angaben bereits vorausgefüllt, korrigierst die gewünschten Stellen und sendest ihn erneut ab — es entsteht kein neuer Antrag. Nach dem Absenden geht dein Antrag wieder in die Prüfung. (Der Link funktioniert, bis du den Antrag erneut abgesendet hast.)
 - **Genehmigung:** Dein Antrag wird genehmigt und in eegFaktura importiert.
 - **Ablehnung:** In Ausnahmefällen kann ein Antrag abgelehnt werden.

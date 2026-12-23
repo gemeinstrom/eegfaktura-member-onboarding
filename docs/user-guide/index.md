@@ -56,7 +56,7 @@ sequenceDiagram
 | Rolle | Zugang | Berechtigungen |
 |-------|--------|----------------|
 | **Mitglied** | Öffentlicher Registrierungslink | Antrag einreichen, Rückfragen beantworten |
-| **EEG-Betreiber** | Admin-Oberfläche (Keycloak-Login) | Anträge prüfen, Status ändern, in eegFaktura importieren |
+| **EEG-Betreiber** | Admin-Oberfläche (Anmeldung mit dem eegFaktura-Zugang) | Anträge prüfen, Status ändern, in eegFaktura importieren |
 
 ## Antragsstatus im Überblick
 
@@ -75,7 +75,7 @@ stateDiagram-v2
     email_confirmed --> under_review
 
     under_review --> needs_info: Rückfragen
-    needs_info --> under_review: Mitglied antwortet
+    needs_info --> submitted: Mitglied antwortet
     under_review --> rejected
     under_review --> approved
 
@@ -96,20 +96,20 @@ stateDiagram-v2
     imported --> ready_for_activation: auto (für alle Einzugsarten)
     ready_for_activation --> activated: manuell ODER<br/>Batch-Aktivierung
 
-    activated --> [*]: Endzustand
+    activated --> ready_for_activation: Aktivierung<br/>zurücksetzen
 
     note right of imported
         transient — Server<br/>routet sofort weiter
     end note
 ```
 
-Für Korrekturen gibt es mehrere Rückwege (jeweils mit Pflicht-Begründung, keiner berührt den eegFaktura-Core): aus `imported` / `ready_for_activation` führt **Import zurücksetzen** nach `approved`; aus `activated` holt **Aktivierung zurücksetzen** den Antrag nach `imported` zurück (Mitgliedsnummer + Core-Teilnehmer-ID bleiben); aus `imported` führt **Auf Prüfung zurücksetzen** ganz zurück nach `under_review`. Siehe [Statusverwaltung](05-admin-status.md#import-zurucksetzen-imported-ready_for_activation-approved).
+Für Korrekturen gibt es mehrere Rückwege (jeweils mit Pflicht-Begründung, keiner berührt den eegFaktura-Core): aus `imported` / `ready_for_activation` führt **Import zurücksetzen** nach `approved`; aus `activated` holt **Aktivierung zurücksetzen** den Antrag nach `ready_for_activation` zurück (Mitgliedsnummer + Core-Teilnehmer-ID bleiben); aus `imported` / `ready_for_activation` führt **Auf Prüfung zurücksetzen** ganz zurück nach `under_review`. Siehe [Statusverwaltung](05-admin-status.md#import-zurucksetzen-imported-ready_for_activation-approved).
 
 Details zu den einzelnen Übergängen:
 
-* `submitted → email_confirmed`: nur wenn die EEG **E-Mail-Bestätigung erforderlich** aktiviert hat — Mitglied klickt den Bestätigungs-Link in der Willkommens-Mail.
+* `submitted → email_confirmed`: nur wenn die EEG **E-Mail-Adresse bestätigen** aktiviert hat — Mitglied klickt den Bestätigungs-Link in der Willkommens-Mail.
 * `import_failed → approved`: nach Fehlerbehebung kann der Import erneut versucht werden.
-* `imported` ist **transient** (nur Millisekunden) — der Server transitioniert sofort weiter nach `ready_for_activation`, unabhängig von der Einzugsart. Wenn der Antrag für eine spätere B2B-Umstellung vorgesehen ist (Toggle „Mitglied für Umstellung auf B2B vorbereiten" oder Einzugsart=B2B), enthält die Mandat-Mail zusätzlich ein Firmenlastschrift-PDF — der spätere Wechsel auf SEPA-B2B passiert manuell im eegFaktura-Core nach der Bank-Bestätigung.
+* `imported` ist **transient** (nur Millisekunden) — der Server transitioniert sofort weiter nach `ready_for_activation`, unabhängig von der Einzugsart. Wenn der Antrag für eine spätere B2B-Umstellung vorgesehen ist (Toggle „Mitglied für Umstellung auf B2B vorbereiten" oder Einzugsart=B2B), enthält die Mandat-Mail ein Firmenlastschrift-Mandat: bei der Umstellung zusätzlich zum Basis-Mandat, bei Einzugsart B2B nur dieses. Bei der Umstellung änderst du den SEPA-Typ nach der Bank-Bestätigung in eegFaktura.
 * `ready_for_activation → activated`: Admin klickt manuell „Als aktiv markieren" ODER nutzt den Batch-Button „Aktivierung im Core prüfen" in der Antragsliste.
 * `activated → ready_for_activation`: über die Aktion **Aktivierung zurücksetzen** (z. B. bei irrtümlicher Aktivierung). Der Antrag ist von dort wieder aktivierbar (manuell oder über die Core-Prüfung). Reine Onboarding-Buchhaltung — Mitgliedsnummer und Core-Teilnehmer-ID bleiben, der Core wird nicht berührt.
 * `imported / ready_for_activation → approved`: über die Aktion **Import zurücksetzen** in der Detailansicht.
@@ -127,4 +127,4 @@ Details zu den einzelnen Übergängen:
 | `imported` | Erfolgreich in eegFaktura importiert (transient, Auto-Routing direkt danach) |
 | `import_failed` | Import fehlgeschlagen, kann wiederholt werden |
 | `ready_for_activation` | Bereit zur finalen Aktivierung in der EEG |
-| `activated` | Aktives Mitglied — Endzustand |
+| `activated` | Aktives Mitglied, der Antrag ist abgeschlossen |

@@ -6,7 +6,7 @@ Du brauchst nur deinen **eegFaktura-Zugang**. Das Onboarding verwendet dieselbe 
 
 Der Zugang muss deiner EEG zugeordnet sein. Siehst du deine EEG in eegFaktura, ist das bereits der Fall.
 
-Hast du noch keinen eegFaktura-Zugang oder fehlt darin deine EEG, wende dich an die Stelle, die deinen eegFaktura-Zugang eingerichtet hat. Technisch steht die Zuordnung im Attribut `tenant` deines Benutzers, mit den RC-Nummern deiner EEGs.
+Hast du noch keinen eegFaktura-Zugang oder fehlt darin deine EEG, wende dich an die Stelle, die deinen eegFaktura-Zugang eingerichtet hat.
 
 ## Anmeldung
 

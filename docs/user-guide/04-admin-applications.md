@@ -20,12 +20,12 @@ Rechts oben in der Übersicht stehen dir zwei Aktionen zur Verfügung:
 Nach „Aktivierung im Core prüfen" kann sich die Liste **„Datenfreigabe ausständig"** öffnen, siehe [unten](#erinnerung-zur-datenfreigabe).
 
 Die Tabelle zeigt:
-- **Referenznummer** — eindeutige Kennung des Antrags
+- **Referenz** — Referenznummer, die eindeutige Kennung des Antrags
 - **Name** — Mitgliedsname oder Firmenname
 - **E-Mail** — Kontaktadresse des Mitglieds
-- **EEG** — Kurzform der zugehörigen EEG (z. B. `EEG-Test`). Bei Hover über die Zelle erscheint die vollständige Referenznummer als Tooltip. Sobald die Kurzform noch nicht aus eegFaktura synchronisiert wurde, zeigt die Spalte die reine Referenznummer als Fallback. Die Sortierung der Spalte erfolgt weiterhin nach der Referenznummer.
+- **EEG** — Kurzform der zugehörigen EEG (z. B. `EEG-Test`). Fährst du mit der Maus darüber, erscheint die RC-Nummer. Solange die Kurzform noch nicht aus eegFaktura übernommen wurde, zeigt die Spalte die RC-Nummer. Sortiert wird nach der RC-Nummer.
 - **Status** — aktueller Bearbeitungsstand
-- **Eingereicht am** — Datum und Uhrzeit der Einreichung (Anzeige in Europe/Vienna)
+- **Eingereicht am** — Datum der Einreichung
 
 Die Mitgliedsnummer ist nicht in der Liste, sondern erst in der Detailansicht eines Antrags sichtbar (sie wird erst beim Import vergeben und kann alphanumerisch sein, z. B. `A005`).
 
@@ -53,19 +53,18 @@ Die Mitgliedsnummer ist nicht in der Liste, sondern erst in der Detailansicht ei
 |---|---|
 | **In Bearbeitung** | Setzt alle ausgewählten Anträge auf `under_review`. Übersprungen werden Anträge, die diesen Übergang nicht erlauben. |
 | **Genehmigen** | Setzt alle erlaubten Anträge auf `approved`. |
-| **Ablehnen** | Setzt alle erlaubten Anträge auf `rejected` — eine Begründung wird abgefragt und am Antrag protokolliert. |
-| **Datenweiterleitung** | Startet einen Datenexport-Job für die ausgewählten Anträge (siehe Einstellungen → [Datenweiterleitung](06-admin-settings.md#datenweiterleitung)). |
+| **Ablehnen** | Setzt alle erlaubten Anträge auf `rejected` — eine Begründung wird abgefragt und am Antrag protokolliert. **Jedes betroffene Mitglied bekommt die Ablehnungs-Mail mit dieser Begründung;** abwählen kannst du das nur beim Ablehnen im einzelnen Antrag. |
+| **Datenweiterleitung** | *(Pro)* Startet einen Datenexport für die ausgewählten Anträge. Alle müssen zur selben EEG gehören (siehe Einstellungen → [Datenweiterleitung](06-admin-settings.md#datenweiterleitung)). |
 | **Auswahl aufheben** | Setzt die Auswahl zurück. |
 
-Ein Toast zeigt nach der Aktion, wie viele Anträge tatsächlich umgesetzt wurden und wie viele übersprungen wurden (z. B. weil sie schon im Zielstatus waren).
+Nach der Aktion steht über der Liste, wie viele Anträge verarbeitet und wie viele übersprungen wurden (z. B. weil sie schon im Zielstatus waren). Pro Aktion sind höchstens 50 Anträge möglich.
 
 ## Sortieren
 
 Klicke auf eine Spaltenüberschrift, um die Liste nach dieser Spalte zu sortieren:
 
-* Erster Klick → aufsteigend (Pfeil ↑)
-* Zweiter Klick → absteigend (Pfeil ↓)
-* Dritter Klick → Standardsortierung (Pfeil ↕)
+* Erster Klick → absteigend (Pfeil ↓), bei Datumsspalten also die neuesten zuerst
+* Jeder weitere Klick wechselt zwischen aufsteigend (Pfeil ↑) und absteigend
 
 Die aktuelle Sortierung wird im Link in der Adressleiste mitgeführt, sodass du sortierte Ansichten teilen oder als Lesezeichen speichern kannst.
 
@@ -87,18 +86,19 @@ Die Aktionsleiste oben rechts gruppiert Aktionen in drei Dropdowns plus einzelne
 |--------|---------------------|----------------|
 | **Excel** | Herunterladen | ab Status *Genehmigt* |
 | **Beitrittsbestätigung** | Herunterladen | ab Status *Genehmigt* |
-| **Beitrittserklärung** | Herunterladen | jederzeit, auch ohne Vorstands-Genehmigungs-Workflow |
+| **Beitrittserklärung** | Herunterladen | ab dem Einreichen, auch ohne Vorstands-Genehmigungs-Workflow |
+| **SEPA-Mandat** | Herunterladen | bei Anträgen mit Lastschrift (Einzugsart Core oder B2B) |
 | **SEPA-Mandat / Beitrittsbestätigung / Beitrittserklärung** | Nach eegFaktura hochladen | Ab Status *Importiert* (gleiche Dokumente wie unter „Herunterladen"; die Beitrittserklärung nur bei Status *Aktiviert* + Vorstands-Genehmigungs-Workflow), siehe [unten](#dokumente-nach-eegfaktura-hochladen) |
 | **Bestätigungs-Mail** *(oder „Bestätigungs-Link" bei pendender E-Mail-Bestätigung)* | Erneut senden | jederzeit |
 | **Info-Anforderung** | Erneut senden | Status *Info benötigt* |
 | **Erinnerung Datenfreigabe** | Erneut senden | Status *Bereit zur Aktivierung* oder *Aktiviert*, siehe [unten](#erinnerung-zur-datenfreigabe) |
 | **SEPA-Mandat** | Erneut senden | Status *Aktiviert* |
 | **Stammdaten abgleichen** | Top-Level | Status *Aktiviert* (greift auf den Faktura-Core zu) |
-| **Datenweiterleitung** | Top-Level | jederzeit |
+| **Datenweiterleitung** *(Pro)* | Top-Level | jederzeit |
 | **Löschen** | Top-Level (destruktiv) | Status *Entwurf* oder *Abgelehnt* |
-| **Bearbeiten** | Top-Level (primär) | Status *Eingereicht* / *In Prüfung* / *Rückfrage* / *Genehmigt* / *Import fehlgeschlagen* |
+| **Bearbeiten** | Top-Level (primär) | Status *Eingereicht* / *In Bearbeitung* / *Info benötigt* / *Genehmigt* / *Import fehlgeschlagen* |
 | **Import zurücksetzen** | Status-Block (destruktiv) | Status *Importiert* / *Bereit zur Aktivierung* — bringt den Antrag zurück auf *Genehmigt*, damit erneut importiert werden kann |
-| **Auf Prüfung zurücksetzen** | Status-Block (destruktiv) | Status *Importiert* oder *Bereit zur Aktivierung* — bringt den Antrag zurück auf *In Prüfung*. Geeignet wenn der Antrag inhaltlich verworfen werden soll: nach diesem Schritt erreichbar ist *Ablehnen*. Mitgliedsnummer und alle Import-Verknüpfungen werden genullt. |
+| **Auf Prüfung zurücksetzen** | Status-Block (destruktiv) | Status *Importiert* oder *Bereit zur Aktivierung* — bringt den Antrag zurück auf *In Bearbeitung*. Geeignet wenn der Antrag inhaltlich verworfen werden soll: nach diesem Schritt erreichbar ist *Ablehnen*. Mitgliedsnummer und alle Import-Verknüpfungen werden genullt. |
 | **Aktivierung zurücksetzen** | Status-Block (destruktiv) | Status *Aktiviert* — bringt den Antrag zurück auf *Bereit zur Aktivierung*. Geeignet wenn die Aktivierung versehentlich passiert ist (manueller Klick oder Auto-Aktivierungs-Check trotz fehlender Core-Aktivität). Von dort ist der Antrag jederzeit wieder aktivierbar (manuell oder über die Core-Prüfung). Mitgliedsnummer + Core-Verknüpfung bleiben erhalten. |
 
 **Info-Anforderung erneut senden:** Reagiert ein Mitglied nicht auf deine Rückfrage, öffnet **Erneut senden → Info-Anforderung …** einen Dialog mit dem Text deiner letzten Rückfrage. Du kannst ihn unverändert abschicken oder vorher anpassen; das Mitglied bekommt dieselbe Mail wie beim ersten Mal, samt Link zum Bearbeiten des Antrags. Der gesendete Text gilt danach als letzte Rückfrage und steht so in der Antragsansicht. Jeder Versand steht im Verlauf des Antrags („Info-Anforderung erneut gesendet“, bei geändertem Text mit dem neuen Text).
@@ -205,7 +205,7 @@ Als Admin kannst du folgende Felder direkt korrigieren:
 - Persönliche Daten und Adresse
 - IBAN und Kontoinhaber
 - Zählpunkte
-- **Zusatzangaben** — Beitrittsdatum, Personen im Haushalt, Wärmepumpe, Warmwasser elektrisch, E-Auto (inkl. Anzahl + Jahres-km), Genossenschaftsanteile, Netzbetreiber-Vollmacht. Es werden nur die Felder angezeigt, die in den EEG-Einstellungen unter „Formular-Felder" auf „Optional", „Pflicht" oder „Nur Admin" stehen. Ein Feld mit Status „Ausgeblendet" erscheint weder im Mitglieder-Formular noch im Admin-Edit-Dialog — soll ein hidden-Feld vom Admin pflegbar werden, setze es in den Einstellungen auf „Nur Admin". Beim Deaktivieren des E-Auto-Toggles werden Anzahl und Jahres-Kilometer serverseitig gelöscht. Der Zeitstempel der Netzbetreiber-Vollmacht wird beim ersten Setzen serverseitig vergeben; ein nachträgliches Entfernen des Toggles ändert die Audit-Spur nicht.
+- **Zusatzangaben** — Beitrittsdatum, Personen im Haushalt, Wärmepumpe, Warmwasser elektrisch, E-Auto (inkl. Anzahl + Jahres-km), Genossenschaftsanteile, Netzbetreiber-Vollmacht. Es werden nur die Felder angezeigt, die in den EEG-Einstellungen unter „Formular-Felder" auf „Optional", „Pflichtfeld" oder „Admin-Vorgabe" stehen. Ein Feld auf „Ausblenden" erscheint weder im Beitrittsformular noch im Dialog **Bearbeiten**. Willst du es nur selbst pflegen, setze es in den Einstellungen auf „Admin-Vorgabe". Beim Deaktivieren des E-Auto-Toggles werden Anzahl und Jahres-Kilometer serverseitig gelöscht. Der Zeitstempel der Netzbetreiber-Vollmacht wird beim ersten Setzen serverseitig vergeben; ein nachträgliches Entfernen des Toggles ändert die Audit-Spur nicht.
 - Admin-Notiz (interne Anmerkungen)
 
 Klicke auf **Bearbeiten**, nimm die Änderungen vor und speichere.
@@ -214,7 +214,7 @@ Klicke auf **Bearbeiten**, nimm die Änderungen vor und speichere.
 
 Im Dialog **Bearbeiten** gibt es über der Admin-Notiz immer das mehrzeilige Feld **Zusatzinformation** (höchstens 2000 Zeichen), auch wenn das Feld im Beitrittsformular ausgeblendet ist. Dort hältst du individuelle Absprachen mit dem Mitglied fest, zum Beispiel: „Teilnahmefaktor 50 % im ersten Jahr. Depot: 500 €, Rückzahlung bei Austritt.“ Speichern ohne Änderung lässt den Text stehen; leerst du das Feld, wird die Zusatzinformation entfernt.
 
-Änderst du den Text bei einem eingereichten Antrag (neu, geändert oder geleert), bekommt das Mitglied die E-Mail **„Zusatzinformation zu deinem Antrag geändert“** (bei Unternehmen und Gemeinden „Ihrem Antrag“) mit dem neuen Text bzw. dem Hinweis, dass sie entfernt wurde. Die Kontaktadresse der EEG bekommt eine Kopie. Speichern ohne Textänderung löst keine Mail aus. Verlangt deine EEG die Bestätigung der E-Mail-Adresse und hat das Mitglied sie noch nicht bestätigt, wird der Text gespeichert, aber keine Mail verschickt. Kann die Mail nicht versendet werden, bleibt die Änderung trotzdem gespeichert, und du siehst die Meldung **„Mitglied nicht informiert“** — informiere das Mitglied dann bitte selbst. Wie alle Angaben lässt sich der Text im Dialog **Bearbeiten** in den Status Eingereicht, In Bearbeitung, Rückfrage, Genehmigt und Import fehlgeschlagen ändern; nach dem Import nicht mehr.
+Änderst du den Text bei einem eingereichten Antrag (neu, geändert oder geleert), bekommt das Mitglied die E-Mail **„Zusatzinformation zu deinem Antrag geändert“** (bei Unternehmen und Gemeinden „Ihrem Antrag“) mit dem neuen Text bzw. dem Hinweis, dass sie entfernt wurde. Die Kontaktadresse der EEG bekommt eine Kopie. Speichern ohne Textänderung löst keine Mail aus. Verlangt deine EEG die Bestätigung der E-Mail-Adresse und hat das Mitglied sie noch nicht bestätigt, wird der Text gespeichert, aber keine Mail verschickt. Kann die Mail nicht versendet werden, bleibt die Änderung trotzdem gespeichert, und du siehst die Meldung **„Mitglied nicht informiert“** — informiere das Mitglied dann bitte selbst. Wie alle Angaben lässt sich der Text im Dialog **Bearbeiten** in den Status Eingereicht, In Bearbeitung, Info benötigt, Genehmigt und Import fehlgeschlagen ändern; nach dem Import nicht mehr.
 
 Wurde die Mail zurückgehalten, weil das Mitglied seine E-Mail-Adresse noch nicht bestätigt hat, sagt dir ein Hinweis nach dem Speichern das.
 
@@ -242,7 +242,7 @@ In der SEPA-Sektion des Bearbeiten-Dialogs erscheint bei Einzugsart „Core" der
 
 Praxis-Beispiel (Musterbetrieb GmbH): Im Bearbeiten-Dialog Einzugsart „Core" wählen, Toggle „Mitglied für Umstellung auf B2B vorbereiten" anhaken. Beim Import bekommt das Mitglied zwei Mandate (CORE + B2B). Die Buchhaltung der Musterbetrieb GmbH reicht das B2B-Mandat bei ihrer Hausbank ein. Nach Rückmeldung der Bank ändert der Admin im Faktura-Core den SEPA-Typ.
 
-> **Wichtig:** Der Toggle wirkt zusammen mit der EEG-Einstellung *„SEPA-Mandat erst beim Import senden"* (siehe Admin-Einstellungen). Solange diese Einstellung deaktiviert ist, wird das Mandat schon beim Submit verschickt — in dem Fall geht das B2B-Mandat erst über die Aktion **„SEPA-Mandat erneut senden"** in der Antrags-Detailansicht raus. Empfehlung: aktiviere die EEG-Einstellung, wenn du den B2B-Vorbereitungs-Toggle regelmäßig nutzt.
+> **Wichtig:** Der Toggle wirkt zusammen mit der EEG-Einstellung *„SEPA-Mandat erst beim Import senden"* (siehe Admin-Einstellungen). Solange diese Einstellung deaktiviert ist, wird das Mandat schon beim Submit verschickt — in dem Fall geht das B2B-Mandat erst über **Erneut senden → SEPA-Mandat** in der Antrags-Detailansicht raus. Empfehlung: aktiviere die EEG-Einstellung, wenn du den B2B-Vorbereitungs-Toggle regelmäßig nutzt.
 
 In der Detail-Ansicht eines Antrags zeigt das Feld **„B2B-Vorbereitung: Ja / Nein"** den aktuellen Zustand. Übersichten, Filter und Badges enthalten diese Information bewusst nicht — sie ist nur in der Detail-Ansicht eines einzelnen Antrags relevant.
 
@@ -255,10 +255,10 @@ Wenn ein Mitglied einen Antrag begonnen, aber nie eingereicht hat (Status `draft
 
 ## E-Mail erneut senden
 
-Falls ein Mitglied die Bestätigungs-E-Mail nicht erhalten hat, kannst du diese über den Button **E-Mail erneut senden** in der Detailansicht nochmals versenden.
+Hat ein Mitglied die Eingangsbestätigung nicht bekommen, bitte es zuerst, im Spam-Ordner nachzusehen. Prüfe im Antrag die E-Mail-Adresse und korrigiere sie bei Bedarf über **Bearbeiten**. Danach schickst du die Mail über **Erneut senden → Bestätigungs-Mail** noch einmal.
 
 ## EEG umzuordnen
 
-Falls ein Antrag fälschlich der falschen EEG zugeordnet wurde (Mitglied hat den falschen RC-Link verwendet), kann er als Admin direkt umzuordnen werden — ohne dass das Mitglied neu einreichen muss. Verfügbar nur für Admins mit Zugriff auf mehrere EEGs und nur solange der Antrag in der Review-Phase ist (`submitted` / `email_confirmed` / `under_review` / `needs_info`). Detail-Beschreibung siehe [Statusverwaltung → EEG umzuordnen](05-admin-status.md#eeg-umzuordnen).
+Falls ein Antrag fälschlich der falschen EEG zugeordnet wurde (Mitglied hat den falschen RC-Link verwendet), kannst du ihn mit **EEG umzuordnen** einer anderen EEG zuordnen — ohne dass das Mitglied neu einreichen muss. Verfügbar nur für Admins mit Zugriff auf mehrere EEGs und nur solange der Antrag in der Review-Phase ist (`submitted` / `email_confirmed` / `under_review` / `needs_info`). Detail-Beschreibung siehe [Statusverwaltung → EEG umzuordnen](05-admin-status.md#eeg-umzuordnen).
 
 ![Dialog „Antrag einer anderen EEG zuordnen“](images/admin-dialog-reassign.png)

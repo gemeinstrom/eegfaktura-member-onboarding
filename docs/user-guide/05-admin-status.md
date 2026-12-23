@@ -24,9 +24,12 @@ stateDiagram-v2
     ready_for_activation --> activated: Admin manuell ODER<br/>„Aktivierung im Core prüfen"
 
     approved --> activated: Skip-Import<br/>(manuell aktivieren)
+    approved --> rejected
 
     ready_for_activation --> approved: Import zurücksetzen
     imported --> approved: Import zurücksetzen
+    activated --> ready_for_activation: Aktivierung zurücksetzen
+    ready_for_activation --> under_review: Auf Prüfung zurücksetzen
 ```
 
 > **Skip-Import:** Der direkte Weg `approved → activated` ist ein
@@ -36,7 +39,7 @@ stateDiagram-v2
 
 * `import_failed → approved`: nach Fehlerbehebung kann der Import erneut versucht werden.
 * `imported` ist **transient** — der Server transitioniert sofort weiter (siehe Diagramm oben). Wenn ein Antrag in `imported` „hängen" bleibt, ist der Auto-Branch fehlgeschlagen → über **Import zurücksetzen** lösen.
-* `imported / ready_for_activation → approved`: über die Aktion **Import zurücksetzen** (siehe unten). NICHT aus `activated` — aktive Mitglieder müssen zuerst im Core deaktiviert werden.
+* `imported / ready_for_activation → approved`: über die Aktion **Import zurücksetzen** (siehe unten). Aus `activated` geht das nicht direkt: zuerst **Aktivierung zurücksetzen**, dann **Import zurücksetzen**.
 
 ## Status ändern
 
@@ -49,16 +52,18 @@ Klicke auf die gewünschte Aktion. Je nach aktuellem Status stehen unterschiedli
 | Aktueller Status | Mögliche Aktionen |
 |-----------------|-------------------|
 | `submitted` | In Bearbeitung nehmen, Ablehnen *(bei aktiver E-Mail-Bestätigung nur „Ablehnen", bis das Mitglied bestätigt)* |
-| `email_confirmed` | In Bearbeitung nehmen, Rückfragen stellen, Ablehnen |
-| `under_review` | Genehmigen, Rückfragen stellen, Ablehnen |
-| `needs_info` | — (wartet auf Ergänzung durch das Mitglied) |
-| `approved` | Import starten |
-| `import_failed` | Import erneut starten |
+| `email_confirmed` | In Bearbeitung nehmen *(danach stehen Genehmigen, Informationen anfordern und Ablehnen bereit)* |
+| `under_review` | Genehmigen, Informationen anfordern, Ablehnen |
+| `needs_info` | Normalerweise nichts, der Antrag wartet auf das Mitglied. **Erneut einreichen**, wenn du die Angaben selbst über **Bearbeiten** ergänzt hast: Der Antrag steht dann wieder auf `submitted` |
+| `approved` | In eegFaktura importieren, Manuell aktivieren …, Ablehnen |
+| `import_failed` | Import erneut versuchen, Auf „Genehmigt“ zurücksetzen |
 | `imported` | Import zurücksetzen, Auf Prüfung zurücksetzen *(nur sichtbar wenn die Auto-Transition fehlgeschlagen ist)* |
-| `ready_for_activation` | **Als aktiv markieren**, Zurück in Bearbeitung, Import zurücksetzen, Auf Prüfung zurücksetzen *(oder via Batch-Button „Aktivierung im Core prüfen" in der Liste)* |
+| `ready_for_activation` | **Als aktiv markieren**, Zurück in Bearbeitung, Import zurücksetzen, Auf Prüfung zurücksetzen *(oder „Aktivierung im Core prüfen" in der Liste)* |
 | `activated` | Aktivierung zurücksetzen |
 
-Bei `approved` gibt es zwei Buttons: **„In eegFaktura importieren"** (Standard) und **„Manuell aktivieren …"** (Ausnahmefall — überspringt den Import, falls das Mitglied im Faktura bereits manuell überschrieben wurde; siehe unten).
+Bei `approved` gibt es zwei Buttons: **„In eegFaktura importieren"** (Standard) und **„Manuell aktivieren …"** (Ausnahmefall — überspringt den Import, falls das Mitglied in eegFaktura bereits manuell überschrieben wurde; siehe unten).
+
+**Keine Knöpfe, sondern ein Hinweis zu AGB und AVV?** Hat deine EEG den neuen AGB und AVV noch nicht zugestimmt, sind Statusänderungen ab 1. Jänner 2027 gesperrt. Mit **Jetzt bestätigen** hebst du die Sperre auf, siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
 
 Zusätzlich verfügbar in allen Review-Stati (`submitted` / `email_confirmed` / `under_review` / `needs_info`) für Admins mit Zugriff auf ≥ 2 EEGs:
 
@@ -74,15 +79,15 @@ Sobald der Bewerber klickt:
 
 - Status wechselt automatisch auf `email_confirmed`
 - Du erhältst die EEG-Benachrichtigungs-Mail mit den Antragsdaten
-- Alle normalen Status-Aktionen (In Bearbeitung nehmen, Rückfragen, Genehmigen, Ablehnen) sind ab jetzt verfügbar
+- Mit **In Bearbeitung nehmen** beginnst du die Prüfung; danach stehen Genehmigen, Informationen anfordern und Ablehnen bereit
 
-**Bestätigungs-Link erneut senden**: Sollte das Mitglied den Link nicht finden (z. B. Spam-Ordner), nutze in der Detail-Seite oben rechts **„Bestätigungs-Link erneut senden"**. Das generiert ein neues Token; der alte Link wird ungültig. Min. 5 Minuten Wartezeit zwischen zwei Sendungen.
+**Bestätigungs-Link erneut senden**: Sollte das Mitglied den Link nicht finden (z. B. Spam-Ordner), nutze im Antrag oben rechts **Erneut senden → Bestätigungs-Link**. Das Mitglied bekommt einen neuen Link, der alte wird ungültig. Min. 5 Minuten Wartezeit zwischen zwei Sendungen.
 
 **Automatische Ablehnung**: Anträge, deren Bestätigung 30 Tage lang ausbleibt, werden vom System automatisch auf `rejected` gesetzt mit dem Grund „E-Mail-Bestätigung ausgeblieben (Auto-Reject nach 30 Tagen)".
 
 ## In Bearbeitung nehmen (`under_review`)
 
-Nimm einen eingereichten Antrag in Bearbeitung, um anzuzeigen, dass du ihn aktiv bearbeitest. Dies ist optional, hilft aber wenn mehrere Admins auf dieselbe EEG arbeiten.
+Mit **In Bearbeitung nehmen** beginnst du die Prüfung. Erst danach kannst du genehmigen oder Informationen anfordern. Andere Admins deiner EEG sehen so auch, dass der Antrag schon bearbeitet wird.
 
 ## Rückfragen stellen (`needs_info`)
 
@@ -92,12 +97,10 @@ Wenn Angaben fehlen oder unklar sind:
 
 1. Klicke auf **Informationen anfordern**
 2. Gib den Grund / die Rückfrage ein — der blaue Hinweis im Dialog erinnert daran: **„Der hier eingegebene Text wird per E-Mail an den Beitrittswerber übermittelt"**
-3. Das Mitglied erhält eine E-Mail mit deiner Rückfrage 1:1 im Body — inklusive eines Buttons **„Antrag online bearbeiten"**. Damit öffnet das Mitglied seinen Antrag vorausgefüllt, korrigiert die gewünschten Stellen selbst und reicht ihn erneut ein (kein Duplikat). Alternativ kannst du die Korrektur wie bisher selbst über **Bearbeiten** vornehmen.
-4. **Hard-Fail (ab 2026-05-17):** scheitert der SMTP-Versand, wird der Statuswechsel zurückgerollt und du siehst die Fehlermeldung direkt im Dialog. Status bleibt unverändert, du kannst nach SMTP-Recovery erneut klicken
+3. Das Mitglied erhält eine E-Mail mit deiner Rückfrage 1:1 im Body — inklusive eines Buttons **„Antrag online bearbeiten"**. Damit öffnet das Mitglied seinen Antrag vorausgefüllt, korrigiert die gewünschten Stellen selbst und reicht ihn erneut ein (kein Duplikat). Alternativ kannst du die Korrektur selbst über **Bearbeiten** vornehmen und den Antrag danach mit **Erneut einreichen** weiterschicken. Reagiert das Mitglied nicht, schickst du die Rückfrage [noch einmal](04-admin-applications.md#detailansicht).
+4. Kann die Mail nicht verschickt werden, siehst du die Fehlermeldung direkt im Dialog und der Status bleibt unverändert. Versuch es dann später noch einmal
 
 Nach der Ergänzung durch das Mitglied wechselt der Status automatisch zurück auf `submitted`. Dabei läuft **dieselbe Verständigung wie beim Erstantrag**: Das Mitglied bekommt erneut die Bestätigungs-Mail mit der Übersicht seiner Angaben, und **du als EEG wirst per E-Mail informiert**, dass der Antrag aktualisiert wurde und wieder auf deine Prüfung wartet.
-
-> **Hinweis zum Mail-Footer (seit 2026-05-18):** Der Footer in den Member-Mails (Eingangsbestätigung, Rückfragen, Ablehnung) verweist auf die **EEG-Kontakt-E-Mail** als `mailto:`-Link statt der bisherigen Postadresse. Antworten gehen weiter direkt an deine EEG (Reply-To bleibt unverändert) — der Link ist nur eine zusätzliche Komfort-Option für Mitglieder, die nicht via Antwort sondern via neue Mail kontaktieren wollen.
 
 ## Genehmigen (`approved`)
 
@@ -115,7 +118,9 @@ Wenn ein Antrag nicht genehmigt werden kann:
 1. Klicke auf **Ablehnen**
 2. Gib einen Ablehnungsgrund an
 3. Die Checkbox **„Ablehnung per E-Mail an den Beitrittswerber übermitteln"** ist vorausgewählt: Das Mitglied erhält eine E-Mail mit deiner Begründung 1:1 im Body. Nimmst du den Haken weg (z. B. bei offensichtlichem Spam), geht keine Mail raus; die Begründung steht nur im Statusverlauf
-4. **Hard-Fail:** gleiches Verhalten wie bei Rückfragen — Mail-Fehler rollt den Statuswechsel zurück
+4. Kann die Mail nicht verschickt werden, bleibt der Status wie bei der Rückfrage unverändert
+
+Auch einen schon genehmigten Antrag kannst du noch ablehnen, zum Beispiel wenn das Mitglied zurückzieht.
 
 ## Import in eegFaktura
 
@@ -123,12 +128,12 @@ Nach der Genehmigung kann der Antrag in eegFaktura importiert werden:
 
 1. Öffne den genehmigten Antrag
 2. Klicke auf **In eegFaktura importieren**
-3. Es öffnet sich der Dialog **Import-Konfiguration**:
-   * **Tarif** — Auswahl aus den im eegFaktura-Core hinterlegten Tarifen der EEG
+3. Es öffnet sich der Dialog **Import vorbereiten — Tarife zuweisen**:
+   * **Mitglieds-Tarif** und **Zählpunkt-Tarife** (je Zählpunkt) — Auswahl aus den in eegFaktura hinterlegten Tarifen der EEG
    * **Mitgliedsnummer** — Vorbelegt mit der nächsten freien Nummer (basierend auf dem dominanten Muster in eegFaktura, z. B. `A005 → A006` oder `12 → 13`). Maximal 50 Zeichen, alphanumerisch erlaubt. Du kannst den Vorschlag übernehmen oder überschreiben.
-4. Klicke auf **Importieren**
-5. Bei Erfolg wechselt der Status auf `imported`
-6. Bei Fehler wechselt der Status auf `import_failed` — der Import kann wiederholt werden (Mitgliedsnummer und Tarif werden erneut abgefragt)
+4. Klicke auf **In eegFaktura importieren**
+5. Bei Erfolg steht der Antrag gleich danach auf „Bereit zur Aktivierung"
+6. Bei Fehler wechselt der Status auf `import_failed` — der Import kann wiederholt werden (Mitgliedsnummer und Tarife werden erneut abgefragt). Die Fehlermeldung steht im Antrag bei den Status-Aktionen unter „Letzter Import fehlgeschlagen"
 
 ![Import-Aktion](images/admin-import-action.png)
 
@@ -138,7 +143,7 @@ Hat ein Unternehmen, ein Verein oder eine Gemeinde eine abweichende Rechnungs-E-
 
 **Beitrittsdatum („Aktiv am“):**
 
-Hat das Mitglied ein Beitrittsdatum angegeben (Feld **Aktiv am (Beitrittsdatum)**), überträgt der Import dieses Datum nach eegFaktura: als **Aktiv am** des Mitglieds und als Registrierungsdatum aller Zählpunkte. Das gilt auch rückwirkend: Ein Datum in der Vergangenheit steht dann als **Aktiv am** in eegFaktura. Beim Bestätigen des Mitglieds in eegFaktura fordert eegFaktura die Anmeldung beim Netzbetreiber (ANFORDERUNG_ECON) zu diesem Datum an, zum Beispiel zum 01. des Monats. Ist das Datum beim Bestätigen schon erreicht oder vorbei, setzt eegFaktura für die Anmeldung den nächsten Tag ein. Ohne Beitrittsdatum gilt wie bisher der Tag des Imports. Ein schon importiertes Mitglied ändert sich dadurch nicht; dort das Datum bei Bedarf in eegFaktura korrigieren.
+Hat das Mitglied ein Beitrittsdatum angegeben (Feld **Aktiv am (Beitrittsdatum)**), überträgt der Import dieses Datum nach eegFaktura: als **Aktiv am** des Mitglieds und als Registrierungsdatum aller Zählpunkte. Das gilt auch rückwirkend: Ein Datum in der Vergangenheit steht dann als **Aktiv am** in eegFaktura. Beim Bestätigen des Mitglieds in eegFaktura fordert eegFaktura die Anmeldung beim Netzbetreiber (ANFORDERUNG_ECON) zu diesem Datum an, zum Beispiel zum 01. des Monats. Ist das Datum beim Bestätigen schon erreicht oder vorbei, setzt eegFaktura für die Anmeldung den nächsten Tag ein. Ohne Beitrittsdatum gilt der Tag des Imports. Ein schon importiertes Mitglied ändert sich dadurch nicht; dort das Datum bei Bedarf in eegFaktura korrigieren.
 
 > **Hinweis:** Die Mitgliedsnummer wird erst beim Import vergeben. Im Status `submitted` / `under_review` / `approved` ist sie noch leer — das ist beabsichtigt, weil nur eegFaktura die endgültige Nummern­vergabe steuert.
 
@@ -177,7 +182,7 @@ Wurde ein Antrag versehentlich aktiviert (z. B. durch einen manuellen Klick oder
 1. Öffne den Antrag (Status `activated`)
 2. Klicke im Status-Block auf **Aktivierung zurücksetzen**
 3. Gib eine Begründung an (Pflichtfeld, mindestens 10 Zeichen, wird im Statusverlauf protokolliert)
-4. Der Antrag wechselt zurück auf `ready_for_activation` („Bereit zur Aktivierung"). Die Aktivierungs-Vermerke (Aktivierungs-Zeitpunkt, Versand-Markierungen der Beitrittsbestätigung) werden geleert — die **Mitgliedsnummer**, die Core-Teilnehmer-ID und der Import-Zeitpunkt **bleiben** erhalten.
+4. Der Antrag wechselt zurück auf `ready_for_activation` („Bereit zur Aktivierung"). Die Aktivierungs-Vermerke (Aktivierungs-Zeitpunkt, Versand-Markierungen der Beitrittsbestätigung) werden geleert. Aktivierst du später erneut, geht die Beitrittsbestätigung deshalb **noch einmal** raus. Die **Mitgliedsnummer**, die Core-Teilnehmer-ID und der Import-Zeitpunkt **bleiben** erhalten.
 
 > Von „Bereit zur Aktivierung" aus lässt sich der Antrag jederzeit **erneut aktivieren** — manuell über **Als aktiv markieren** oder automatisch, sobald der Batch „Aktivierung im Core prüfen" das Mitglied im Core als aktiv erkennt. Diese Aktion ändert **nichts** im eegFaktura-Core; das Mitglied existiert dort weiterhin mit derselben Nummer. Es ist reine Onboarding-Buchhaltung — gedacht, um eine irrtümliche Aktivierung zu korrigieren.
 
@@ -190,29 +195,27 @@ Soll ein bereits importierter Antrag komplett neu bewertet werden, kannst du ihn
 1. Öffne den Antrag (Status `imported` oder `ready_for_activation`)
 2. Klicke im Status-Block auf **Auf Prüfung zurücksetzen**
 3. Gib eine Begründung an (Pflichtfeld, mindestens 10 Zeichen)
-4. Der Antrag wechselt auf `under_review`. Import- **und** Aktivierungs-Vermerke (Mitgliedsnummer, Core-Teilnehmer-ID, alle zugehörigen Timestamps) werden vollständig geleert und im Statusverlauf archiviert. Von `under_review` aus kannst du den Antrag erneut genehmigen, Rückfragen stellen oder ablehnen.
+4. Der Antrag wechselt auf `under_review`. Import- **und** Aktivierungs-Vermerke (Mitgliedsnummer, Core-Teilnehmer-ID, alle zugehörigen Timestamps) werden vollständig geleert und im Statusverlauf archiviert. Von `under_review` aus kannst du den Antrag erneut genehmigen, Informationen anfordern oder ablehnen.
 
 > Wie beim Import-Zurücksetzen kontaktiert auch diese Aktion den Core **nicht** — einen bereits importierten Teilnehmer musst du bei Bedarf zuerst manuell im eegFaktura-Core löschen.
 
 ## Post-Import-Stati
 
-Nach erfolgreichem Import wechselt der Antrag automatisch auf `ready_for_activation` — unabhängig von der Einzugsart. Den früheren Zwischenstop „Warte auf Bank-Bestätigung" für B2B-Anträge gibt es nicht mehr; die spätere SEPA-B2B-Umstellung im eegFaktura-Core nach der Hausbank-Bestätigung passiert dort manuell und ohne Eingriff im Onboarding.
+Nach erfolgreichem Import wechselt der Antrag automatisch auf `ready_for_activation` — unabhängig von der Einzugsart. Bereitest du ein Mitglied auf B2B vor, stellst du nach der Bestätigung der Hausbank den SEPA-Typ direkt in eegFaktura um; im Onboarding ist dafür nichts zu tun.
 
-> **Hinweis (seit 2026-05-18):** Beide SEPA-Mandate (Basislastschrift CORE und B2B-Firmenlastschrift) zeigen im Unterschriftsfeld jetzt das **Datum der Übermittlung** als vorbefülltes „Datum". Das Mitglied trägt nur noch Ort + Unterschrift ein. Das gleiche Datum wird im Antrags-Detail unter „Mandatsdatum" angezeigt und beim Faktura-Import als Mandate-Date mitgeführt.
->
-> **Bugfix 2026-05-28:** bisher landeten Mandatsreferenz (= Mitgliedsnummer) und Mandatsdatum bei den at-import-Mandat-Flows (B2B-Firmenlastschrift und CORE mit Option „Mandat bei Import") nur lokal im Onboarding und im PDF, **nicht aber** im eegFaktura-Core. Admins mussten beide Werte nach jedem Import händisch im Core nachtragen. Jetzt setzt der Import beide Felder VOR dem Core-POST und sendet sie im `accountInfo`-Block mit. Bestandsanträge VOR dem Fix tragen die Werte weiterhin nur lokal — entweder per „Import zurücksetzen + neu importieren" überschreiben oder einmalig manuell im Core ergänzen.
+> **Hinweis:** Beide SEPA-Mandate (Basislastschrift und Firmenlastschrift) zeigen im Unterschriftsfeld das **Datum der Übermittlung** als vorbefülltes „Datum". Das Mitglied trägt nur noch Ort + Unterschrift ein. Das gleiche Datum wird im Antrags-Detail unter „Mandatsdatum" angezeigt und beim Import zusammen mit der Mandatsreferenz nach eegFaktura übertragen.
 
 ### `ready_for_activation` — bereit zur Aktivierung in der EEG
 
-Das Mitglied ist im eegFaktura-Core angelegt und wartet darauf, vom Core-Team aktiviert zu werden.
+Das Mitglied ist in eegFaktura angelegt. Sobald du es dort bestätigt hast und es aktiv ist, schließt du hier den Antrag ab.
 
 **Zwei Wege zur Aktivierung:**
-1. **Per Antrag manuell** — Klick auf **„Als aktiv markieren"** im Detail. Setzt den Status auf `activated` und stempelt `activated_at = NOW()`.
-2. **Per Batch im Core prüfen** — Klick auf **„Aktivierung im Core prüfen"** in der Antragsübersicht (siehe Datei `04-admin-applications.md`). Iteriert alle eigenen `ready_for_activation`-Anträge, fragt pro Tenant einmal beim Core nach (`GET /participant`), und transitioniert diejenigen Anträge automatisch auf `activated`, deren EDA-Kriterium erfüllt ist.
+1. **Per Antrag manuell** — Klick auf **„Als aktiv markieren"** im Detail.
+2. **Per Batch im Core prüfen** — Klick auf **„Aktivierung im Core prüfen"** in der [Antragsübersicht](04-admin-applications.md#toolbar-aktionen). Das prüft alle wartenden Anträge deiner EEG(s) in eegFaktura und aktiviert die, bei denen das Kriterium erfüllt ist.
 
-**Welches EDA-Kriterium der Batch anwendet, ist pro EEG konfigurierbar:**
-- **Variante A** (Default, `participant_active`): der Teilnehmer im Core hat den Status `ACTIVE`.
-- **Variante B** (`any_meter_registration_started`): mindestens ein Zählpunkt im Core hat den `processState = ACTIVE` — die Netz-Registrierung ist beim Netzbetreiber abgeschlossen. Damit aktivieren EEGs erst, wenn das Mitglied wirklich aktiv ist, und **nicht** schon, wenn die EDA-Anmeldung nur läuft (früher genügten hier bereits PENDING/APPROVED; seit 07/2026 muss der Zählpunkt aktiv sein).
+**Welches Kriterium dabei gilt, stellst du pro EEG ein:**
+- **Variante A** (Standard): Das Mitglied ist in eegFaktura aktiv.
+- **Variante B**: Mindestens ein Zählpunkt des Mitglieds ist beim Netzbetreiber fertig angemeldet. Eine nur gestartete Anmeldung reicht nicht.
 
 Umschalten in den EEG-Einstellungen im Tab **Aktivierung** (Edition Pro) unter [„Aktivierungs-Kriterium“](06-admin-settings.md#aktivierungs-kriterium).
 
@@ -220,11 +223,11 @@ In beiden Fällen erhält das Mitglied beim Wechsel auf `activated` die **volle 
 
 ### `activated` — Endzustand
 
-Aktives Mitglied. Kein Reset, keine Rückwärts-Übergänge — die Daten-Pflege findet jetzt im eegFaktura-Kernsystem statt. Im Antrags-Detail stehen zwei Aktionen zur Verfügung, um die Onboarding-Kopie konsistent zu halten:
+Aktives Mitglied. Die Daten pflegst du ab jetzt in eegFaktura. Eine irrtümliche Aktivierung nimmst du mit **Aktivierung zurücksetzen** zurück (siehe oben). Im Antrags-Detail stehen zwei Aktionen zur Verfügung, um die Onboarding-Kopie konsistent zu halten:
 
 #### Stammdaten aus eegFaktura abgleichen
 
-Der Knopf „Stammdaten aus eegFaktura abgleichen" pullt den aktuellen Mitglieder-Datensatz aus dem Kernsystem und überschreibt in der Onboarding-Datenbank die Felder, in denen das Kernsystem inzwischen einen anderen Wert hält.
+Der Knopf **Stammdaten abgleichen** holt die aktuellen Daten des Mitglieds aus eegFaktura und überschreibt im Antrag die Felder, die in eegFaktura inzwischen einen anderen Wert haben.
 
 **Abgeglichen werden:**
 
@@ -242,7 +245,7 @@ Der Knopf „Stammdaten aus eegFaktura abgleichen" pullt den aktuellen Mitgliede
 
 **Klick-Flow:**
 
-1. Klick auf „Stammdaten aus eegFaktura abgleichen". Der Knopf zeigt während des Abgleichs „Wird abgeglichen…".
+1. Klick auf **Stammdaten abgleichen**. Der Knopf zeigt während des Abgleichs „Wird abgeglichen…".
 2. Wenn nichts unterschiedlich ist: Toast „Stammdaten sind bereits synchron".
 3. Wenn Felder unterschiedlich sind: Antrags-Detail wird sofort neu geladen mit den neuen Werten. Ein Toast bleibt 8 Sekunden sichtbar und nennt die geänderten Felder (z. B. „geänderte Felder: Telefon, PLZ (Wohnort), IBAN").
 4. Im Status-Verlauf erscheint ein neuer Eintrag „Stammdaten aus eegFaktura abgeglichen (geänderte Felder: …)".
@@ -255,11 +258,11 @@ Der Knopf „Stammdaten aus eegFaktura abgleichen" pullt den aktuellen Mitgliede
 
 Wenn der Abgleich eine geänderte IBAN oder einen geänderten Kontoinhaber-Namen erkannt hat, ist das bestehende SEPA-Mandat **rechtlich nicht mehr gültig für die neue Bankverbindung** — ein neues Mandat muss vom Mitglied unterschrieben werden, bevor Lastschriften auf das neue Konto eingezogen werden dürfen.
 
-Der Knopf „SEPA-Mandat erneut senden" generiert ein frisches Mandat-PDF mit der aktuell hinterlegten IBAN und versendet es an die Mitgliedsadresse. Subject und Wortlaut der Mail sind auf den Renewal-Kontext zugeschnitten („deine Bankverbindung wurde aktualisiert, hiermit erhältst du ein neues SEPA-Mandat-Formular").
+**Erneut senden → SEPA-Mandat** erzeugt ein neues Mandat mit der aktuell hinterlegten IBAN und schickt es an das Mitglied. Betreff und Text der Mail passen dazu („deine Bankverbindung wurde aktualisiert, hiermit erhältst du ein neues SEPA-Mandat-Formular").
 
 **Klick-Flow:**
 
-1. Klick auf „SEPA-Mandat erneut senden". Der Knopf zeigt „Mandat wird versandt…".
+1. Klick auf **Erneut senden → SEPA-Mandat**. Der Knopf zeigt „Mandat wird versandt…".
 2. Bei Erfolg: Toast „SEPA-Mandat-Mail an Mitglied versandt". Im Status-Verlauf erscheint „SEPA-Mandat-Mail erneut versandt".
 3. Bei Mail-Fehler: roter Toast „Mandat-Mail-Versand fehlgeschlagen — bitte später erneut versuchen". Der Status-Verlauf bleibt leer (kein Eintrag bei Fehler).
 
@@ -268,23 +271,23 @@ Der Knopf „SEPA-Mandat erneut senden" generiert ein frisches Mandat-PDF mit de
 - Nach einem Abgleich, der eine geänderte IBAN oder einen geänderten Kontoinhaber gemeldet hat.
 - Wenn das Mitglied das Original-Mandat verloren hat und eine neue Kopie braucht.
 
-Der Knopf ist nur sichtbar, wenn das Mitglied SEPA-Einzug nutzt (`Basislastschrift` oder `B2B-Firmenlastschrift`). Bei `Kein SEPA-Verfahren` erscheint der Knopf nicht.
+Das geht nur bei Mitgliedern mit Lastschrift (Einzugsart Core oder B2B). Bei „Kein SEPA" erscheint eine Fehlermeldung.
 
 ### Ausnahmefall: `approved → activated` (manueller Skip-Import)
 
 In seltenen Fällen existiert das Mitglied im eegFaktura-Core bereits (etwa weil ein altes Mitglied seinen Antrag erneuert hat — Faktura erlaubt kein Löschen von Mitgliedern). Wenn du das Core-Mitglied dort manuell mit den Onboarding-Daten überschrieben hast, fehlt im Onboarding noch der Statuswechsel.
 
-Im Detail einer `approved`-Anwendung erscheint dafür neben „In eegFaktura importieren" ein zweiter Button **„Manuell aktivieren …"**:
+In einem genehmigten Antrag erscheint dafür neben „In eegFaktura importieren" ein zweiter Button **„Manuell aktivieren …"**:
 
 1. Klick öffnet einen Dialog mit Warnhinweis „Nur verwenden, wenn das Mitglied im eegFaktura bereits manuell überschrieben wurde".
-2. Pflichtfeld **Mitgliedsnummer** — die im Faktura hinterlegte Nummer wird auf die Beitrittsbestätigung gedruckt.
+2. Pflichtfeld **Mitgliedsnummer** — die in eegFaktura hinterlegte Nummer wird auf die Beitrittsbestätigung gedruckt.
 3. Bestätigen → der Antrag wechselt direkt von `approved` auf `activated`. Der Import in den Core wird übersprungen. Es geht **dieselbe** Beitrittsbestätigungs-Mail mit PDF raus wie beim regulären Pfad.
 
 Der Status-Log enthält den Eintrag „manuell aktiviert (Core-Member bereits vorhanden, Import übersprungen)" mit der gesetzten Mitgliedsnummer.
 
 ## EEG umzuordnen
 
-Wenn ein Mitglied über den falschen RC-Link der EEG A registriert hat, aber eigentlich zur EEG B gehört (z. B. weil das Versorgungsgebiet woanders hingehört), kann der Antrag direkt umzuordnen werden — ohne dass das Mitglied neu einreichen muss.
+Wenn ein Mitglied über den falschen RC-Link der EEG A registriert hat, aber eigentlich zur EEG B gehört (z. B. weil das Versorgungsgebiet woanders hingehört), kannst du den Antrag direkt einer anderen EEG zuordnen — ohne dass das Mitglied neu einreichen muss.
 
 ![Dialog „Antrag einer anderen EEG zuordnen“](images/admin-dialog-reassign.png)
 
@@ -295,18 +298,18 @@ Wenn ein Mitglied über den falschen RC-Link der EEG A registriert hat, aber eig
 **Ablauf**:
 
 1. Klicke auf **EEG umzuordnen**
-2. Wähle die Ziel-EEG aus dem Dropdown (deine Tenants außer der aktuellen). Das Dropdown zeigt — sobald die Stammdaten synchronisiert wurden — die EEGs im Format `Kurzform • RC-Nummer` (z. B. `EEG-Test • RC0001`); EEGs ohne hinterlegte Kurzform erscheinen am Ende der Liste mit reiner RC-Nummer.
+2. Wähle die Ziel-EEG aus dem Dropdown (deine anderen EEGs). Das Dropdown zeigt — sobald die Stammdaten synchronisiert wurden — die EEGs im Format `Kurzform • RC-Nummer` (z. B. `EEG-Test • RC0001`); EEGs ohne hinterlegte Kurzform erscheinen am Ende der Liste mit reiner RC-Nummer.
 3. Gib eine Begründung an (Pflichtfeld, mindestens 5 Zeichen)
 4. Bestätige mit **Umzuordnen**
 
 **Was passiert**:
 - Eine neue **Referenznummer** wird vom per-EEG-Counter der Ziel-EEG vergeben (Format `<neue-RC>-<Jahr>-<NNNN>`)
-- Die alte Referenznummer und alte RC werden im Statusverlauf als `[system] previous rc_number=…` und `[system] previous reference_number=…` archiviert
+- Die alte Referenznummer und die alte RC-Nummer stehen danach im Statusverlauf
 - Der Status bleibt **unverändert** (kein Status-Wechsel)
 - Der Antrag erscheint ab sofort in der Liste der Ziel-EEG, nicht mehr unter der alten EEG
 - Es wird **keine E-Mail** an das Mitglied verschickt — die nächste Status-Mail (Rückfrage / Ablehnung / Zustimmung) kommt automatisch von der neuen EEG
 
-**Wichtig**: Cooperative-Shares, Konfigurierbare-Felder und die E-Mail-Bestätigungs-Pflicht werden **nicht** re-validiert. Wenn die Ziel-EEG andere Pflichtfelder hat, nutze nach dem Umzuordnen ggf. **Rückfragen stellen**, um fehlende Daten nachzufordern.
+**Wichtig**: Genossenschaftsanteile, Pflichtfelder und E-Mail-Bestätigung der Ziel-EEG werden **nicht** neu geprüft. Hat die Ziel-EEG andere Pflichtfelder, nutze danach bei Bedarf **Informationen anfordern**, um fehlende Daten nachzufordern.
 
 ## Statusverlauf
 

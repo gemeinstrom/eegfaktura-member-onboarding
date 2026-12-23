@@ -28,7 +28,7 @@ Details: [Stammdaten](06-admin-settings.md#stammdaten)
 
 ## 3. Plattform buchen
 
-Ganz oben in den Einstellungen steht die Karte **Vertrag & Onboarding-Status**. Klicke dort auf **Plattform buchen** und bestätige AGB und AVV. Deine EEG ist damit sofort freigeschaltet, und du bekommst eine Willkommens-Mail. Ohne Buchung lässt sich die Registrierung in Schritt 5 nicht einschalten.
+Ganz oben in den Einstellungen steht, ob deine EEG die Plattform gebucht hat. Klicke dort auf **Plattform buchen** und bestätige AGB und AVV. Deine EEG ist damit sofort freigeschaltet, und du bekommst eine Willkommens-Mail. Ohne Buchung lässt sich die Registrierung in Schritt 5 nicht einschalten.
 
 Details: [Vertrag & Onboarding-Status](06-admin-settings.md#vertrag-onboarding-status-plattform-buchen)
 
@@ -65,14 +65,14 @@ Neue Anträge erscheinen in der Antragsübersicht, und an die Kontakt-E-Mail geh
 1. **In Bearbeitung nehmen**
 2. dann je nach Ergebnis:
     - **Genehmigen**, wenn alles stimmt,
-    - **Rückfragen stellen**, wenn etwas fehlt. Das Mitglied bekommt eine Mail und ergänzt seine Angaben.
+    - **Informationen anfordern**, wenn etwas fehlt. Das Mitglied bekommt eine Mail mit deiner Rückfrage und ergänzt seine Angaben.
     - **Ablehnen**, mit Begründung.
 
 Details: [Anträge verwalten](04-admin-applications.md), [Statusverwaltung](05-admin-status.md#status-andern)
 
 ## 7. Nach eegFaktura importieren
 
-Im genehmigten Antrag klickst du auf **In eegFaktura importieren**. Im Dialog wählst du den Tarif und übernimmst die vorgeschlagene Mitgliedsnummer oder änderst sie. Mitglied, Zählpunkte und Bankverbindung landen damit in eegFaktura, ohne dass du etwas abtippen musst.
+Im genehmigten Antrag klickst du auf **In eegFaktura importieren**. Im Dialog wählst du die Tarife für Mitglied und Zählpunkte und übernimmst die vorgeschlagene Mitgliedsnummer oder änderst sie. Mitglied, Zählpunkte und Bankverbindung landen damit in eegFaktura, ohne dass du etwas abtippen musst.
 
 Danach bestätigst du das Mitglied wie gewohnt in eegFaktura.
 
