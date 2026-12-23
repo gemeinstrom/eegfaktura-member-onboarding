@@ -2,25 +2,25 @@
 
 ## Voraussetzungen
 
-Um die Admin-Oberfläche nutzen zu können, benötigst du:
-- Einen Keycloak-Benutzeraccount (wird vom Systembetreiber eingerichtet)
-- Das Attribut `tenant` mit den RC-Nummern deiner EEG(s) in deinem Benutzeraccount
+Du brauchst nur deinen **eegFaktura-Zugang**. Das Onboarding verwendet dieselbe Anmeldung wie eegFaktura, einen eigenen Zugang gibt es nicht.
 
-Wende dich an deinen Systembetreiber, falls du noch keinen Zugang hast.
+Der Zugang muss deiner EEG zugeordnet sein. Siehst du deine EEG in eegFaktura, ist das bereits der Fall.
+
+Hast du noch keinen eegFaktura-Zugang oder fehlt darin deine EEG, wende dich an die Stelle, die deinen eegFaktura-Zugang eingerichtet hat. Technisch steht die Zuordnung im Attribut `tenant` deines Benutzers, mit den RC-Nummern deiner EEGs.
 
 ## Anmeldung
 
-1. Öffne die Admin-Oberfläche unter `https://<deine-domain>/admin`
-2. Du wirst automatisch zur Keycloak-Anmeldeseite weitergeleitet
+1. Öffne die Admin-Oberfläche unter <https://member-onboarding.eegfaktura.at/admin/applications>
+2. Du wirst automatisch zur Anmeldeseite von eegFaktura (Keycloak) weitergeleitet. Bist du im selben Browser schon bei eegFaktura angemeldet, kann dieser Schritt entfallen
 
 ![Keycloak-Anmeldeseite](images/admin-login-keycloak.png)
 
-3. Gib deinen Benutzernamen und dein Passwort ein
+3. Gib den Benutzernamen und das Passwort deines eegFaktura-Zugangs ein
 4. Nach erfolgreicher Anmeldung wirst du zur Antragsübersicht weitergeleitet
 
 ## Welche EEGs sehe ich?
 
-Als EEG-Betreiber siehst du ausschließlich die Anträge jener EEGs, die in deinem Keycloak-Account hinterlegt sind. Es ist nicht möglich, Anträge anderer EEGs einzusehen.
+Als EEG-Betreiber siehst du ausschließlich die Anträge jener EEGs, die deinem eegFaktura-Zugang zugeordnet sind. Es ist nicht möglich, Anträge anderer EEGs einzusehen.
 
 ## Sitzungsablauf
 

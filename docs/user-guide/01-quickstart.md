@@ -6,7 +6,7 @@ Für eine EEG, die neue Mitglieder über das Formular erfassen und nach eegFaktu
 
 ## Bevor du startest
 
-- **Zugang zur Admin-Oberfläche:** Den Benutzer richtet der Plattform-Betreiber für dich ein. Siehe [Anmeldung](03-admin-login.md#voraussetzungen).
+- **Dein eegFaktura-Zugang:** Du meldest dich mit demselben Benutzernamen und Passwort an wie in eegFaktura. Der Zugang muss deiner EEG zugeordnet sein; einen eigenen Zugang für das Onboarding brauchst du nicht. Siehe [Anmeldung](03-admin-login.md#voraussetzungen).
 - **Deine EEG in eegFaktura:** Name, Adresse, Creditor-ID, Kontakt-E-Mail und Logo pflegst du in eegFaktura. Das Onboarding übernimmt diese Werte von dort.
 
 ## 1. Anmelden
