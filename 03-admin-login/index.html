@@ -703,22 +703,21 @@
 
 <h1 id="anmeldung-in-der-admin-oberflache">Anmeldung in der Admin-Oberfläche<a class="headerlink" href="#anmeldung-in-der-admin-oberflache" title="Permanent link">&para;</a></h1>
 <h2 id="voraussetzungen">Voraussetzungen<a class="headerlink" href="#voraussetzungen" title="Permanent link">&para;</a></h2>
-<p>Um die Admin-Oberfläche nutzen zu können, benötigst du:
-- Einen Keycloak-Benutzeraccount (wird vom Systembetreiber eingerichtet)
-- Das Attribut <code>tenant</code> mit den RC-Nummern deiner EEG(s) in deinem Benutzeraccount</p>
-<p>Wende dich an deinen Systembetreiber, falls du noch keinen Zugang hast.</p>
+<p>Du brauchst nur deinen <strong>eegFaktura-Zugang</strong>. Das Onboarding verwendet dieselbe Anmeldung wie eegFaktura, einen eigenen Zugang gibt es nicht.</p>
+<p>Der Zugang muss deiner EEG zugeordnet sein. Siehst du deine EEG in eegFaktura, ist das bereits der Fall.</p>
+<p>Hast du noch keinen eegFaktura-Zugang oder fehlt darin deine EEG, wende dich an die Stelle, die deinen eegFaktura-Zugang eingerichtet hat. Technisch steht die Zuordnung im Attribut <code>tenant</code> deines Benutzers, mit den RC-Nummern deiner EEGs.</p>
 <h2 id="anmeldung">Anmeldung<a class="headerlink" href="#anmeldung" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Öffne die Admin-Oberfläche unter <code>https://&lt;deine-domain&gt;/admin</code></li>
-<li>Du wirst automatisch zur Keycloak-Anmeldeseite weitergeleitet</li>
+<li>Öffne die Admin-Oberfläche unter <a href="https://member-onboarding.eegfaktura.at/admin/applications">https://member-onboarding.eegfaktura.at/admin/applications</a></li>
+<li>Du wirst automatisch zur Anmeldeseite von eegFaktura (Keycloak) weitergeleitet. Bist du im selben Browser schon bei eegFaktura angemeldet, kann dieser Schritt entfallen</li>
 </ol>
 <p><img alt="Keycloak-Anmeldeseite" src="../images/admin-login-keycloak.png" /></p>
 <ol>
-<li>Gib deinen Benutzernamen und dein Passwort ein</li>
+<li>Gib den Benutzernamen und das Passwort deines eegFaktura-Zugangs ein</li>
 <li>Nach erfolgreicher Anmeldung wirst du zur Antragsübersicht weitergeleitet</li>
 </ol>
 <h2 id="welche-eegs-sehe-ich">Welche EEGs sehe ich?<a class="headerlink" href="#welche-eegs-sehe-ich" title="Permanent link">&para;</a></h2>
-<p>Als EEG-Betreiber siehst du ausschließlich die Anträge jener EEGs, die in deinem Keycloak-Account hinterlegt sind. Es ist nicht möglich, Anträge anderer EEGs einzusehen.</p>
+<p>Als EEG-Betreiber siehst du ausschließlich die Anträge jener EEGs, die deinem eegFaktura-Zugang zugeordnet sind. Es ist nicht möglich, Anträge anderer EEGs einzusehen.</p>
 <h2 id="sitzungsablauf">Sitzungsablauf<a class="headerlink" href="#sitzungsablauf" title="Permanent link">&para;</a></h2>
 <p>Aus Sicherheitsgründen läuft deine Anmelde-Sitzung nach einiger Zeit ab. Wenn du nach Ablauf eine Aktion ausführst (z. B. einen Antrag öffnen), wirst du automatisch zur Keycloak-Anmeldeseite zurückgeleitet, um deine Sitzung zu erneuern. Nach erfolgreicher Re-Authentifizierung landest du wieder in der Admin-Oberfläche.</p>
 <p>Sollte die automatische Re-Anmeldung selbst fehlschlagen (z. B. weil das Backend gerade einen Neustart durchführt), wird die Weiterleitung für 30 Sekunden ausgesetzt, um Endlos-Schleifen zu vermeiden. Versuche es danach erneut oder lade die Seite neu.</p>
