@@ -45,9 +45,12 @@ Der Wechsel auf Standard ist **nicht rückgängig zu machen**. Klicke **Auf Stan
 
 Darunter nennt der Dialog laufende Anträge, für die sich etwas ändert:
 
-- Anträge, die noch auf die **Bestätigung der E-Mail-Adresse** warten: Die Bestätigung entfällt, du kannst sie direkt prüfen. Tu das zeitnah: Anträge, die 30 Tage nach dem Einreichen weder bestätigt noch von dir weiterbearbeitet sind, werden weiterhin automatisch abgelehnt. Schon verschickte Bestätigungslinks funktionieren weiter.
+- Anträge, die noch auf die **Bestätigung der E-Mail-Adresse** warten: Die Bestätigung entfällt, du kannst sie direkt prüfen. Automatisch abgelehnt werden sie nicht mehr. Schon verschickte Bestätigungslinks funktionieren weiter.
 - Anträge, die auf die **Aktivierung** warten, wenn das Aktivierungs-Kriterium „mindestens ein Zählpunkt aktiv“ eingestellt war: Ab der nächsten Aktivierungs-Prüfung gilt wieder das Standard-Kriterium.
 - **Offene Anträge**, die von einer zurückgesetzten Einstellung abhängen (z. B. SEPA-Mandat erst beim Import, Genossenschaftsanteile, Vorstands-Genehmigung): Sie laufen mit den Standard-Einstellungen weiter, beim Import entsteht dann zum Beispiel kein SEPA-Mandat mehr.
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    In der Produktiv-Umgebung werden Anträge ohne bestätigte E-Mail-Adresse auch nach dem Wechsel auf Standard noch nach 30 Tagen abgelehnt.
 
 Setze das Häkchen **Ich verstehe, dass das nicht rückgängig zu machen ist** und bestätige. Bereits aktivierte Mitglieder behalten ihre Edition. Wechselst du später wieder auf Pro, musst du die Pro-Funktionen neu einrichten.
 
@@ -430,7 +433,12 @@ Was beim und nach dem Absenden eines Antrags passiert: E-Mail-Bestätigung, SEPA
 
 Empfehlung: aktivieren, wenn du regelmäßig Müll-Anträge oder Tippfehler bei der E-Mail-Adresse erlebst. Teste es nach dem Einschalten mit einem eigenen Antrag.
 
-Falls eine Bestätigungs-Mail im Spam-Ordner landet: in der Antragsdetail-Seite schickst du mit **Erneut senden → Bestätigungs-Link** einen neuen Link; der alte wird ungültig. Anträge, die 30 Tage lang nicht bestätigt werden, werden automatisch abgelehnt, auch wenn du die Einstellung inzwischen ausgeschaltet hast. Ausgenommen sind Anträge, die du schon in Bearbeitung genommen hast.
+Falls eine Bestätigungs-Mail im Spam-Ordner landet: in der Antragsdetail-Seite schickst du mit **Erneut senden → Bestätigungs-Link** einen neuen Link; der alte wird ungültig. Anträge, die 30 Tage lang nicht bestätigt werden, werden automatisch abgelehnt.
+
+Schaltest du die Einstellung aus, werden unbestätigte Anträge nicht mehr automatisch abgelehnt, und du prüfst sie wie alle anderen. Schaltest du sie wieder ein, gilt die ursprüngliche Frist erneut: Was seit mehr als 30 Tagen unbestätigt ist, wird dann innerhalb eines Tages abgelehnt. Dasselbe gilt, wenn du so einen Antrag einer EEG zuordnest, die die Bestätigung verlangt. Ausgenommen sind Anträge, die du gerade in Bearbeitung hast.
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    In der Produktiv-Umgebung werden unbestätigte Anträge auch nach dem Ausschalten noch nach 30 Tagen abgelehnt.
 
 ### SEPA-Mandat
 

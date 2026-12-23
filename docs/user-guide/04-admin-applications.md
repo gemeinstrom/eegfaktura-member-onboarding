@@ -85,7 +85,7 @@ Oben rechts stehen die Aktionen zum Antrag, teils als eigener Knopf, teils in de
 | **Beitrittserklärung** | Herunterladen | ab dem Einreichen, auch ohne Vorstands-Genehmigung |
 | **SEPA-Mandat** | Herunterladen | bei Anträgen mit Lastschrift (Einzugsart Core oder B2B) |
 | **SEPA-Mandat / Beitrittsbestätigung / Beitrittserklärung** | Nach eegFaktura hochladen | Ab Status *Importiert* (gleiche Dokumente wie unter „Herunterladen"; die Beitrittserklärung nur bei Status *Aktiviert* und mit Vorstands-Genehmigung), siehe [unten](#dokumente-nach-eegfaktura-hochladen) |
-| **Bestätigungs-Mail** *(oder „Bestätigungs-Link", solange die E-Mail-Adresse nicht bestätigt ist)* | Erneut senden | jederzeit |
+| **Bestätigungs-Mail** *(oder „Bestätigungs-Link", solange deine EEG auf die Bestätigung der E-Mail-Adresse wartet)* | Erneut senden | jederzeit |
 | **Info-Anforderung** | Erneut senden | Status *Info benötigt* |
 | **Erinnerung Datenfreigabe** | Erneut senden | Status *Bereit zur Aktivierung* oder *Aktiviert*, siehe [unten](#erinnerung-zur-datenfreigabe) |
 | **SEPA-Mandat** | Erneut senden | Status *Aktiviert* |

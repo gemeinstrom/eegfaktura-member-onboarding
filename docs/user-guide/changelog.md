@@ -6,6 +6,13 @@
 
 ## Dezember 2026
 
+**Keine automatische Ablehnung mehr ohne E-Mail-Bestätigung, klarerer Knopf-Name**
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Diese Änderungen sind noch nicht in der Produktiv-Umgebung verfügbar.
+
+Hat deine EEG „E-Mail-Adresse bestätigen“ ausgeschaltet, werden Anträge mit unbestätigter E-Mail-Adresse nicht mehr nach 30 Tagen automatisch abgelehnt, und du kannst sie ganz normal in Bearbeitung nehmen. Der Knopf „EEG umzuordnen“ heißt jetzt **Anderer EEG zuordnen**. Siehe [E-Mail-Bestätigung](06-admin-settings.md#e-mail-bestatigung) und [Antrag einer anderen EEG zuordnen](05-admin-status.md#eeg-umzuordnen).
+
 **Handbuch neu geordnet**
 
 Zwei neue Seiten: [Wenn etwas nicht klappt](08-troubleshooting.md) sammelt die häufigsten Probleme mit kurzer Lösung, [Kosten und Editionen](09-costs.md) zeigt Preise, Abrechnung und den Unterschied zwischen Standard und Pro. Die [Anleitung für Mitglieder](02-member-registration.md) sagt jetzt am Anfang, was man für die Anmeldung braucht, und am Ende, wie es danach weitergeht. Der Status eines Antrags heißt im Handbuch überall so wie in der Verwaltung.

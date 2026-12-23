@@ -60,7 +60,7 @@ Bei einem genehmigten Antrag nimmst du normalerweise **In eegFaktura importieren
 
 **Keine Knöpfe, sondern ein Hinweis zu AGB und AVV?** Hat deine EEG den neuen AGB und AVV noch nicht zugestimmt, sind Statusänderungen ab 1. Jänner 2027 gesperrt. Mit **Jetzt bestätigen** hebst du die Sperre auf, siehe [Neue AGB und AVV bestätigen](06-admin-settings.md#neue-agb-und-avv-bestatigen).
 
-Betreust du mehrere EEGs, steht bis zum Genehmigen auch **EEG umzuordnen** bereit: Damit verschiebst du den Antrag in eine andere EEG, siehe [unten](#eeg-umzuordnen).
+Betreust du mehrere EEGs, steht bis zum Genehmigen auch **Anderer EEG zuordnen** bereit: Damit verschiebst du den Antrag in eine andere EEG, siehe [unten](#eeg-umzuordnen).
 
 ## E-Mail-Bestätigung {#e-mail-bestatigung-email_confirmed}
 
@@ -74,7 +74,12 @@ Sobald der Bewerber klickt:
 
 **Bestätigungs-Link erneut senden**: Sollte das Mitglied den Link nicht finden (z. B. Spam-Ordner), nutze im Antrag oben rechts **Erneut senden → Bestätigungs-Link**. Das Mitglied bekommt einen neuen Link, der alte wird ungültig. Zwischen zwei Sendungen müssen 5 Minuten liegen.
 
-**Automatische Ablehnung**: Anträge, deren Bestätigung 30 Tage lang ausbleibt, lehnt das System automatisch ab. Im Verlauf steht dann „E-Mail-Bestätigung ausgeblieben (Auto-Reject nach 30 Tagen)".
+**Automatische Ablehnung**: Bleibt die Bestätigung 30 Tage lang aus, lehnt das System den Antrag automatisch ab. Im Verlauf steht dann „E-Mail-Bestätigung ausgeblieben (Auto-Reject nach 30 Tagen)".
+
+Schaltest du „E-Mail-Adresse bestätigen“ aus, werden unbestätigte Anträge nicht mehr automatisch abgelehnt, und du prüfst sie wie alle anderen.
+
+!!! warning "Derzeit nur in der Test-Umgebung"
+    In der Produktiv-Umgebung werden unbestätigte Anträge auch nach dem Ausschalten noch nach 30 Tagen abgelehnt, und **In Bearbeitung nehmen** bleibt bei ihnen gesperrt.
 
 ## In Bearbeitung nehmen {#in-bearbeitung-nehmen-under_review}
 
@@ -275,7 +280,10 @@ Im Statusverlauf steht danach, dass der Antrag manuell aktiviert und der Import 
 
 ## Antrag einer anderen EEG zuordnen {#eeg-umzuordnen}
 
-Hat sich ein Mitglied über den Link der falschen EEG angemeldet, verschiebst du den Antrag mit **EEG umzuordnen** in die richtige. Das Mitglied muss nichts neu ausfüllen.
+!!! warning "Derzeit nur in der Test-Umgebung"
+    Der neue Name des Knopfs ist noch nicht in der Produktiv-Umgebung verfügbar. Dort heißt er **EEG umzuordnen** und der Knopf im Dialog **Umzuordnen**.
+
+Hat sich ein Mitglied über den Link der falschen EEG angemeldet, verschiebst du den Antrag mit **Anderer EEG zuordnen** in die richtige. Das Mitglied muss nichts neu ausfüllen.
 
 ![Dialog „Antrag einer anderen EEG zuordnen“](images/admin-dialog-reassign.png)
 
@@ -283,10 +291,10 @@ Den Knopf siehst du, wenn du mindestens zwei EEGs betreust und der Antrag noch n
 
 **Ablauf**:
 
-1. Klicke auf **EEG umzuordnen**
+1. Klicke auf **Anderer EEG zuordnen**
 2. Wähle die Ziel-EEG aus der Liste
 3. Gib eine Begründung an (Pflichtfeld, mindestens 5 Zeichen)
-4. Bestätige mit **Umzuordnen**
+4. Bestätige mit **Zuordnen**
 
 **Was passiert**:
 - Der Antrag bekommt eine neue **Referenznummer** der Ziel-EEG; die alte steht im Statusverlauf
