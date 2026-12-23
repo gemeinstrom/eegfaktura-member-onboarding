@@ -15,15 +15,9 @@ Für eine EEG, die neue Mitglieder über das Formular erfassen und nach eegFaktu
 
 Details: [Anmeldung in der Admin-Oberfläche](03-admin-login.md)
 
-## 2. Plattform buchen
+## 2. Stammdaten aus eegFaktura übernehmen
 
-Öffne **Einstellungen**. Ganz oben steht die Karte **Vertrag & Onboarding-Status**. Bestätige dort AGB und AVV. Deine EEG ist damit sofort freigeschaltet, und du bekommst eine Willkommens-Mail. Ohne Buchung lässt sich die Registrierung in Schritt 5 nicht einschalten.
-
-Details: [Vertrag & Onboarding-Status](06-admin-settings.md#vertrag-onboarding-status-plattform-buchen)
-
-## 3. Stammdaten aus eegFaktura übernehmen
-
-Im Tab **Allgemein** klickst du bei den Stammdaten auf **Aus eegFaktura aktualisieren**. Prüfe danach vor allem zwei Werte:
+Öffne **Einstellungen**. Im Tab **Allgemein** klickst du bei den Stammdaten auf **Aus eegFaktura aktualisieren**. Ohne diesen Schritt lässt sich die Plattform nicht buchen, weil die Angaben im Vertrag stehen. Prüfe danach vor allem zwei Werte:
 
 - **Creditor-ID:** Sie steht auf dem SEPA-Mandat, das deine Mitglieder bekommen.
 - **Kontakt-E-Mail:** An diese Adresse geht die Benachrichtigung bei jedem neuen Antrag.
@@ -31,6 +25,12 @@ Im Tab **Allgemein** klickst du bei den Stammdaten auf **Aus eegFaktura aktualis
 Stimmt etwas nicht, korrigierst du es in eegFaktura und aktualisierst hier noch einmal.
 
 Details: [Stammdaten](06-admin-settings.md#stammdaten)
+
+## 3. Plattform buchen
+
+Ganz oben in den Einstellungen steht die Karte **Vertrag & Onboarding-Status**. Klicke dort auf **Plattform buchen** und bestätige AGB und AVV. Deine EEG ist damit sofort freigeschaltet, und du bekommst eine Willkommens-Mail. Ohne Buchung lässt sich die Registrierung in Schritt 5 nicht einschalten.
+
+Details: [Vertrag & Onboarding-Status](06-admin-settings.md#vertrag-onboarding-status-plattform-buchen)
 
 ## 4. Formular einrichten
 
