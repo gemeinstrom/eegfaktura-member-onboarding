@@ -45,7 +45,7 @@ Genau aufgelistet steht der Umfang unter [Editionen Standard und Pro](06-admin-s
 
 ## Wenn eine Rechnung offen bleibt
 
-14 Tage nach dem Versand gilt eine offene Rechnung als überfällig. Bis zur Zahlung sind dann unter anderem gesperrt: der Import nach eegFaktura, die PDF-Downloads, der Excel-Export eines Antrags und das Hochladen nach eegFaktura. Dein Anmeldeformular bleibt offen, neue Anträge kommen weiter an. Nach der Zahlung wird die Sperre automatisch aufgehoben.
+14 Tage nach dem Versand gilt eine offene Rechnung als überfällig. Bis zur Zahlung sind dann gesperrt: der Import nach eegFaktura, der Abgleich mit eegFaktura, das Hochladen nach eegFaktura, der Excel-Export und die PDF-Downloads eines Antrags, das erneute Senden des SEPA-Mandats und das Einschalten des Anmeldeformulars. Ein eingeschaltetes Formular bleibt offen, neue Anträge kommen weiter an. Nach der Zahlung wird die Sperre automatisch aufgehoben.
 
 ## Vertrag
 
