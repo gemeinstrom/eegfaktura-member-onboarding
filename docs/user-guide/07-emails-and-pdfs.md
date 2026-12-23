@@ -1,14 +1,6 @@
 # E-Mails & PDF-Anhänge — Übersicht
 
-Diese Übersicht zeigt, **wann** das
-Onboarding welche E-Mails versendet, **wer** sie bekommt und **welche
-PDFs** angehängt sind. Sortiert nach typischer Reihenfolge im Lebenszyklus
-eines Antrags.
-
-> Die Inhalte und Auslöser-Zeitpunkte ändern sich je nach EEG-Einstellungen
-> — die Spalten „Auslöser" und „Voraussetzungen" geben das jeweils an.
-
----
+Welche Mail geht wann an wen, und welches PDF hängt daran? Die Tabellen folgen dem Weg eines Antrags. Manches hängt von den Einstellungen deiner EEG ab; das steht jeweils dabei.
 
 ## Mails an das Mitglied
 
@@ -16,12 +8,12 @@ eines Antrags.
 |---|------|----------|------------|----------------------------|
 | 1 | **Eingangsbestätigung** | direkt nach Einreichung | SEPA-Mandat (Basislastschrift) | wenn das Mitglied dem Einzug zugestimmt hat, die EEG-Stammdaten vollständig sind (Name, Adresse, Creditor-ID) und „Mandat erst beim Import" ausgeschaltet ist |
 | 1' | **Eingangsbestätigung** mit Hinweis „Mandat folgt beim Import" | direkt nach Einreichung | — kein Anhang | wenn „Mandat erst beim Import" eingeschaltet ist. Hat das Mitglied keinen Einzug gewählt oder fehlen EEG-Stammdaten, kommt die Eingangsbestätigung ebenfalls ohne Mandat |
-| 2 | **E-Mail-Bestätigungs-Link** | als Bestandteil der Eingangsbestätigung (gleiche Mail wie #1) | — | nur wenn EEG „E-Mail-Adresse bestätigen" aktiviert hat. Bestätigungs-Button im Mailtext, Link 30 Tage gültig |
-| 3 | **Rückfrage** („Wir brauchen noch Informationen") | Admin setzt Status auf `needs_info` | — | Dein Text steht wörtlich in der Mail |
-| 4 | **Ablehnung** | Admin setzt Status auf `rejected` | — | Dein Text steht wörtlich in der Mail. Nimmst du beim Ablehnen den Haken weg, geht keine Mail raus |
-| 4' | **Erinnerung zur Datenfreigabe** | Admin klickt „Erinnerung senden" (nach „Aktivierung im Core prüfen" oder im Antrag) | — | nur wenn eegFaktura noch Zählpunkte des Antrags als „wartet auf Zustimmung" meldet; höchstens 3-mal, 7 Tage Abstand. Text der EEG oder Standardtext, siehe [Anträge verwalten](04-admin-applications.md#erinnerung-zur-datenfreigabe) |
-| 5 | **Anlage SEPA-Mandat** („Beitrittsbestätigung folgt") | nach erfolgreichem Import in eegFaktura | SEPA-Mandat mit eingedruckter Mitgliedsnummer als Mandatsreferenz | nur wenn einzugsart = B2B ODER EEG-Einstellung „Mandat erst beim Import" aktiv. Sonst geht beim Import **keine** Mail. |
-| 6 | **Beitrittsbestätigung** (die formale Mitgliedschafts-Bestätigung) | beim Wechsel auf Status „Aktiviert" | Beitrittsbestätigungs-PDF (alle Antragsdaten + Mitgliedsnummer) | sowohl beim regulären `ready_for_activation → activated` als auch beim manuellen Skip-Import `approved → activated`. Geht **pro Aktivierung einmal** raus: Setzt du die Aktivierung zurück und aktivierst erneut, bekommt das Mitglied sie noch einmal. **Entfällt, wenn die EEG den Vorstands-Genehmigungs-Workflow aktiviert hat** — dann gibt es stattdessen Mail-Nr. C′ an den EEG-Kontakt. **Entfällt ebenso, wenn die EEG „Beitrittsbestätigung an die EEG senden" aktiviert hat** — dann geht die Beitrittsbestätigung als Mail-Nr. C″ an den EEG-Kontakt zum Weiterleiten. In beiden Fällen wird das Mitglied über die reguläre eegFaktura-Aktivierungs-Mail vom Core informiert. |
+| 2 | **E-Mail-Bestätigungs-Link** | als Bestandteil der Eingangsbestätigung (gleiche Mail wie #1) | — | nur wenn „E-Mail-Adresse bestätigen" eingeschaltet ist. Bestätigungs-Button im Mailtext, Link 30 Tage gültig |
+| 3 | **Rückfrage** („Wir brauchen noch Informationen") | du klickst **Informationen anfordern** | — | Dein Text steht wörtlich in der Mail |
+| 4 | **Ablehnung** | du klickst **Ablehnen** | — | Dein Text steht wörtlich in der Mail. Nimmst du beim Ablehnen den Haken weg, geht keine Mail raus |
+| 4' | **Erinnerung zur Datenfreigabe** | du klickst „Erinnerung senden" (nach „Aktivierung im Core prüfen" oder im Antrag) | — | nur wenn eegFaktura noch Zählpunkte des Antrags als „wartet auf Zustimmung" meldet; höchstens 3-mal, 7 Tage Abstand. Text der EEG oder Standardtext, siehe [Anträge verwalten](04-admin-applications.md#erinnerung-zur-datenfreigabe) |
+| 5 | **Anlage SEPA-Mandat** („Beitrittsbestätigung folgt") | nach erfolgreichem Import in eegFaktura | SEPA-Mandat mit eingedruckter Mitgliedsnummer als Mandatsreferenz | nur bei Einzugsart B2B oder wenn „Mandat erst beim Import" eingeschaltet ist. Sonst geht beim Import **keine** Mail |
+| 6 | **Beitrittsbestätigung** (die formale Mitgliedschafts-Bestätigung) | beim Wechsel auf Status „Aktiviert" | Beitrittsbestätigungs-PDF (alle Antragsdaten + Mitgliedsnummer) | auch bei einer Aktivierung ohne Import. Setzt du die Aktivierung zurück und aktivierst erneut, bekommt das Mitglied sie noch einmal. **Entfällt**, wenn die Vorstands-Genehmigung oder „Beitrittsbestätigung an die EEG senden" eingeschaltet ist: Dann geht stattdessen Mail C′ bzw. C″ an den EEG-Kontakt, und das Mitglied hört vom Onboarding nichts. Es bekommt aber die Aktivierungs-Mail aus eegFaktura |
 
 ---
 
@@ -30,14 +22,14 @@ eines Antrags.
 | # | Mail | Auslöser | PDF-Anhang |
 |---|------|----------|------------|
 | A | **Neuer Antrag** | direkt nach Einreichung — oder, wenn das Mitglied seine E-Mail erst bestätigen muss, erst nach dem Klick auf den Bestätigungs-Link | — |
-| B | **Ablage-Kopie: SEPA-Mandat** | beim Import, zusammen mit Mitglieder-Mail #5 — nur wenn für diesen Mandatstyp der elektronische Audit-Trail eingeschaltet ist | gleiche Mandat-PDF wie das Mitglied bekommen hat. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse. |
-| C | **Mitglied aktiviert** | parallel zu Mitglieder-Mail #6 (Wechsel auf „Aktiviert") | gleiche Beitrittsbestätigungs-PDF wie das Mitglied. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse. |
-| C′ | **Beitrittserklärung zur Unterzeichnung** | beim Wechsel auf „Aktiviert", wenn die EEG den Vorstands-Genehmigungs-Workflow aktiviert hat | Beitrittserklärungs-PDF mit Vorstands-Signaturblock am Ende. Vorstand unterschreibt und schickt sie in einer **neuen** E-Mail ans Mitglied (die Mail nennt dessen Adresse). Nicht über „Antworten“ oder „Weiterleiten“, denn die Mail enthält interne Hinweise; eine Antwort geht an die EEG-Kontaktadresse. Mail-Nr. 6 an das Mitglied entfällt; das Mitglied wird über die reguläre eegFaktura-Aktivierungs-Mail informiert. **Pflicht-Bedingung:** EEG-Kontakt-Mail muss gepflegt sein, sonst bricht der Aktivierungs-Übergang ab. |
-| C″ | **Beitrittsbestätigung – bitte ans Mitglied senden** | beim Wechsel auf „Aktiviert", wenn die EEG „Beitrittsbestätigung an die EEG senden" aktiviert hat | Beitrittsbestätigungs-PDF (dasselbe, das sonst das Mitglied bekäme), mit Vorspann, sie in einer neuen E-Mail ans Mitglied zu schicken (die Mail nennt dessen Adresse; eine Antwort geht an die EEG-Kontaktadresse). Das Mitglied bekommt vom System **nichts** (auch keine Aktivierungs-Mail #6). Fehlt die Kontakt-E-Mail, bekommt das Mitglied die Bestätigung direkt. **Ist zusätzlich der Vorstands-Workflow eingeschaltet, geht nur Mail C′ raus**, diese hier nicht. |
+| B | **Ablage-Kopie: SEPA-Mandat** | beim Import, zusammen mit Mitglieder-Mail #5 — nur wenn für diesen Mandatstyp die elektronische Zustimmung statt der Unterschrift eingeschaltet ist | dasselbe Mandat, das das Mitglied bekommen hat. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse. |
+| C | **Mitglied aktiviert** | parallel zu Mitglieder-Mail #6 (Wechsel auf „Aktiviert") | dieselbe Beitrittsbestätigung wie beim Mitglied. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse. |
+| C′ | **Beitrittserklärung zur Unterzeichnung** | beim Wechsel auf „Aktiviert", wenn die Vorstands-Genehmigung eingeschaltet ist | Beitrittserklärung mit Unterschriftszeile für den Vorstand. Der Vorstand unterschreibt und schickt sie in einer **neuen** E-Mail ans Mitglied (die Mail nennt dessen Adresse). Nicht über „Antworten“ oder „Weiterleiten“, denn die Mail enthält interne Hinweise; eine Antwort geht an die EEG-Kontaktadresse. Mail-Nr. 6 an das Mitglied entfällt; das Mitglied wird über die reguläre eegFaktura-Aktivierungs-Mail informiert. Dafür muss in den Stammdaten eine Kontakt-E-Mail stehen, sonst lässt sich der Antrag nicht aktivieren. |
+| C″ | **Beitrittsbestätigung – bitte ans Mitglied senden** | beim Wechsel auf „Aktiviert", wenn die EEG „Beitrittsbestätigung an die EEG senden" aktiviert hat | Beitrittsbestätigungs-PDF (dasselbe, das sonst das Mitglied bekäme), mit der Bitte, sie in einer neuen E-Mail ans Mitglied zu schicken (die Mail nennt dessen Adresse; eine Antwort geht an die EEG-Kontaktadresse). Das Mitglied bekommt vom System **nichts** (auch keine Aktivierungs-Mail #6). Fehlt die Kontakt-E-Mail, bekommt das Mitglied die Bestätigung direkt. **Ist zusätzlich die Vorstands-Genehmigung eingeschaltet, geht nur Mail C′ raus**, diese hier nicht. |
 
 > EEG-Kontakt = die E-Mail-Adresse, die in den EEG-Stammdaten als
 > Kontaktadresse hinterlegt ist. Wenn keine Kontaktadresse gepflegt ist,
-> entfällt diese Kopie still (das Mitglied bekommt seine Mail trotzdem).
+> entfällt diese Kopie ohne Meldung (das Mitglied bekommt seine Mail trotzdem).
 
 ---
 
@@ -45,12 +37,11 @@ eines Antrags.
 
 | PDF | Wann erzeugt | Was steht drin |
 |-----|--------------|----------------|
-| **SEPA-Basislastschrift-Mandat** | beim Einreichen (Default) ODER beim Import (EEG-Einstellung „Mandat erst beim Import") | Mitglieder-Daten, IBAN, Bank-Daten, Mandatsreferenz (Mitgliedsnummer, sofern beim Import erzeugt), Datum der Übermittlung als Unterschriftsdatum |
-| **SEPA-Firmenlastschrift-Mandat (B2B)** | beim Import, bei Einzugsart B2B oder bei Einzugsart Core mit dem Schalter „Mitglied für Umstellung auf B2B vorbereiten" | wie Basis-Mandat, aber Firmen-Daten + Hinweise zur Hausbank-Pre-Notification, Mandatsreferenz = Mitgliedsnummer |
-| **Beitrittsbestätigung** | beim Wechsel auf „Aktiviert" | volles Antrags-Detail (Stammdaten, Zählpunkte, Adresse, erteilte Zustimmungen, Netzbetreiber-Vollmacht), Mitgliedsnummer |
+| **SEPA-Basislastschrift-Mandat** | beim Einreichen oder, wenn „Mandat erst beim Import" eingeschaltet ist, beim Import | Mitglieder-Daten, IBAN, Bank-Daten, Mandatsreferenz (Mitgliedsnummer, sofern beim Import erzeugt), Datum der Übermittlung als Unterschriftsdatum |
+| **SEPA-Firmenlastschrift-Mandat (B2B)** | beim Import, bei Einzugsart B2B oder bei Einzugsart Core mit dem Schalter „Mitglied für Umstellung auf B2B vorbereiten" | wie Basis-Mandat, aber Firmen-Daten + Hinweise zur Vorlage bei der Hausbank, Mandatsreferenz = Mitgliedsnummer |
+| **Beitrittsbestätigung** | beim Wechsel auf „Aktiviert" | alle Angaben aus dem Antrag (Stammdaten, Zählpunkte, Adresse, erteilte Zustimmungen, Netzbetreiber-Vollmacht), Mitgliedsnummer |
 
-Alle PDFs tragen das EEG-Logo (sofern in den EEG-Einstellungen synchronisiert)
-und werden mit Europe/Vienna-Zeitstempel versehen.
+Alle PDFs tragen das Logo deiner EEG, wenn es aus eegFaktura übernommen ist.
 
 ### Mehrfachteilnahme in Mails und PDFs
 
@@ -83,10 +74,10 @@ das Menü **Herunterladen ▾** erneut abrufen — ohne eine Mail auszulösen:
   B2B-Firmenlastschrift). Ist für den Antrag kein Mandat hinterlegt (kein SEPA
   gewählt) oder fehlen EEG-Stammdaten wie die Gläubiger-ID, erscheint stattdessen
   ein Hinweis, was ergänzt werden muss.
-- **Beitrittserklärung** — in jedem Status und für jede EEG, auch ohne Vorstands-Genehmigungs-Workflow. Vor der Genehmigung steht als Datum das Einreichungsdatum; solange keine Mitgliedsnummer vergeben ist, fehlt diese Zeile.
+- **Beitrittserklärung** — in jedem Status und für jede EEG, auch ohne Vorstands-Genehmigung. Vor der Genehmigung steht als Datum das Einreichungsdatum; solange keine Mitgliedsnummer vergeben ist, fehlt diese Zeile.
 
-Das SEPA-Mandat wird beim Download unverändert reproduziert; vor dem Import trägt
-es noch keine Mandatsreferenz, danach die Mitgliedsnummer.
+Vor dem Import steht auf dem SEPA-Mandat noch keine Mandatsreferenz, danach die
+Mitgliedsnummer.
 
 Nach dem Import kannst du dieselben PDFs auch direkt beim Mitglied
 in eegFaktura ablegen: Menü **Nach eegFaktura hochladen ▾**, siehe
@@ -96,12 +87,12 @@ in eegFaktura ablegen: Menü **Nach eegFaktura hochladen ▾**, siehe
 
 ## Wann das Mitglied *nichts* bekommt
 
-Bewusste Übergänge ohne Mail an das Mitglied:
+Bei diesen Schritten geht keine Mail an das Mitglied:
 
-- **`submitted → email_confirmed`** (Mitglied klickt Bestätigungs-Link) — keine zweite Mail, der Klick selbst ist die Bestätigung. Stattdessen wird _jetzt_ die aufgeschobene EEG-Notification verschickt.
-- **`submitted → under_review`**, **`under_review → approved`** — interne Statuswechsel des Admins, ohne Mitglied-Information.
-- **`approved → imported` ohne Mandat** (z. B. Einzugsart „Kein SEPA"): kein Mandat zu versenden, also keine Import-Mail; die Beitrittsbestätigung folgt erst beim Wechsel auf „Aktiviert".
-- **Reset-Import** (`imported → approved` über „Import zurücksetzen"): rein admin-seitig, keine Mitteilung ans Mitglied.
+- **Es klickt auf den Bestätigungslink.** Dafür bekommst du jetzt die Mail „Neuer Antrag“.
+- **Du nimmst den Antrag in Bearbeitung oder genehmigst ihn.**
+- **Du importierst ein Mitglied ohne Lastschrift.** Es gibt kein Mandat zu verschicken; die Beitrittsbestätigung folgt beim Aktivieren.
+- **Du setzt einen Import, eine Aktivierung oder die Prüfung zurück.**
 
 ---
 
@@ -121,8 +112,7 @@ Bei allen anderen Mails wechselt der Status auch dann, wenn der Versand scheiter
 
 ## Im Mailprogramm wiederfinden
 
-Damit Mitglieder die Mails leichter zuordnen können, sind die Betreffzeilen
-einheitlich konstruiert:
+Mails an das Mitglied haben diese Betreffzeilen:
 
 - `Deine Beitrittserklärung wurde eingereicht ([Antragsnummer])`
 - `Rückfragen zu deinem Beitrittsantrag ([Antragsnummer])`

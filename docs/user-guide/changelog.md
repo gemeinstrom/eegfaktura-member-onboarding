@@ -6,6 +6,10 @@
 
 ## Dezember 2026
 
+**Handbuch neu geordnet**
+
+Zwei neue Seiten: [Wenn etwas nicht klappt](08-troubleshooting.md) sammelt die häufigsten Probleme mit kurzer Lösung, [Kosten und Editionen](09-costs.md) zeigt Preise, Abrechnung und den Unterschied zwischen Standard und Pro. Die [Anleitung für Mitglieder](02-member-registration.md) sagt jetzt am Anfang, was man für die Anmeldung braucht, und am Ende, wie es danach weitergeht. Der Status eines Antrags heißt im Handbuch überall so wie in der Verwaltung.
+
 **Wege zwischen Handbuch, Verwaltung und Startseite**
 
 Im Kopf der Verwaltung führt **Handbuch** direkt zu dieser Anleitung. Unter **Einstellungen → Allgemein** steht der Registrierungslink deiner EEG zum Kopieren. Die Startseite `member-onboarding.eegfaktura.at` verlinkt im Fuß die **Verwaltung** und das **Handbuch**, und der Schriftzug eegFaktura oben führt von Impressum und Datenschutz zurück zur Startseite. Siehe [Mitgliederregistrierung aktiv](06-admin-settings.md#mitgliederregistrierung-aktiv).

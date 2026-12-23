@@ -20,13 +20,11 @@ Hast du noch keinen eegFaktura-Zugang oder fehlt darin deine EEG, wende dich an 
 
 ## Welche EEGs sehe ich?
 
-Als EEG-Betreiber siehst du ausschließlich die Anträge jener EEGs, die deinem eegFaktura-Zugang zugeordnet sind. Es ist nicht möglich, Anträge anderer EEGs einzusehen.
+Du siehst nur die EEGs, die deinem eegFaktura-Zugang zugeordnet sind.
 
 ## Sitzungsablauf
 
-Aus Sicherheitsgründen läuft deine Anmelde-Sitzung nach einiger Zeit ab. Wenn du nach Ablauf eine Aktion ausführst (z. B. einen Antrag öffnen), wirst du automatisch zur Keycloak-Anmeldeseite zurückgeleitet, um deine Sitzung zu erneuern. Nach erfolgreicher Re-Authentifizierung landest du wieder in der Admin-Oberfläche.
-
-Sollte die automatische Re-Anmeldung selbst fehlschlagen (z. B. weil das Backend gerade einen Neustart durchführt), wird die Weiterleitung für 30 Sekunden ausgesetzt, um Endlos-Schleifen zu vermeiden. Versuche es danach erneut oder lade die Seite neu.
+Nach einiger Zeit läuft deine Anmeldung ab. Dann kommst du beim nächsten Klick automatisch wieder zur Anmeldeseite und danach zurück in die Verwaltung. Klappt das einmal nicht, warte eine halbe Minute und lade die Seite neu.
 
 ## Abmeldung
 

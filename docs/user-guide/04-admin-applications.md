@@ -6,15 +6,11 @@ Nach der Anmeldung siehst du die **Antragsübersicht** mit allen eingereichten A
 
 ![Antragsübersicht](images/admin-applications-list.png)
 
-### Toolbar-Aktionen
+### Aktionen über der Liste {#toolbar-aktionen}
 
 Rechts oben in der Übersicht stehen dir zwei Aktionen zur Verfügung:
 
-- **„Aktivierung im Core prüfen"** — fragt für alle Anträge im Status „Bereit zur Aktivierung" beim eegFaktura-Core nach. Das **Auslöse-Kriterium** ist pro EEG konfigurierbar (Einstellungen → Tab Aktivierung → „Aktivierungs-Kriterium", Edition Pro):
-  - *Variante A* (Default): Mitglied im Core ist auf Status `ACTIVE`.
-  - *Variante B*: mindestens ein Zählpunkt im Core hat `processState = ACTIVE` (die Netz-Registrierung beim Netzbetreiber ist abgeschlossen — das Mitglied ist wirklich aktiv).
-
-  Trifft das Kriterium zu, wird der Antrag automatisch auf **„Aktiviert"** gesetzt und das Mitglied bekommt die volle Beitrittsbestätigungs-Mail mit PDF. Toast zeigt das Ergebnis (z. B. „3 von 5 auf Aktiviert gesetzt") und die Liste wird neu geladen.
+- **„Aktivierung im Core prüfen"** — sieht für alle Anträge im Status „Bereit zur Aktivierung" in eegFaktura nach („Core“ ist eegFaktura), ob das Mitglied schon aktiv ist. Wenn ja, wechselt der Antrag auf **„Aktiviert"**, und das Mitglied bekommt die Beitrittsbestätigung mit PDF. Eine Meldung nennt das Ergebnis (z. B. „3 von 5 auf Aktiviert gesetzt"). Ob das Mitglied selbst oder mindestens einer seiner Zählpunkte aktiv sein muss, legst du beim [Aktivierungs-Kriterium](06-admin-settings.md#aktivierungs-kriterium) *(Pro)* fest.
 - **„Alle Entwürfe löschen"** — erscheint nur, wenn Entwürfe existieren; löscht unwiderruflich alle nicht eingereichten Anträge deiner EEG(s).
 
 Nach „Aktivierung im Core prüfen" kann sich die Liste **„Datenfreigabe ausständig"** öffnen, siehe [unten](#erinnerung-zur-datenfreigabe).
@@ -40,7 +36,7 @@ Die Mitgliedsnummer ist nicht in der Liste, sondern erst in der Detailansicht ei
 | **Status** | Nur Anträge mit einem bestimmten Status anzeigen (Entwurf, Eingereicht, E-Mail bestätigt, In Bearbeitung, Info benötigt, Genehmigt, Abgelehnt, Importiert, Import fehlgeschlagen, **Bereit zur Aktivierung**, **Aktiviert**) |
 | **Name** | Teilsuche über Vorname, Nachname und Firmenname (z. B. findet „Must" sowohl „Max Mustermann" als auch eine Firma „Musterbetrieb GmbH") |
 | **E-Mail** | Teilsuche in der E-Mail-Adresse |
-| **EEG** | Nur Anträge einer bestimmten EEG anzeigen (erscheint nur bei Admins mit mehreren EEGs). Die Liste zeigt sobald die Stammdaten synchronisiert wurden das Format `Kurzform • RC-Nummer` (z. B. `EEG-Test • RC0001`). Sortierung alphabetisch nach Kurzform — EEGs ohne Kurzform landen am Ende. |
+| **EEG** | Nur Anträge einer bestimmten EEG anzeigen (erscheint nur bei Admins mit mehreren EEGs). Die Liste zeigt Kurzform und RC-Nummer (z. B. `EEG-Test • RC0001`). |
 | **Eingereicht ab / bis** | Zeitraum der Einreichung (Datumsbereich) |
 
 ## Massenaktionen
@@ -51,9 +47,9 @@ Die Mitgliedsnummer ist nicht in der Liste, sondern erst in der Detailansicht ei
 
 | Aktion | Wirkung |
 |---|---|
-| **In Bearbeitung** | Setzt alle ausgewählten Anträge auf `under_review`. Übersprungen werden Anträge, die diesen Übergang nicht erlauben. |
-| **Genehmigen** | Setzt alle erlaubten Anträge auf `approved`. |
-| **Ablehnen** | Setzt alle erlaubten Anträge auf `rejected` — eine Begründung wird abgefragt und am Antrag protokolliert. **Jedes betroffene Mitglied bekommt die Ablehnungs-Mail mit dieser Begründung;** abwählen kannst du das nur beim Ablehnen im einzelnen Antrag. |
+| **In Bearbeitung** | Setzt alle ausgewählten Anträge auf „In Bearbeitung“. Anträge, bei denen das nicht möglich ist, werden übersprungen. |
+| **Genehmigen** | Setzt alle ausgewählten Anträge, bei denen das möglich ist, auf „Genehmigt“. |
+| **Ablehnen** | Lehnt alle ausgewählten Anträge ab, bei denen das möglich ist. Eine Begründung wird abgefragt und am Antrag protokolliert. **Jedes betroffene Mitglied bekommt die Ablehnungs-Mail mit dieser Begründung;** abwählen kannst du das nur beim Ablehnen im einzelnen Antrag. |
 | **Datenweiterleitung** | *(Pro)* Startet einen Datenexport für die ausgewählten Anträge. Alle müssen zur selben EEG gehören (siehe Einstellungen → [Datenweiterleitung](06-admin-settings.md#datenweiterleitung)). |
 | **Auswahl aufheben** | Setzt die Auswahl zurück. |
 
@@ -80,26 +76,25 @@ Klicke auf eine Zeile in der Tabelle, um die **Detailansicht** des Antrags zu ö
 
 **Edition:** Neben dem Status steht, mit welcher Edition das Mitglied abgerechnet wird. Nach der Aktivierung heißt das Kennzeichen **„Abgerechnet als Standard“** bzw. **„Abgerechnet als Pro“** — das ist die Edition, die bei der Aktivierung galt. Vorher steht dort **„Aktuelle Edition der EEG: …“**; festgehalten wird sie erst bei der Aktivierung. Siehe [Editionen Standard und Pro](06-admin-settings.md#editionen-standard-und-pro).
 
-Die Aktionsleiste oben rechts gruppiert Aktionen in drei Dropdowns plus einzelne Top-Level-Buttons. Sichtbarkeit hängt vom aktuellen Status ab:
+Oben rechts stehen die Aktionen zum Antrag, teils als eigener Knopf, teils in den Menüs **Herunterladen**, **Nach eegFaktura hochladen** und **Erneut senden**. Was du siehst, hängt vom Status ab:
 
-| Aktion | Dropdown / Top-Level | Wann verfügbar |
+| Aktion | Wo | Wann verfügbar |
 |--------|---------------------|----------------|
 | **Excel** | Herunterladen | ab Status *Genehmigt* |
 | **Beitrittsbestätigung** | Herunterladen | ab Status *Genehmigt* |
-| **Beitrittserklärung** | Herunterladen | ab dem Einreichen, auch ohne Vorstands-Genehmigungs-Workflow |
+| **Beitrittserklärung** | Herunterladen | ab dem Einreichen, auch ohne Vorstands-Genehmigung |
 | **SEPA-Mandat** | Herunterladen | bei Anträgen mit Lastschrift (Einzugsart Core oder B2B) |
-| **SEPA-Mandat / Beitrittsbestätigung / Beitrittserklärung** | Nach eegFaktura hochladen | Ab Status *Importiert* (gleiche Dokumente wie unter „Herunterladen"; die Beitrittserklärung nur bei Status *Aktiviert* + Vorstands-Genehmigungs-Workflow), siehe [unten](#dokumente-nach-eegfaktura-hochladen) |
-| **Bestätigungs-Mail** *(oder „Bestätigungs-Link" bei pendender E-Mail-Bestätigung)* | Erneut senden | jederzeit |
+| **SEPA-Mandat / Beitrittsbestätigung / Beitrittserklärung** | Nach eegFaktura hochladen | Ab Status *Importiert* (gleiche Dokumente wie unter „Herunterladen"; die Beitrittserklärung nur bei Status *Aktiviert* und mit Vorstands-Genehmigung), siehe [unten](#dokumente-nach-eegfaktura-hochladen) |
+| **Bestätigungs-Mail** *(oder „Bestätigungs-Link", solange die E-Mail-Adresse nicht bestätigt ist)* | Erneut senden | jederzeit |
 | **Info-Anforderung** | Erneut senden | Status *Info benötigt* |
 | **Erinnerung Datenfreigabe** | Erneut senden | Status *Bereit zur Aktivierung* oder *Aktiviert*, siehe [unten](#erinnerung-zur-datenfreigabe) |
 | **SEPA-Mandat** | Erneut senden | Status *Aktiviert* |
-| **Stammdaten abgleichen** | Top-Level | Status *Aktiviert* (greift auf den Faktura-Core zu) |
-| **Datenweiterleitung** *(Pro)* | Top-Level | jederzeit |
-| **Löschen** | Top-Level (destruktiv) | Status *Entwurf* oder *Abgelehnt* |
-| **Bearbeiten** | Top-Level (primär) | Status *Eingereicht* / *In Bearbeitung* / *Info benötigt* / *Genehmigt* / *Import fehlgeschlagen* |
-| **Import zurücksetzen** | Status-Block (destruktiv) | Status *Importiert* / *Bereit zur Aktivierung* — bringt den Antrag zurück auf *Genehmigt*, damit erneut importiert werden kann |
-| **Auf Prüfung zurücksetzen** | Status-Block (destruktiv) | Status *Importiert* oder *Bereit zur Aktivierung* — bringt den Antrag zurück auf *In Bearbeitung*. Geeignet wenn der Antrag inhaltlich verworfen werden soll: nach diesem Schritt erreichbar ist *Ablehnen*. Mitgliedsnummer und alle Import-Verknüpfungen werden genullt. |
-| **Aktivierung zurücksetzen** | Status-Block (destruktiv) | Status *Aktiviert* — bringt den Antrag zurück auf *Bereit zur Aktivierung*. Geeignet wenn die Aktivierung versehentlich passiert ist (manueller Klick oder Auto-Aktivierungs-Check trotz fehlender Core-Aktivität). Von dort ist der Antrag jederzeit wieder aktivierbar (manuell oder über die Core-Prüfung). Mitgliedsnummer + Core-Verknüpfung bleiben erhalten. |
+| **Stammdaten abgleichen** | eigener Knopf | Status *Aktiviert* (holt die Daten aus eegFaktura) |
+| **Datenweiterleitung** *(Pro)* | eigener Knopf | jederzeit |
+| **Löschen** | eigener Knopf | Status *Entwurf* oder *Abgelehnt* |
+| **Bearbeiten** | eigener Knopf | Status *Eingereicht* / *In Bearbeitung* / *Info benötigt* / *Genehmigt* / *Import fehlgeschlagen* |
+| **Import zurücksetzen**, **Auf Prüfung zurücksetzen** | Status-Aktionen | Status *Importiert* oder *Bereit zur Aktivierung*, siehe [Statusverwaltung](05-admin-status.md#import-zurucksetzen-imported-ready_for_activation-approved) |
+| **Aktivierung zurücksetzen** | Status-Aktionen | Status *Aktiviert*, siehe [Statusverwaltung](05-admin-status.md#aktivierung-zurucksetzen-activated-ready_for_activation) |
 
 **Info-Anforderung erneut senden:** Reagiert ein Mitglied nicht auf deine Rückfrage, öffnet **Erneut senden → Info-Anforderung …** einen Dialog mit dem Text deiner letzten Rückfrage. Du kannst ihn unverändert abschicken oder vorher anpassen; das Mitglied bekommt dieselbe Mail wie beim ersten Mal, samt Link zum Bearbeiten des Antrags. Der gesendete Text gilt danach als letzte Rückfrage und steht so in der Antragsansicht. Jeder Versand steht im Verlauf des Antrags („Info-Anforderung erneut gesendet“, bei geändertem Text mit dem neuen Text).
 
@@ -112,7 +107,7 @@ Die Detailansicht zeigt alle Angaben des Mitglieds:
 - **Zusatzangaben** — Beitrittsdatum, Personen im Haushalt, Wärmepumpe, E-Auto (inkl. Anzahl + Jahres-km), Warmwasser elektrisch. Die Karte erscheint nur, wenn die EEG mindestens eines dieser Felder im Mitglieder-Formular aktiviert hat und das Mitglied einen Wert eingetragen hat.
 
 ![Zusatzangaben-Karte mit Beitrittsdatum, Personen im Haushalt, Wärmepumpe etc.](images/admin-application-zusatzangaben.png)
-- **Bankverbindung** — IBAN, Kontoinhaber, SEPA-Mandat, Einzugsart und der Read-Only-Status „B2B-Vorbereitung" (Ja/Nein, siehe Abschnitt unten)
+- **Bankverbindung** — IBAN, Kontoinhaber, SEPA-Mandat, Einzugsart und „B2B-Vorbereitung" (Ja/Nein, siehe [unten](#b2b-vorbereitung-mitsenden))
 - **Einwilligungen** — Datenschutz und Richtigkeitsbestätigung
 - **Antragsdaten** — Referenznummer, RC-Nummer, Mitgliedsnummer (nach erfolgreichem Import), Zeitstempel
 - **Zählpunkte** — alle angegebenen Zählpunkte mit Richtung und Teilnahmefaktor
@@ -137,7 +132,7 @@ Hat der Antrag eine Zusatzinformation, zeigt die Detailansicht sie als eigenen A
 
 ## Erinnerung zur Datenfreigabe
 
-Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online-Portal seines Netzbetreibers der Datenfreigabe für die EEG zustimmen. Vergisst es das, steht der Zählpunkt in eegFaktura auf „wartet auf Zustimmung" (`PENDING`). An diese Mitglieder kannst du eine Erinnerung schicken.
+Bevor ein Zählpunkt Energie mit der EEG austauscht, muss das Mitglied im Online-Portal seines Netzbetreibers der Datenfreigabe für die EEG zustimmen. Vergisst es das, steht der Zählpunkt in eegFaktura auf „wartet auf Zustimmung". An diese Mitglieder kannst du eine Erinnerung schicken.
 
 **Nach „Aktivierung im Core prüfen":** Warten bei Anträgen in *Bereit zur Aktivierung* oder *Aktiviert* noch Zählpunkte auf die Zustimmung, öffnet sich der Dialog **„Datenfreigabe ausständig"**. Er zeigt je Antrag das Mitglied, die betroffenen Zählpunkte und wie oft schon erinnert wurde. Alle Anträge, die jetzt erinnert werden dürfen, sind vorausgewählt. **„Erinnerung senden"** verschickt die Mail an die ausgewählten Mitglieder; danach steht bei jedem Antrag, ob sie rausging oder warum nicht.
 
@@ -172,11 +167,11 @@ Gesperrte Anträge sind im Dialog nicht auswählbar, im Menü ist der Eintrag au
 
 Den Text der Mail legst du in den Einstellungen fest, siehe [Erinnerung zur Datenfreigabe](06-admin-settings.md#erinnerung-zur-datenfreigabe).
 
-Ganz automatisch, ohne Klick, geht es nicht: Ob die Zustimmung schon da ist, weiß nur eegFaktura, und das Onboarding darf dort nur mit deiner Anmeldung nachsehen. Als Superuser zeigt der Check über alle EEGs keine Liste — er würde sonst jede EEG bei eegFaktura abfragen. Einzeln aus dem Antrag erinnern geht auch als Superuser.
+Ganz automatisch, ohne Klick, geht es nicht: Ob die Zustimmung schon da ist, weiß nur eegFaktura, und das Onboarding darf dort nur mit deiner Anmeldung nachsehen.
 
 ## Dokumente nach eegFaktura hochladen
 
-Du kannst SEPA-Mandat, Beitrittsbestätigung und Beitrittserklärung direkt beim Mitglied in eegFaktura ablegen — dort erscheinen sie unter den Dokumenten des Mitglieds als Vertrag. Hochgeladen wird genau das PDF, das du auch über **Herunterladen ▾** bekommst. Die Beitrittserklärung lässt sich allerdings nur bei Status *Aktiviert* und eingeschaltetem Vorstands-Genehmigungs-Workflow hochladen.
+Du kannst SEPA-Mandat, Beitrittsbestätigung und Beitrittserklärung direkt beim Mitglied in eegFaktura ablegen — dort erscheinen sie unter den Dokumenten des Mitglieds als Vertrag. Hochgeladen wird genau das PDF, das du auch über **Herunterladen ▾** bekommst. Die Beitrittserklärung lässt sich allerdings nur bei Status *Aktiviert* und eingeschalteter Vorstands-Genehmigung hochladen.
 
 ![Menü „Nach eegFaktura hochladen“](images/admin-eegfaktura-upload-menu.png)
 
@@ -196,7 +191,7 @@ Der Bereich **Dokumente in eegFaktura** listet jeden Versuch mit Dokument, Zeitp
 
 Hochgeladen wird immer die **unsignierte** Beitrittserklärung. Die vom Vorstand unterschriebene Fassung musst du weiterhin selbst in eegFaktura beim Mitglied ergänzen.
 
-**Automatisch bei Aktivierung:** Sind in den EEG-Einstellungen Dokumente für den automatischen Upload eingeschaltet, lädt das Tool sie nach der Aktivierung im Hintergrund hoch. Diese Einträge erscheinen im Bereich **Dokumente in eegFaktura** mit Auslöser **automatisch**; als Admin steht dort, wer die Aktivierung ausgelöst hat. Ein Fehlschlag steht dort als *fehlgeschlagen* — lade das Dokument dann manuell nach. Bereits erfolgreich hochgeladene Dokumente lädt die Automatik nicht erneut hoch. Ändert sich das Mitglied in eegFaktura zwischen Bestätigungsdialog und Upload, bricht der Upload mit „Das Zielmitglied hat sich geändert — bitte erneut versuchen." ab und der Dialog fragt mit dem aktuellen Mitglied erneut.
+**Automatisch bei Aktivierung:** Sind in den EEG-Einstellungen Dokumente für den automatischen Upload eingeschaltet, lädt das System sie nach der Aktivierung im Hintergrund hoch. Diese Einträge erscheinen im Bereich **Dokumente in eegFaktura** mit Auslöser **automatisch**; als Admin steht dort, wer die Aktivierung ausgelöst hat. Ein Fehlschlag steht dort als *fehlgeschlagen* — lade das Dokument dann manuell nach. Bereits erfolgreich hochgeladene Dokumente lädt die Automatik nicht erneut hoch. Ändert sich das Mitglied in eegFaktura zwischen Bestätigungsdialog und Upload, bricht der Upload mit „Das Zielmitglied hat sich geändert — bitte erneut versuchen." ab und der Dialog fragt mit dem aktuellen Mitglied erneut.
 
 ## Antrag bearbeiten
 
@@ -205,7 +200,7 @@ Als Admin kannst du folgende Felder direkt korrigieren:
 - Persönliche Daten und Adresse
 - IBAN und Kontoinhaber
 - Zählpunkte
-- **Zusatzangaben** — Beitrittsdatum, Personen im Haushalt, Wärmepumpe, Warmwasser elektrisch, E-Auto (inkl. Anzahl + Jahres-km), Genossenschaftsanteile, Netzbetreiber-Vollmacht. Es werden nur die Felder angezeigt, die in den EEG-Einstellungen unter „Formular-Felder" auf „Optional", „Pflichtfeld" oder „Admin-Vorgabe" stehen. Ein Feld auf „Ausblenden" erscheint weder im Beitrittsformular noch im Dialog **Bearbeiten**. Willst du es nur selbst pflegen, setze es in den Einstellungen auf „Admin-Vorgabe". Beim Deaktivieren des E-Auto-Toggles werden Anzahl und Jahres-Kilometer serverseitig gelöscht. Der Zeitstempel der Netzbetreiber-Vollmacht wird beim ersten Setzen serverseitig vergeben; ein nachträgliches Entfernen des Toggles ändert die Audit-Spur nicht.
+- **Zusatzangaben** — Beitrittsdatum, Personen im Haushalt, Wärmepumpe, Warmwasser elektrisch, E-Auto (inkl. Anzahl + Jahres-km), Genossenschaftsanteile, Netzbetreiber-Vollmacht. Es werden nur die Felder angezeigt, die in den EEG-Einstellungen unter „Formular-Felder" auf „Optional", „Pflichtfeld" oder „Admin-Vorgabe" stehen. Ein Feld auf „Ausblenden" erscheint weder im Beitrittsformular noch im Dialog **Bearbeiten**. Willst du es nur selbst pflegen, setze es in den Einstellungen auf „Admin-Vorgabe". Schaltest du „E-Auto“ aus, werden Anzahl und Jahres-Kilometer gelöscht. Bei der Netzbetreiber-Vollmacht bleibt der Zeitpunkt der ersten Zustimmung gespeichert, auch wenn du das Häkchen später entfernst.
 - Admin-Notiz (interne Anmerkungen)
 
 Klicke auf **Bearbeiten**, nimm die Änderungen vor und speichere.
@@ -218,7 +213,7 @@ Im Dialog **Bearbeiten** gibt es über der Admin-Notiz immer das mehrzeilige Fel
 
 Wurde die Mail zurückgehalten, weil das Mitglied seine E-Mail-Adresse noch nicht bestätigt hat, sagt dir ein Hinweis nach dem Speichern das.
 
-![Admin-Edit-Dialog mit der Zusatzangaben-Section zwischen Adresse und Zählpunkten](images/admin-edit-zusatzangaben.png)
+![Dialog „Bearbeiten“ mit den Zusatzangaben zwischen Adresse und Zählpunkten](images/admin-edit-zusatzangaben.png)
 
 ### Abweichende Adresse eines Zählpunkts
 
@@ -236,29 +231,22 @@ Jeder Zählpunkt hat im Dialog **Bearbeiten** das Feld **Anlagenname**, zum Beis
 
 ## B2B-Vorbereitung mitsenden
 
-In der SEPA-Sektion des Bearbeiten-Dialogs erscheint bei Einzugsart „Core" der Toggle **„Mitglied für Umstellung auf B2B vorbereiten"**. Bei aktivem Toggle bekommt das Mitglied zusätzlich zum Basis-Lastschrift-Mandat (CORE) auch das Firmenlastschrift-Mandat (B2B) als zweites PDF — vorbereitet zur Vorlage bei der Hausbank. Im eegFaktura-Core wird der Antrag weiterhin als CORE angelegt; sobald die Hausbank den B2B-Mandatsantrag bestätigt hat, stellst du den SEPA-Typ im Faktura-Core manuell auf B2B um.
+Soll ein Unternehmen, ein Verein oder eine Gemeinde später per Firmenlastschrift (B2B) zahlen, schaltest du im Dialog **Bearbeiten** bei der Einzugsart „Core" den Schalter **„Mitglied für Umstellung auf B2B vorbereiten"** ein. Das Mitglied bekommt dann zwei Mandate: das für die Basislastschrift, mit der du sofort einziehen kannst, und das Firmenlastschrift-Mandat, das es seiner Hausbank vorlegt. In eegFaktura wird das Mitglied mit Basislastschrift angelegt. Sobald die Bank das Firmenlastschrift-Mandat bestätigt hat, stellst du den SEPA-Typ in eegFaktura auf B2B um.
 
 ![Schalter „Mitglied für Umstellung auf B2B vorbereiten“](images/admin-edit-b2b-prep.png)
 
-Praxis-Beispiel (Musterbetrieb GmbH): Im Bearbeiten-Dialog Einzugsart „Core" wählen, Toggle „Mitglied für Umstellung auf B2B vorbereiten" anhaken. Beim Import bekommt das Mitglied zwei Mandate (CORE + B2B). Die Buchhaltung der Musterbetrieb GmbH reicht das B2B-Mandat bei ihrer Hausbank ein. Nach Rückmeldung der Bank ändert der Admin im Faktura-Core den SEPA-Typ.
+> **Wichtig:** Schalte in den Einstellungen am besten auch *„SEPA-Mandat erst beim Import senden"* ein *(Pro)*. Sonst geht das Basis-Mandat schon beim Einreichen raus, und das Firmenlastschrift-Mandat bekommt das Mitglied erst, wenn du nach der Aktivierung **Erneut senden → SEPA-Mandat** klickst.
 
-> **Wichtig:** Der Toggle wirkt zusammen mit der EEG-Einstellung *„SEPA-Mandat erst beim Import senden"* (siehe Admin-Einstellungen). Solange diese Einstellung deaktiviert ist, wird das Mandat schon beim Submit verschickt — in dem Fall geht das B2B-Mandat erst über **Erneut senden → SEPA-Mandat** in der Antrags-Detailansicht raus. Empfehlung: aktiviere die EEG-Einstellung, wenn du den B2B-Vorbereitungs-Toggle regelmäßig nutzt.
-
-In der Detail-Ansicht eines Antrags zeigt das Feld **„B2B-Vorbereitung: Ja / Nein"** den aktuellen Zustand. Übersichten, Filter und Badges enthalten diese Information bewusst nicht — sie ist nur in der Detail-Ansicht eines einzelnen Antrags relevant.
+Ob die Vorbereitung eingeschaltet ist, steht im Antrag unter „B2B-Vorbereitung: Ja / Nein". In der Antragsliste siehst du das nicht.
 
 ## Entwürfe löschen
 
-Wenn ein Mitglied einen Antrag begonnen, aber nie eingereicht hat (Status `draft`), kannst du ihn aus der Übersicht entfernen. Die Massen-Löschaktion respektiert dabei den aktiven **EEG-Filter**:
-
-* Filter auf eine bestimmte EEG gesetzt → nur Entwürfe dieser EEG werden gelöscht
-* Kein EEG-Filter gesetzt (Superuser) → Entwürfe aller EEGs werden gelöscht
+Hat jemand einen Antrag begonnen, aber nie eingereicht, steht er als „Entwurf“ in der Liste. Mit **Alle Entwürfe löschen** räumst du sie weg. Hast du nach einer EEG gefiltert, werden nur deren Entwürfe gelöscht, sonst die aller deiner EEGs.
 
 ## E-Mail erneut senden
 
 Hat ein Mitglied die Eingangsbestätigung nicht bekommen, bitte es zuerst, im Spam-Ordner nachzusehen. Prüfe im Antrag die E-Mail-Adresse und korrigiere sie bei Bedarf über **Bearbeiten**. Danach schickst du die Mail über **Erneut senden → Bestätigungs-Mail** noch einmal.
 
-## EEG umzuordnen
+## Antrag einer anderen EEG zuordnen {#eeg-umzuordnen}
 
-Falls ein Antrag fälschlich der falschen EEG zugeordnet wurde (Mitglied hat den falschen RC-Link verwendet), kannst du ihn mit **EEG umzuordnen** einer anderen EEG zuordnen — ohne dass das Mitglied neu einreichen muss. Verfügbar nur für Admins mit Zugriff auf mehrere EEGs und nur solange der Antrag in der Review-Phase ist (`submitted` / `email_confirmed` / `under_review` / `needs_info`). Detail-Beschreibung siehe [Statusverwaltung → EEG umzuordnen](05-admin-status.md#eeg-umzuordnen).
-
-![Dialog „Antrag einer anderen EEG zuordnen“](images/admin-dialog-reassign.png)
+Ist ein Antrag bei der falschen EEG gelandet und betreust du beide, verschiebst du ihn bis zum Genehmigen selbst. Das Mitglied muss nichts neu ausfüllen. So geht es: [Antrag einer anderen EEG zuordnen](05-admin-status.md#eeg-umzuordnen).

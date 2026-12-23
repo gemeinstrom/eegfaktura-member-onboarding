@@ -28,6 +28,8 @@ Details: [Stammdaten](06-admin-settings.md#stammdaten)
 
 ## 3. Plattform buchen
 
+Die ersten 5 Mitglieder sind kostenlos, danach zahlst du je aktiviertem Mitglied; eine Grundgebühr gibt es nicht. Siehe [Kosten und Editionen](09-costs.md).
+
 Ganz oben in den Einstellungen steht, ob deine EEG die Plattform gebucht hat. Klicke dort auf **Plattform buchen** und bestätige AGB und AVV. Deine EEG ist damit sofort freigeschaltet, und du bekommst eine Willkommens-Mail. Ohne Buchung lässt sich die Registrierung in Schritt 5 nicht einschalten.
 
 Details: [Vertrag & Onboarding-Status](06-admin-settings.md#vertrag-onboarding-status-plattform-buchen)
@@ -82,12 +84,14 @@ Details: [Import in eegFaktura](05-admin-status.md#import-in-eegfaktura)
 
 Nach dem Import steht der Antrag auf **Bereit zur Aktivierung**. Sobald das Mitglied in eegFaktura aktiv ist, hast du zwei Möglichkeiten:
 
-- In der Antragsübersicht **Aktivierung im Core prüfen** klicken. Das prüft alle wartenden Anträge auf einmal.
+- In der Antragsübersicht **Aktivierung im Core prüfen** klicken („Core“ ist eegFaktura). Das prüft alle wartenden Anträge auf einmal.
 - Im einzelnen Antrag **Als aktiv markieren** klicken.
 
 Das Mitglied bekommt dann die Beitrittsbestätigung mit PDF. Damit ist der Antrag abgeschlossen.
 
-Details: [Post-Import-Stati](05-admin-status.md#post-import-stati)
+Wird ein Mitglied lange nicht aktiv, fehlt meist seine Datenfreigabe im Online-Portal des Netzbetreibers. Dieser und andere Fälle stehen unter [Wenn etwas nicht klappt](08-troubleshooting.md).
+
+Details: [Nach dem Import](05-admin-status.md#post-import-stati)
 
 ## Was du am Anfang nicht brauchst
 
