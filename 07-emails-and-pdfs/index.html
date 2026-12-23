@@ -18,6 +18,8 @@
         <link rel="prev" href="../06-admin-settings/">
       
       
+        <link rel="next" href="../08-troubleshooting/">
+      
       
         
       
@@ -320,33 +322,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../changelog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Was ist neu?
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../02-member-registration/" class="md-nav__link">
         
   
@@ -354,7 +329,7 @@
   <span class="md-ellipsis">
     
   
-    Mitglieder-Registrierung
+    Für Mitglieder
   
 
     
@@ -371,8 +346,10 @@
       
   
   
+    
   
   
+  
     
     
       
@@ -384,6 +361,8 @@
       
         
       
+        
+      
     
     
     
@@ -393,23 +372,21 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Admin
+    Für EEG-Admins
   
 
     
@@ -420,12 +397,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Admin
+    Für EEG-Admins
   
 
           </label>
@@ -543,15 +520,8 @@
 
               
             
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+              
+                
   
   
     
@@ -739,6 +709,95 @@
     </li>
   
 
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wenn etwas nicht klappt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-costs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kosten und Editionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Was ist neu?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
     
   </ul>
 </nav>
@@ -758,15 +817,7 @@
 
 
 <h1 id="e-mails-pdf-anhange-ubersicht">E-Mails &amp; PDF-Anhänge — Übersicht<a class="headerlink" href="#e-mails-pdf-anhange-ubersicht" title="Permanent link">&para;</a></h1>
-<p>Diese Übersicht zeigt, <strong>wann</strong> das
-Onboarding welche E-Mails versendet, <strong>wer</strong> sie bekommt und <strong>welche
-PDFs</strong> angehängt sind. Sortiert nach typischer Reihenfolge im Lebenszyklus
-eines Antrags.</p>
-<blockquote>
-<p>Die Inhalte und Auslöser-Zeitpunkte ändern sich je nach EEG-Einstellungen
-— die Spalten „Auslöser" und „Voraussetzungen" geben das jeweils an.</p>
-</blockquote>
-<hr />
+<p>Welche Mail geht wann an wen, und welches PDF hängt daran? Die Tabellen folgen dem Weg eines Antrags. Manches hängt von den Einstellungen deiner EEG ab; das steht jeweils dabei.</p>
 <h2 id="mails-an-das-mitglied">Mails an das Mitglied<a class="headerlink" href="#mails-an-das-mitglied" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -798,26 +849,26 @@ eines Antrags.</p>
 <td><strong>E-Mail-Bestätigungs-Link</strong></td>
 <td>als Bestandteil der Eingangsbestätigung (gleiche Mail wie #1)</td>
 <td>—</td>
-<td>nur wenn EEG „E-Mail-Adresse bestätigen" aktiviert hat. Bestätigungs-Button im Mailtext, Link 30 Tage gültig</td>
+<td>nur wenn „E-Mail-Adresse bestätigen" eingeschaltet ist. Bestätigungs-Button im Mailtext, Link 30 Tage gültig</td>
 </tr>
 <tr>
 <td>3</td>
 <td><strong>Rückfrage</strong> („Wir brauchen noch Informationen")</td>
-<td>Admin setzt Status auf <code>needs_info</code></td>
+<td>du klickst <strong>Informationen anfordern</strong></td>
 <td>—</td>
 <td>Dein Text steht wörtlich in der Mail</td>
 </tr>
 <tr>
 <td>4</td>
 <td><strong>Ablehnung</strong></td>
-<td>Admin setzt Status auf <code>rejected</code></td>
+<td>du klickst <strong>Ablehnen</strong></td>
 <td>—</td>
 <td>Dein Text steht wörtlich in der Mail. Nimmst du beim Ablehnen den Haken weg, geht keine Mail raus</td>
 </tr>
 <tr>
 <td>4'</td>
 <td><strong>Erinnerung zur Datenfreigabe</strong></td>
-<td>Admin klickt „Erinnerung senden" (nach „Aktivierung im Core prüfen" oder im Antrag)</td>
+<td>du klickst „Erinnerung senden" (nach „Aktivierung im Core prüfen" oder im Antrag)</td>
 <td>—</td>
 <td>nur wenn eegFaktura noch Zählpunkte des Antrags als „wartet auf Zustimmung" meldet; höchstens 3-mal, 7 Tage Abstand. Text der EEG oder Standardtext, siehe <a href="../04-admin-applications/#erinnerung-zur-datenfreigabe">Anträge verwalten</a></td>
 </tr>
@@ -826,14 +877,14 @@ eines Antrags.</p>
 <td><strong>Anlage SEPA-Mandat</strong> („Beitrittsbestätigung folgt")</td>
 <td>nach erfolgreichem Import in eegFaktura</td>
 <td>SEPA-Mandat mit eingedruckter Mitgliedsnummer als Mandatsreferenz</td>
-<td>nur wenn einzugsart = B2B ODER EEG-Einstellung „Mandat erst beim Import" aktiv. Sonst geht beim Import <strong>keine</strong> Mail.</td>
+<td>nur bei Einzugsart B2B oder wenn „Mandat erst beim Import" eingeschaltet ist. Sonst geht beim Import <strong>keine</strong> Mail</td>
 </tr>
 <tr>
 <td>6</td>
 <td><strong>Beitrittsbestätigung</strong> (die formale Mitgliedschafts-Bestätigung)</td>
 <td>beim Wechsel auf Status „Aktiviert"</td>
 <td>Beitrittsbestätigungs-PDF (alle Antragsdaten + Mitgliedsnummer)</td>
-<td>sowohl beim regulären <code>ready_for_activation → activated</code> als auch beim manuellen Skip-Import <code>approved → activated</code>. Geht <strong>pro Aktivierung einmal</strong> raus: Setzt du die Aktivierung zurück und aktivierst erneut, bekommt das Mitglied sie noch einmal. <strong>Entfällt, wenn die EEG den Vorstands-Genehmigungs-Workflow aktiviert hat</strong> — dann gibt es stattdessen Mail-Nr. C′ an den EEG-Kontakt. <strong>Entfällt ebenso, wenn die EEG „Beitrittsbestätigung an die EEG senden" aktiviert hat</strong> — dann geht die Beitrittsbestätigung als Mail-Nr. C″ an den EEG-Kontakt zum Weiterleiten. In beiden Fällen wird das Mitglied über die reguläre eegFaktura-Aktivierungs-Mail vom Core informiert.</td>
+<td>auch bei einer Aktivierung ohne Import. Setzt du die Aktivierung zurück und aktivierst erneut, bekommt das Mitglied sie noch einmal. <strong>Entfällt</strong>, wenn die Vorstands-Genehmigung oder „Beitrittsbestätigung an die EEG senden" eingeschaltet ist: Dann geht stattdessen Mail C′ bzw. C″ an den EEG-Kontakt, und das Mitglied hört vom Onboarding nichts. Es bekommt aber die Aktivierungs-Mail aus eegFaktura</td>
 </tr>
 </tbody>
 </table>
@@ -858,33 +909,33 @@ eines Antrags.</p>
 <tr>
 <td>B</td>
 <td><strong>Ablage-Kopie: SEPA-Mandat</strong></td>
-<td>beim Import, zusammen mit Mitglieder-Mail #5 — nur wenn für diesen Mandatstyp der elektronische Audit-Trail eingeschaltet ist</td>
-<td>gleiche Mandat-PDF wie das Mitglied bekommen hat. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse.</td>
+<td>beim Import, zusammen mit Mitglieder-Mail #5 — nur wenn für diesen Mandatstyp die elektronische Zustimmung statt der Unterschrift eingeschaltet ist</td>
+<td>dasselbe Mandat, das das Mitglied bekommen hat. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse.</td>
 </tr>
 <tr>
 <td>C</td>
 <td><strong>Mitglied aktiviert</strong></td>
 <td>parallel zu Mitglieder-Mail #6 (Wechsel auf „Aktiviert")</td>
-<td>gleiche Beitrittsbestätigungs-PDF wie das Mitglied. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse.</td>
+<td>dieselbe Beitrittsbestätigung wie beim Mitglied. Die Mail nennt die E-Mail-Adresse des Mitglieds; eine Antwort geht an die EEG-Kontaktadresse.</td>
 </tr>
 <tr>
 <td>C′</td>
 <td><strong>Beitrittserklärung zur Unterzeichnung</strong></td>
-<td>beim Wechsel auf „Aktiviert", wenn die EEG den Vorstands-Genehmigungs-Workflow aktiviert hat</td>
-<td>Beitrittserklärungs-PDF mit Vorstands-Signaturblock am Ende. Vorstand unterschreibt und schickt sie in einer <strong>neuen</strong> E-Mail ans Mitglied (die Mail nennt dessen Adresse). Nicht über „Antworten“ oder „Weiterleiten“, denn die Mail enthält interne Hinweise; eine Antwort geht an die EEG-Kontaktadresse. Mail-Nr. 6 an das Mitglied entfällt; das Mitglied wird über die reguläre eegFaktura-Aktivierungs-Mail informiert. <strong>Pflicht-Bedingung:</strong> EEG-Kontakt-Mail muss gepflegt sein, sonst bricht der Aktivierungs-Übergang ab.</td>
+<td>beim Wechsel auf „Aktiviert", wenn die Vorstands-Genehmigung eingeschaltet ist</td>
+<td>Beitrittserklärung mit Unterschriftszeile für den Vorstand. Der Vorstand unterschreibt und schickt sie in einer <strong>neuen</strong> E-Mail ans Mitglied (die Mail nennt dessen Adresse). Nicht über „Antworten“ oder „Weiterleiten“, denn die Mail enthält interne Hinweise; eine Antwort geht an die EEG-Kontaktadresse. Mail-Nr. 6 an das Mitglied entfällt; das Mitglied wird über die reguläre eegFaktura-Aktivierungs-Mail informiert. Dafür muss in den Stammdaten eine Kontakt-E-Mail stehen, sonst lässt sich der Antrag nicht aktivieren.</td>
 </tr>
 <tr>
 <td>C″</td>
 <td><strong>Beitrittsbestätigung – bitte ans Mitglied senden</strong></td>
 <td>beim Wechsel auf „Aktiviert", wenn die EEG „Beitrittsbestätigung an die EEG senden" aktiviert hat</td>
-<td>Beitrittsbestätigungs-PDF (dasselbe, das sonst das Mitglied bekäme), mit Vorspann, sie in einer neuen E-Mail ans Mitglied zu schicken (die Mail nennt dessen Adresse; eine Antwort geht an die EEG-Kontaktadresse). Das Mitglied bekommt vom System <strong>nichts</strong> (auch keine Aktivierungs-Mail #6). Fehlt die Kontakt-E-Mail, bekommt das Mitglied die Bestätigung direkt. <strong>Ist zusätzlich der Vorstands-Workflow eingeschaltet, geht nur Mail C′ raus</strong>, diese hier nicht.</td>
+<td>Beitrittsbestätigungs-PDF (dasselbe, das sonst das Mitglied bekäme), mit der Bitte, sie in einer neuen E-Mail ans Mitglied zu schicken (die Mail nennt dessen Adresse; eine Antwort geht an die EEG-Kontaktadresse). Das Mitglied bekommt vom System <strong>nichts</strong> (auch keine Aktivierungs-Mail #6). Fehlt die Kontakt-E-Mail, bekommt das Mitglied die Bestätigung direkt. <strong>Ist zusätzlich die Vorstands-Genehmigung eingeschaltet, geht nur Mail C′ raus</strong>, diese hier nicht.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
 <p>EEG-Kontakt = die E-Mail-Adresse, die in den EEG-Stammdaten als
 Kontaktadresse hinterlegt ist. Wenn keine Kontaktadresse gepflegt ist,
-entfällt diese Kopie still (das Mitglied bekommt seine Mail trotzdem).</p>
+entfällt diese Kopie ohne Meldung (das Mitglied bekommt seine Mail trotzdem).</p>
 </blockquote>
 <hr />
 <h2 id="pdfs-in-der-ubersicht">PDFs in der Übersicht<a class="headerlink" href="#pdfs-in-der-ubersicht" title="Permanent link">&para;</a></h2>
@@ -899,23 +950,22 @@ entfällt diese Kopie still (das Mitglied bekommt seine Mail trotzdem).</p>
 <tbody>
 <tr>
 <td><strong>SEPA-Basislastschrift-Mandat</strong></td>
-<td>beim Einreichen (Default) ODER beim Import (EEG-Einstellung „Mandat erst beim Import")</td>
+<td>beim Einreichen oder, wenn „Mandat erst beim Import" eingeschaltet ist, beim Import</td>
 <td>Mitglieder-Daten, IBAN, Bank-Daten, Mandatsreferenz (Mitgliedsnummer, sofern beim Import erzeugt), Datum der Übermittlung als Unterschriftsdatum</td>
 </tr>
 <tr>
 <td><strong>SEPA-Firmenlastschrift-Mandat (B2B)</strong></td>
 <td>beim Import, bei Einzugsart B2B oder bei Einzugsart Core mit dem Schalter „Mitglied für Umstellung auf B2B vorbereiten"</td>
-<td>wie Basis-Mandat, aber Firmen-Daten + Hinweise zur Hausbank-Pre-Notification, Mandatsreferenz = Mitgliedsnummer</td>
+<td>wie Basis-Mandat, aber Firmen-Daten + Hinweise zur Vorlage bei der Hausbank, Mandatsreferenz = Mitgliedsnummer</td>
 </tr>
 <tr>
 <td><strong>Beitrittsbestätigung</strong></td>
 <td>beim Wechsel auf „Aktiviert"</td>
-<td>volles Antrags-Detail (Stammdaten, Zählpunkte, Adresse, erteilte Zustimmungen, Netzbetreiber-Vollmacht), Mitgliedsnummer</td>
+<td>alle Angaben aus dem Antrag (Stammdaten, Zählpunkte, Adresse, erteilte Zustimmungen, Netzbetreiber-Vollmacht), Mitgliedsnummer</td>
 </tr>
 </tbody>
 </table>
-<p>Alle PDFs tragen das EEG-Logo (sofern in den EEG-Einstellungen synchronisiert)
-und werden mit Europe/Vienna-Zeitstempel versehen.</p>
+<p>Alle PDFs tragen das Logo deiner EEG, wenn es aus eegFaktura übernommen ist.</p>
 <h3 id="mehrfachteilnahme-in-mails-und-pdfs">Mehrfachteilnahme in Mails und PDFs<a class="headerlink" href="#mehrfachteilnahme-in-mails-und-pdfs" title="Permanent link">&para;</a></h3>
 <p>Hat das Mitglied die Frage zur Mehrfachteilnahme beantwortet, steht die Zeile
 <strong>Mehrfachteilnahme: Ja</strong> bzw. <strong>Nein</strong> in der Mail „Neuer Antrag" (A), in der
@@ -938,21 +988,21 @@ das Menü <strong>Herunterladen ▾</strong> erneut abrufen — ohne eine Mail a
   B2B-Firmenlastschrift). Ist für den Antrag kein Mandat hinterlegt (kein SEPA
   gewählt) oder fehlen EEG-Stammdaten wie die Gläubiger-ID, erscheint stattdessen
   ein Hinweis, was ergänzt werden muss.</li>
-<li><strong>Beitrittserklärung</strong> — in jedem Status und für jede EEG, auch ohne Vorstands-Genehmigungs-Workflow. Vor der Genehmigung steht als Datum das Einreichungsdatum; solange keine Mitgliedsnummer vergeben ist, fehlt diese Zeile.</li>
+<li><strong>Beitrittserklärung</strong> — in jedem Status und für jede EEG, auch ohne Vorstands-Genehmigung. Vor der Genehmigung steht als Datum das Einreichungsdatum; solange keine Mitgliedsnummer vergeben ist, fehlt diese Zeile.</li>
 </ul>
-<p>Das SEPA-Mandat wird beim Download unverändert reproduziert; vor dem Import trägt
-es noch keine Mandatsreferenz, danach die Mitgliedsnummer.</p>
+<p>Vor dem Import steht auf dem SEPA-Mandat noch keine Mandatsreferenz, danach die
+Mitgliedsnummer.</p>
 <p>Nach dem Import kannst du dieselben PDFs auch direkt beim Mitglied
 in eegFaktura ablegen: Menü <strong>Nach eegFaktura hochladen ▾</strong>, siehe
 <a href="../04-admin-applications/#dokumente-nach-eegfaktura-hochladen">Dokumente nach eegFaktura hochladen</a>.</p>
 <hr />
 <h2 id="wann-das-mitglied-nichts-bekommt">Wann das Mitglied <em>nichts</em> bekommt<a class="headerlink" href="#wann-das-mitglied-nichts-bekommt" title="Permanent link">&para;</a></h2>
-<p>Bewusste Übergänge ohne Mail an das Mitglied:</p>
+<p>Bei diesen Schritten geht keine Mail an das Mitglied:</p>
 <ul>
-<li><strong><code>submitted → email_confirmed</code></strong> (Mitglied klickt Bestätigungs-Link) — keine zweite Mail, der Klick selbst ist die Bestätigung. Stattdessen wird <em>jetzt</em> die aufgeschobene EEG-Notification verschickt.</li>
-<li><strong><code>submitted → under_review</code></strong>, <strong><code>under_review → approved</code></strong> — interne Statuswechsel des Admins, ohne Mitglied-Information.</li>
-<li><strong><code>approved → imported</code> ohne Mandat</strong> (z. B. Einzugsart „Kein SEPA"): kein Mandat zu versenden, also keine Import-Mail; die Beitrittsbestätigung folgt erst beim Wechsel auf „Aktiviert".</li>
-<li><strong>Reset-Import</strong> (<code>imported → approved</code> über „Import zurücksetzen"): rein admin-seitig, keine Mitteilung ans Mitglied.</li>
+<li><strong>Es klickt auf den Bestätigungslink.</strong> Dafür bekommst du jetzt die Mail „Neuer Antrag“.</li>
+<li><strong>Du nimmst den Antrag in Bearbeitung oder genehmigst ihn.</strong></li>
+<li><strong>Du importierst ein Mitglied ohne Lastschrift.</strong> Es gibt kein Mandat zu verschicken; die Beitrittsbestätigung folgt beim Aktivieren.</li>
+<li><strong>Du setzt einen Import, eine Aktivierung oder die Prüfung zurück.</strong></li>
 </ul>
 <hr />
 <h2 id="wenn-eine-mail-nicht-verschickt-werden-kann">Wenn eine Mail nicht verschickt werden kann<a class="headerlink" href="#wenn-eine-mail-nicht-verschickt-werden-kann" title="Permanent link">&para;</a></h2>
@@ -966,8 +1016,7 @@ in eegFaktura ablegen: Menü <strong>Nach eegFaktura hochladen ▾</strong>, sie
 <p>Bei allen anderen Mails wechselt der Status auch dann, wenn der Versand scheitert. Hat ein Mitglied eine Mail nicht bekommen, schickst du Eingangsbestätigung, Rückfrage oder SEPA-Mandat im Antrag über <strong>Erneut senden</strong> noch einmal. Die Beitrittsbestätigung holst du über <strong>Herunterladen</strong> und schickst sie selbst.</p>
 <hr />
 <h2 id="im-mailprogramm-wiederfinden">Im Mailprogramm wiederfinden<a class="headerlink" href="#im-mailprogramm-wiederfinden" title="Permanent link">&para;</a></h2>
-<p>Damit Mitglieder die Mails leichter zuordnen können, sind die Betreffzeilen
-einheitlich konstruiert:</p>
+<p>Mails an das Mitglied haben diese Betreffzeilen:</p>
 <ul>
 <li><code>Deine Beitrittserklärung wurde eingereicht ([Antragsnummer])</code></li>
 <li><code>Rückfragen zu deinem Beitrittsantrag ([Antragsnummer])</code></li>
@@ -1036,6 +1085,22 @@ einheitlich konstruiert:</p>
             </div>
           </a>
         
+        
+          
+          <a href="../08-troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Weiter: Wenn etwas nicht klappt">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Weiter
+              </span>
+              <div class="md-ellipsis">
+                Wenn etwas nicht klappt
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     
