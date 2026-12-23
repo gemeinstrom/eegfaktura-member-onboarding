@@ -1015,7 +1015,7 @@
 </table>
 <p>Bei einem genehmigten Antrag nimmst du normalerweise <strong>In eegFaktura importieren</strong>. <strong>Manuell aktivieren …</strong> ist nur für den <a href="#ausnahmefall-approved-activated-manueller-skip-import">Ausnahmefall</a>, dass das Mitglied in eegFaktura schon existiert.</p>
 <p><strong>Keine Knöpfe, sondern ein Hinweis zu AGB und AVV?</strong> Hat deine EEG den neuen AGB und AVV noch nicht zugestimmt, sind Statusänderungen ab 1. Jänner 2027 gesperrt. Mit <strong>Jetzt bestätigen</strong> hebst du die Sperre auf, siehe <a href="../06-admin-settings/#neue-agb-und-avv-bestatigen">Neue AGB und AVV bestätigen</a>.</p>
-<p>Betreust du mehrere EEGs, steht bis zum Genehmigen auch <strong>EEG umzuordnen</strong> bereit: Damit verschiebst du den Antrag in eine andere EEG, siehe <a href="#eeg-umzuordnen">unten</a>.</p>
+<p>Betreust du mehrere EEGs, steht bis zum Genehmigen auch <strong>Anderer EEG zuordnen</strong> bereit: Damit verschiebst du den Antrag in eine andere EEG, siehe <a href="#eeg-umzuordnen">unten</a>.</p>
 <h2 id="e-mail-bestatigung-email_confirmed">E-Mail-Bestätigung<a class="headerlink" href="#e-mail-bestatigung-email_confirmed" title="Permanent link">&para;</a></h2>
 <p>Wenn in den EEG-Einstellungen <strong>„E-Mail-Adresse bestätigen"</strong> aktiviert ist, erscheinen neue Anträge zuerst als „Eingereicht“ mit dem Hinweis <strong>„E-Mail-Adresse noch nicht bestätigt"</strong>. Solange der Bewerber den Link in der Bestätigungs-Mail nicht angeklickt hat, kannst du den Antrag nur ablehnen (für offensichtlichen Spam).</p>
 <p>Sobald der Bewerber klickt:</p>
@@ -1025,7 +1025,12 @@
 <li>Mit <strong>In Bearbeitung nehmen</strong> beginnst du die Prüfung; danach stehen Genehmigen, Informationen anfordern und Ablehnen bereit</li>
 </ul>
 <p><strong>Bestätigungs-Link erneut senden</strong>: Sollte das Mitglied den Link nicht finden (z. B. Spam-Ordner), nutze im Antrag oben rechts <strong>Erneut senden → Bestätigungs-Link</strong>. Das Mitglied bekommt einen neuen Link, der alte wird ungültig. Zwischen zwei Sendungen müssen 5 Minuten liegen.</p>
-<p><strong>Automatische Ablehnung</strong>: Anträge, deren Bestätigung 30 Tage lang ausbleibt, lehnt das System automatisch ab. Im Verlauf steht dann „E-Mail-Bestätigung ausgeblieben (Auto-Reject nach 30 Tagen)".</p>
+<p><strong>Automatische Ablehnung</strong>: Bleibt die Bestätigung 30 Tage lang aus, lehnt das System den Antrag automatisch ab. Im Verlauf steht dann „E-Mail-Bestätigung ausgeblieben (Auto-Reject nach 30 Tagen)".</p>
+<p>Schaltest du „E-Mail-Adresse bestätigen“ aus, werden unbestätigte Anträge nicht mehr automatisch abgelehnt, und du prüfst sie wie alle anderen.</p>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>In der Produktiv-Umgebung werden unbestätigte Anträge auch nach dem Ausschalten noch nach 30 Tagen abgelehnt, und <strong>In Bearbeitung nehmen</strong> bleibt bei ihnen gesperrt.</p>
+</div>
 <h2 id="in-bearbeitung-nehmen-under_review">In Bearbeitung nehmen<a class="headerlink" href="#in-bearbeitung-nehmen-under_review" title="Permanent link">&para;</a></h2>
 <p>Mit <strong>In Bearbeitung nehmen</strong> beginnst du die Prüfung. Erst danach kannst du genehmigen oder Informationen anfordern. Andere Admins deiner EEG sehen so auch, dass der Antrag schon bearbeitet wird.</p>
 <h2 id="ruckfragen-stellen-needs_info">Rückfragen stellen<a class="headerlink" href="#ruckfragen-stellen-needs_info" title="Permanent link">&para;</a></h2>
@@ -1185,15 +1190,19 @@
 </ol>
 <p>Im Statusverlauf steht danach, dass der Antrag manuell aktiviert und der Import übersprungen wurde.</p>
 <h2 id="eeg-umzuordnen">Antrag einer anderen EEG zuordnen<a class="headerlink" href="#eeg-umzuordnen" title="Permanent link">&para;</a></h2>
-<p>Hat sich ein Mitglied über den Link der falschen EEG angemeldet, verschiebst du den Antrag mit <strong>EEG umzuordnen</strong> in die richtige. Das Mitglied muss nichts neu ausfüllen.</p>
+<div class="admonition warning">
+<p class="admonition-title">Derzeit nur in der Test-Umgebung</p>
+<p>Der neue Name des Knopfs ist noch nicht in der Produktiv-Umgebung verfügbar. Dort heißt er <strong>EEG umzuordnen</strong> und der Knopf im Dialog <strong>Umzuordnen</strong>.</p>
+</div>
+<p>Hat sich ein Mitglied über den Link der falschen EEG angemeldet, verschiebst du den Antrag mit <strong>Anderer EEG zuordnen</strong> in die richtige. Das Mitglied muss nichts neu ausfüllen.</p>
 <p><img alt="Dialog „Antrag einer anderen EEG zuordnen“" src="../images/admin-dialog-reassign.png" /></p>
 <p>Den Knopf siehst du, wenn du mindestens zwei EEGs betreust und der Antrag noch nicht genehmigt oder abgelehnt ist.</p>
 <p><strong>Ablauf</strong>:</p>
 <ol>
-<li>Klicke auf <strong>EEG umzuordnen</strong></li>
+<li>Klicke auf <strong>Anderer EEG zuordnen</strong></li>
 <li>Wähle die Ziel-EEG aus der Liste</li>
 <li>Gib eine Begründung an (Pflichtfeld, mindestens 5 Zeichen)</li>
-<li>Bestätige mit <strong>Umzuordnen</strong></li>
+<li>Bestätige mit <strong>Zuordnen</strong></li>
 </ol>
 <p><strong>Was passiert</strong>:
 - Der Antrag bekommt eine neue <strong>Referenznummer</strong> der Ziel-EEG; die alte steht im Statusverlauf
